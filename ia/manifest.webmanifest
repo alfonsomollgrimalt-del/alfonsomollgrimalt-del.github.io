@@ -1,0 +1,32 @@
+{
+  "id": "/ia/",
+  "name": "FONSISNET Work IA — App",
+  "short_name": "FONSISNET IA",
+  "description": "FONSISNET Work IA: consultoría en IA, webs y automatización para empresas en Mallorca.",
+  "lang": "es",
+  "start_url": "/ia/",
+  "scope": "/ia/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "../app/icon-192%20(1).png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../app/icon-512%20(1).png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../app/icon-512%20(1).png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
