@@ -234,7 +234,7 @@
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button class="tab" role="tab" aria-selected="true" data-go="inicio">Inicio</button>
       <button class="tab" role="tab" aria-selected="false" data-go="informe">Informe</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="equipo">FARADAY</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="equipo">JARVIS</button>
       <button class="tab" role="tab" aria-selected="false" data-go="clientes">Clientes</button>
       <button class="tab" role="tab" aria-selected="false" data-go="presupuestos">Presupuestos</button>
     </nav>
@@ -318,14 +318,14 @@
     </div>
   </section>
 
-  <!-- EQUIPO / FARADAY -->
+  <!-- EQUIPO / JARVIS -->
   <section class="view" id="v-equipo">
     <div class="faraday">
       <div style="display:flex;gap:16px;align-items:center">
         <div class="bolt"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#5b4bc4"/></svg></div>
-        <div><p class="kicker" style="color:#bdb2ff;margin:0">Coordinador</p><h2>FARADAY</h2></div>
+        <div><p class="kicker" style="color:#bdb2ff;margin:0">Coordinador</p><h2>JARVIS</h2></div>
       </div>
-      <p>Habla con FARADAY por turnos. Él asigna el encargo y te devuelve una respuesta para revisar. Nada se envía sin tu aprobación.</p>
+      <p>Habla con JARVIS por turnos. Él asigna el encargo y te devuelve una respuesta para revisar. Nada se envía sin tu aprobación.</p>
     </div>
 
     <h2 class="section-title" style="margin-top:4px">Equipo de agentes</h2>
@@ -333,7 +333,7 @@
 
     <div class="card" style="margin-top:16px">
       <h3 style="font-size:20px">Encargar una tarea</h3>
-      <p class="mini" id="selAgentText">Agente seleccionado: <b>FARADAY · Coordinador</b></p>
+      <p class="mini" id="selAgentText">Agente seleccionado: <b>JARVIS · Coordinador</b></p>
       <label class="f" for="taskInput">¿Qué necesitas?</label>
       <textarea id="taskInput" placeholder="Ej.: Prepara el presupuesto de una web nueva para un taller de Manacor"></textarea>
       <div class="navrow">
@@ -439,9 +439,9 @@
 
   /* Equipo */
   var AGENTS=[
-    {id:"faraday",name:"FARADAY",role:"Coordinador",desc:"Recibe tu encargo y lo reparte al equipo.",icon:"⚡",cls:"ic-violet",reply:"He repartido tu encargo y te traigo el resultado para que lo revises antes de enviar nada."},
-    {id:"edison",name:"EDISON",role:"Secretaría",desc:"Consulta la agenda y prepara tareas.",icon:"🗓️",cls:"ic-lime",reply:"He revisado la agenda y te he preparado la tarea con fecha y recordatorio."},
-    {id:"maxwell",name:"MAXWELL",role:"Comercial",desc:"Consulta oportunidades y redacta propuestas.",icon:"📈",cls:"ic-cyan",reply:"He preparado una propuesta breve y clara, lista para que la revises."},
+    {id:"jarvis",name:"JARVIS",role:"Coordinador",desc:"Recibe tu encargo y lo reparte al equipo.",icon:"⚡",cls:"ic-violet",reply:"He repartido tu encargo y te traigo el resultado para que lo revises antes de enviar nada."},
+    {id:"ada",name:"ADA",role:"Secretaría",desc:"Consulta la agenda y prepara tareas.",icon:"🗓️",cls:"ic-lime",reply:"He revisado la agenda y te he preparado la tarea con fecha y recordatorio."},
+    {id:"hertz",name:"HERTZ",role:"Comercial",desc:"Consulta oportunidades y redacta propuestas.",icon:"📈",cls:"ic-cyan",reply:"He preparado una propuesta breve y clara, lista para que la revises."},
     {id:"volta",name:"VOLTA",role:"Administración",desc:"Prepara borradores de presupuesto.",icon:"🧾",cls:"ic-amber",reply:"He preparado el borrador de presupuesto. Puedes abrirlo en la pestaña Presupuestos y ajustarlo en 3 pasos."},
     {id:"ford",name:"FORD",role:"Contabilidad",desc:"Resume cobros y pagos registrados.",icon:"⚖️",cls:"ic-cyan",reply:"He resumido los cobros y pagos registrados para que veas el estado de un vistazo."},
     {id:"paul",name:"PAUL",role:"Ventas",desc:"Prepara embudos y calendarios de contenido.",icon:"🎯",cls:"ic-lime",reply:"He preparado el embudo de ventas y un calendario de contenido sencillo para esta semana."}
