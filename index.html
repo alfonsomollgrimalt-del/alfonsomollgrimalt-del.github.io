@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="FONSISNET" />
-
-
-
-
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>FONSISNET Work IA — Oficina digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
   body{ padding-bottom: max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
   :root{
     --navy:#0a1f2e; --navy2:#0d2b3e; --ink:#10222e; --muted:#5b7180;
-    --bg:#eef4f6; --card:#ffffff; --line:#dbe7ec;
+    --bg:#f5f5f7; --card:#ffffff; --line:#e3e3e8;
     --cyan:#00c2e8; --teal:#0097a7; --lime:#9bd62e; --lime2:#c6f16a;
     --violet:#5b4bc4; --amber:#e9a23b; --pink:#d94f70; --green:#1f9d6c;
     --grad: linear-gradient(92deg,#00c2e8 0%, #37d99a 55%, #b8e62e 100%);
@@ -49,7 +49,65 @@
   .brand-tag{margin-left:auto;text-align:right;font-size:12px;color:#cfe8ef;line-height:1.35;display:none}
   @media(min-width:640px){.brand-tag{display:block}}
   nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 12px}
-  @media(max-width:560px){ nav.tabs{display:grid;grid-template-columns:repeat(3,1fr)} .tab{padding:11px 6px;font-size:15px} }
+  @media(max-width:760px){
+    nav.tabs{display:none}
+    .top-in{padding:10px 16px}
+    .logo-mark{width:42px;height:42px;flex-basis:42px;border-radius:11px}
+    .brand-name{font-size:21px}
+    .brand-sub{font-size:10px;margin-top:3px}
+    .wrap{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .toast{bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 104px)}
+  }
+  /* Barra inferior móvil · paso 1 estilo Tu Dinero, Claro */
+  .bnav{display:none}
+  @media(max-width:760px){
+    .bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr 50px 1fr 1fr 1.35fr 1fr;align-items:end;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(10,31,46,.10);padding:8px 1px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    @media (prefers-color-scheme: dark){.bnav{background:rgba(16,38,49,.92)}}
+    .bnav-item{border:0;background:transparent;color:var(--muted);font:inherit;font-size:9.5px;font-weight:600;letter-spacing:-.03em;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 2px;cursor:pointer;border-radius:14px;min-height:58px;min-width:0;white-space:nowrap}
+    .bnav-item .bnav-ic{display:grid;place-items:center;width:46px;height:30px;border-radius:999px}
+    .bnav-item svg{width:25px;height:25px}
+    .bnav-item[aria-current="page"]{font-weight:800}
+    .bnav-item[aria-current="page"] .bnav-ic{background:#dff3ec}
+    @media (prefers-color-scheme: dark){.bnav-item[aria-current="page"] .bnav-ic{background:#123c4d}}
+    .bnav-item[aria-current="page"]{color:#007a87}
+    @media (prefers-color-scheme: dark){.bnav-item[aria-current="page"]{color:#35c4d6}}
+    .bnav-plus{justify-self:center;width:56px;height:56px;border-radius:50%;border:0;background:#007a87;color:#fff;display:grid;place-items:center;cursor:pointer;transform:translateY(-16px);box-shadow:0 8px 20px rgba(0,122,135,.35);padding:0}
+    @media (prefers-color-scheme: dark){.bnav-plus{background:#35c4d6;color:#03242b}}
+    .bnav-item:focus-visible,.bnav-plus:focus-visible{outline:3px solid #007a87;outline-offset:2px}
+  }
+  /* Botones con dibujos · estilo Tu Dinero, Claro */
+  .btn svg,.tab svg,.chip svg{width:20px;height:20px;flex:0 0 auto}
+  .tab{display:inline-flex;align-items:center;gap:8px}
+  .tab svg{width:19px;height:19px;opacity:.85}
+  .chip{display:inline-flex;align-items:center;gap:6px}
+  .chip svg{width:15px;height:15px}
+  .h-ic{display:inline-flex;align-items:center;gap:10px}
+  .h-ic .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;color:#007a87}
+  .h-ic .ic svg{width:22px;height:22px}
+  @media (prefers-color-scheme: dark){.h-ic .ic{color:#35c4d6}}
+  .home-metric-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .metric-ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;color:#007a87}
+  .metric-ic svg{width:19px;height:19px}
+  @media (prefers-color-scheme: dark){.metric-ic{color:#35c4d6}}
+  .home-task-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#007a87}
+  .home-task-ic svg{width:22px;height:22px}
+  @media (prefers-color-scheme: dark){.home-task-ic{color:#35c4d6}}
+  .home-primary .hp-ic{display:inline-flex;align-items:center;gap:12px}
+  .home-primary .hp-ic svg{width:24px;height:24px}
+  .home-primary>span:last-child svg{width:24px;height:24px;display:block}
+  .agent .ic{color:#007a87}
+  .agent .ic svg{width:27px;height:27px}
+  @media (prefers-color-scheme: dark){.agent .ic{color:#35c4d6}}
+  .prospect-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#007a87}
+  .prospect-ic svg{width:25px;height:25px}
+  @media (prefers-color-scheme: dark){.prospect-ic{color:#35c4d6}}
+  .prospect .tel{display:inline-flex;align-items:center;gap:5px}
+  .prospect .tel svg{width:14px;height:14px}
+  .stepdot{display:flex;align-items:center;justify-content:center;gap:7px}
+  .stepdot svg{width:18px;height:18px;flex:0 0 auto}
+  .vs-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#007a87;margin-bottom:12px}
+  .vs-ic svg{width:24px;height:24px}
+  @media (prefers-color-scheme: dark){.vs-ic{color:#35c4d6}}
   .tab{flex:1 0 auto;border:0;background:transparent;color:#cfe3ea;font-family:Outfit,sans-serif;font-weight:700;font-size:16px;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap}
   .tab[aria-selected="true"]{background:#1d4359;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
   .tab:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -87,51 +145,40 @@
   .ic-cyan{background:#d9f4fb}.ic-lime{background:#eaf7cf}.ic-violet{background:#e6e2fb}.ic-amber{background:#fdeecb}
   @media (prefers-color-scheme: dark){.ic-cyan{background:#123c4d}.ic-lime{background:#2c4212}.ic-violet{background:#2c2850}.ic-amber{background:#4a3510}}
   .section-title{font-size:24px;margin:26px 0 12px}
-  /* Inicio · PRD paso 1 */
-  #v-inicio{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;padding-top:30px}
+  /* Inicio · paso 1 estilo Tu Dinero, Claro: tarjetas blancas, un solo color de acción */
+  #v-inicio{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;padding-top:18px}
   .home{max-width:920px;margin:0 auto}
-  .home-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-  .home-example{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--card);font-size:12px;letter-spacing:0;text-transform:none}
-  .home-title{font-family:inherit;font-size:clamp(42px,8vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.04em;margin:18px 0 12px}
-  .home-lede{color:var(--muted);font-size:18px;line-height:1.45;margin:0 0 26px;max-width:560px}
-  .home-primary{width:min(100%,540px);min-height:60px;border:0;border-radius:14px;background:#007a87;color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
-  .home-primary span:last-child{font-size:24px;line-height:1}
+  .home-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .home-example{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card);font-size:12px;letter-spacing:0;text-transform:none}
+  .home-title{font-family:inherit;font-size:clamp(34px,7vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:10px 0 6px}
+  .home-lede{color:var(--muted);font-size:16.5px;line-height:1.4;margin:0 0 16px;max-width:560px}
+  .home-primary{width:min(100%,540px);min-height:56px;border:0;border-radius:16px;background:#007a87;color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:inherit;font-size:17.5px;font-weight:700;cursor:pointer}
+  .home-primary span:last-child{font-size:23px;line-height:1}
   .home-primary:focus-visible,.home-task:focus-visible{outline:3px solid #007a87;outline-offset:3px}
-  .home-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
-  .home-metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-  .home-metric:first-child{grid-column:span 2;background:var(--navy);border-color:var(--navy);color:#fff}
-  .home-metric strong{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-  .home-metric:first-child strong{font-size:56px}
-  .home-metric span{color:var(--muted);font-size:14px;line-height:1.35;font-weight:600}
-  .home-metric:first-child span{color:#c7dbe3}
-  .home-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 12px}
-  .home-section-head h2{font-family:inherit;font-size:25px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
+  .home-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .home-metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+  .home-metric strong{font-size:36px;line-height:1;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .home-metric span{color:var(--muted);font-size:13.5px;line-height:1.3;font-weight:600}
+  .home-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 0 10px}
+  .home-section-head h2{font-family:inherit;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
   .home-section-head span{color:var(--muted);font-size:13px;font-weight:600}
-  .home-tasks{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-  .home-task{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:18px;text-align:left;font:inherit;cursor:pointer}
+  .home-tasks{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .home-task{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:13px 16px;text-align:left;font:inherit;cursor:pointer;min-height:60px}
   .home-task:last-child{border-bottom:0}
   .home-task:hover{background:var(--bg)}
-  .home-task-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:#007a87;font-weight:700;font-variant-numeric:tabular-nums}
-  .home-task strong{display:block;font-size:16px;line-height:1.3}
-  .home-task small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
-  .home-task-arrow{color:var(--muted);font-size:24px;line-height:1}
+  .home-task-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:#007a87;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+  .home-task strong{display:block;font-size:15.5px;line-height:1.3}
+  .home-task small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+  .home-task-arrow{color:var(--muted);font-size:23px;line-height:1}
   @media(min-width:760px){
-    .home-metrics{grid-template-columns:1.25fr repeat(3,minmax(0,1fr))}
-    .home-metric:first-child{grid-column:auto}
-  }
-  @media(max-width:420px){
-    #v-inicio{padding-top:22px}
-    .home-title{font-size:42px}
-    .home-lede{font-size:17px}
-    .home-metric{padding:16px;min-height:126px}
-    .home-metric strong{font-size:38px}
-    .home-metric:first-child strong{font-size:50px}
-    .home-task{grid-template-columns:34px minmax(0,1fr) auto;gap:11px;padding:16px}
+    #v-inicio{padding-top:26px}
+    .home-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .home-metric{min-height:104px;padding:18px}
+    .home-metric strong{font-size:42px}
   }
   @media (prefers-color-scheme: dark){
     .home-primary{background:#35c4d6;color:#03242b}
     .home-primary:focus-visible,.home-task:focus-visible{outline-color:#35c4d6}
-    .home-metric:first-child{background:#0d3448;border-color:#0d3448}
     .home-task-num{color:#35c4d6}
   }
   /* Informe */
@@ -149,10 +196,33 @@
   .mini{font-size:14px;color:var(--muted);line-height:1.55;margin:6px 0 0}
   .big-idea{font-size:19px;line-height:1.45;font-weight:600;margin:0}
   /* Equipo */
-  .faraday{background:linear-gradient(135deg,#241a63,#3a2a8f 55%,#173a5e);color:#fff;border-radius:26px;padding:24px 22px;box-shadow:var(--shadow);margin-bottom:16px}
-  .faraday h2{font-size:34px;margin:6px 0 6px}
-  .faraday p{color:#ddd9ff;line-height:1.5;margin:0 0 8px;max-width:560px}
+  .jarvis{background:linear-gradient(135deg,#241a63,#3a2a8f 55%,#173a5e);color:#fff;border-radius:26px;padding:24px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+  .jarvis h2{font-size:34px;margin:6px 0 6px}
+  .jarvis p{color:#ddd9ff;line-height:1.5;margin:0 0 8px;max-width:560px}
   .bolt{width:60px;height:60px;border-radius:18px;background:#ddd6ff;display:grid;place-items:center}
+  /* JARVIS · arquitectura de Arnau, estilo Tu Dinero, Claro */
+  #v-equipo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+  .arnau{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .arnau-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+  .arnau-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#007a87}
+  .arnau-ic svg{width:25px;height:25px}
+  @media (prefers-color-scheme: dark){.arnau-ic{color:#35c4d6}}
+  .arnau h3{font-family:inherit;font-size:21px;font-weight:700;letter-spacing:-.025em;margin:2px 0 3px}
+  .arnau-head p{color:var(--muted);font-size:14.5px;line-height:1.45;margin:0}
+  .arnau-rules{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  @media(min-width:700px){.arnau-rules{grid-template-columns:1fr 1fr}}
+  .arnau-rules li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4}
+  .arnau-rules li svg{width:20px;height:20px;flex:0 0 20px;color:#007a87;margin-top:1px}
+  @media (prefers-color-scheme: dark){.arnau-rules li svg{color:#35c4d6}}
+  .arnau-rules b{display:block;font-size:15px}
+  .arnau-rules span{color:var(--muted)}
+  .arnau-creator{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+  .arnau-creator h4{font-family:inherit;font-size:17px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+  .arnau-creator>p{color:var(--muted);font-size:14.5px;line-height:1.45;margin:0 0 12px}
+  .arnau-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .arnau-steps li{display:inline-flex;align-items:center;gap:8px;background:#dff3ec;color:#0b4a38;border-radius:999px;padding:8px 13px 8px 8px;font-size:13.5px;font-weight:700;line-height:1.3}
+  .arnau-steps li i{font-style:normal;width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#007a87;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+  @media (prefers-color-scheme: dark){.arnau-steps li{background:#0f2f22;color:#c9f2dd}.arnau-steps li i{background:#35c4d6;color:#03242b}}
   .team{display:grid;gap:12px}
   @media(min-width:760px){.team{grid-template-columns:1fr 1fr}}
   .agent{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;text-align:left;cursor:pointer;width:100%;box-shadow:var(--shadow)}
@@ -192,6 +262,120 @@
   .svc.on .check{background:var(--teal);border-color:var(--teal)}
   .navrow{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .navrow .sp{flex:1}
+
+  /* Presupuestos · estilo Tu Dinero, Claro: tarjetas blancas, un color de acción */
+  #v-presupuestos{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+  #v-presupuestos .presu-title{font-family:inherit;font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:4px 0 6px}
+  #v-presupuestos .presu-lede{color:var(--muted);font-size:16.5px;line-height:1.4;margin:0 0 16px;max-width:560px}
+  .svc2{background:var(--card);border:1.5px solid var(--line);border-radius:18px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+  .svc2.on{border-color:#007a87;box-shadow:0 0 0 3px rgba(0,122,135,.16)}
+  .svc2-main{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;padding:15px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:72px}
+  .svc2-main:focus-visible{outline:3px solid #007a87;outline-offset:-3px}
+  .svc2-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#007a87}
+  .svc2-ic svg{width:25px;height:25px}
+  .svc2-txt{flex:1;min-width:0}
+  .svc2-txt strong{display:block;font-size:16.5px;line-height:1.25}
+  .svc2-txt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+  .svc2-txt small.svc2-range{color:#007a87;font-weight:700;margin-top:4px}
+  @media (prefers-color-scheme: dark){.svc2-txt small.svc2-range{color:#35c4d6}}
+  .svc2-price{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .svc2-price small{display:block;text-align:right;color:var(--muted);font-size:12px;font-weight:600}
+  .svc2 .check{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px}
+  .svc2.on .check{background:#007a87;border-color:#007a87}
+  .svc2-controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-top:1px solid var(--line);padding:12px 16px 14px}
+  .svc2-controls[hidden]{display:none}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty>span,.svc2-controls label{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+  .qty b{min-width:26px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+  .price-edit{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .price-edit input{width:118px;text-align:right;font-variant-numeric:tabular-nums;padding:10px 12px}
+  .svc2-remove{border:0;background:transparent;color:#b3261e;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:10px 4px}
+  @media(max-width:560px){
+    .svc2-main{display:grid;grid-template-columns:48px minmax(0,1fr) 28px;column-gap:12px;row-gap:6px;align-items:start}
+    .svc2-ic{grid-row:1/span 2}
+    .svc2-txt{grid-column:2}
+    .svc2-price{grid-column:2;text-align:left}
+    .svc2-price small{display:inline;margin-left:6px;text-align:left}
+    .svc2 .check{grid-column:3;grid-row:1;margin-top:10px}
+    .price-edit{margin-left:0}
+  }
+  @media (prefers-color-scheme: dark){.svc2.on{border-color:#35c4d6;box-shadow:0 0 0 3px rgba(53,196,214,.2)}.svc2.on .check{background:#35c4d6;border-color:#35c4d6;color:#03242b}.svc2-ic{color:#35c4d6}}
+  .custom-grid{display:grid;gap:10px}
+  @media(min-width:640px){.custom-grid{grid-template-columns:1fr 150px auto;align-items:end}}
+  .live-totals{position:sticky;bottom:16px;z-index:20;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(10,31,46,.16);padding:14px 18px;margin-top:16px}
+  @media(max-width:760px){.live-totals{bottom:calc(100px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}}
+  .live-totals .lt-rows{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .live-totals .lt-main{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+  .live-totals .lt-main span{font-weight:700;font-size:15px}
+  .live-totals .lt-main strong{font-size:36px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .live-totals .lt-monthly{color:#2c7a3f;font-weight:700;font-size:14px;margin-top:6px}
+  @media (prefers-color-scheme: dark){.live-totals .lt-monthly{color:#7dd79a}}
+  .btn-pdf{background:#007a87;color:#fff;width:100%;justify-content:center;min-height:58px;font-size:18px;border-radius:16px;margin-top:14px}
+  @media (prefers-color-scheme: dark){.btn-pdf{background:#35c4d6;color:#03242b}}
+  /* Precios de mercado · estilo Tu Dinero, Claro */
+  #v-precios{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+  #v-precios .presu-title{font-family:inherit;font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:4px 0 6px}
+  #v-precios .presu-lede{color:var(--muted);font-size:16.5px;line-height:1.4;margin:0 0 16px;max-width:580px}
+  .vs{display:grid;gap:10px;margin-bottom:14px}
+  @media(min-width:700px){.vs{grid-template-columns:1fr 1fr}}
+  .vs-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .vs-card.mine{border-color:#007a87;box-shadow:0 0 0 3px rgba(0,122,135,.14)}
+  .vs-card .vs-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .vs-card.mine .vs-label{color:#007a87}
+  .vs-big{font-size:clamp(30px,6.5vw,42px);line-height:1.05;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:0}
+  .vs-card .vs-sub{color:var(--muted);font-size:14.5px;line-height:1.45;margin:8px 0 0}
+  .vs-save{display:inline-block;margin-top:12px;background:#dff3ec;color:#0b6b4f;font-weight:700;font-size:14px;border-radius:999px;padding:7px 13px}
+  @media (prefers-color-scheme: dark){.vs-card.mine{border-color:#35c4d6;box-shadow:0 0 0 3px rgba(53,196,214,.18)}.vs-card.mine .vs-label{color:#35c4d6}.vs-save{background:#0f2f22;color:#7dd79a}}
+  .mkt{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .mkt-head{display:flex;align-items:center;gap:12px}
+  .mkt-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#007a87}
+  .mkt-ic svg{width:25px;height:25px}
+  @media (prefers-color-scheme: dark){.mkt-ic{color:#35c4d6}}
+  .mkt-txt{flex:1;min-width:0}
+  .mkt-txt strong{display:block;font-size:16.5px;line-height:1.25}
+  .mkt-txt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+  .mkt-price{font-weight:700;font-size:17px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mkt-price small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+  @media(max-width:480px){.mkt-price{font-size:15.5px}}
+  .cmp{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .cmp-row{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:9px;font-size:13.5px;font-weight:600}
+  .cmp-row .cmp-who{color:var(--muted)}
+  .cmp-row .cmp-val{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+  .cmp-bar i{display:block;height:100%;border-radius:999px;background:#8aa3b0}
+  .cmp-bar i.mine{background:#007a87}
+  @media (prefers-color-scheme: dark){.cmp-bar i.mine{background:#35c4d6}}
+  .roi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+  .roi .home-metric{min-height:96px}
+  @media(max-width:480px){.roi .home-metric{padding:12px}.roi .home-metric strong{font-size:26px}}
+  /* Crear · arquitectura de Arnau, estilo Tu Dinero, Claro */
+  #v-crear{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+  #v-crear .presu-title{font-family:inherit;font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:4px 0 6px}
+  #v-crear .presu-lede{color:var(--muted);font-size:16.5px;line-height:1.4;margin:0 0 14px;max-width:600px}
+  .cr-honest{display:flex;gap:12px;align-items:flex-start;background:#dff3ec;border:1.5px solid #bfe8d2;color:#0b4a38;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px;line-height:1.45}
+  .cr-honest svg{width:24px;height:24px;flex:0 0 24px;margin-top:1px}
+  @media (prefers-color-scheme: dark){.cr-honest{background:#0f2f22;border-color:#1d4d38;color:#c9f2dd}}
+  .cr-steps .stepdot{font-size:13px;padding:11px 4px}
+  @media(max-width:560px){.cr-steps .stepdot{font-size:12px;padding:10px 2px}.cr-steps .stepdot svg{display:none}}
+  .cr-h{font-size:22px;font-weight:700;letter-spacing:-.025em;margin:0 0 4px}
+  .cr-sub{color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 14px}
+  .cr-filter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(max-width:480px){.cr-filter{grid-template-columns:1fr}}
+  .cr-opt{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit;width:100%}
+  .cr-opt.on{border-color:#007a87;box-shadow:0 0 0 3px rgba(0,122,135,.16)}
+  .cr-opt .svc2-ic{margin-bottom:10px}
+  .cr-opt strong{display:block;font-size:16.5px;margin-bottom:3px}
+  .cr-opt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+  @media (prefers-color-scheme: dark){.cr-opt.on{border-color:#35c4d6;box-shadow:0 0 0 3px rgba(53,196,214,.2)}}
+  .cr-dossier textarea{min-height:62px}
+  .cr-team-row{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .cr-team-row h3{margin:0 0 3px;font-size:17px}
+  .cr-team-row p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .cr-owner{margin-left:auto;flex:0 0 auto;background:#dff3ec;color:#0b6b4f;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 11px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.cr-owner{background:#0f2f22;color:#7dd79a}}
+  @media(max-width:480px){.cr-team-row{flex-wrap:wrap}.cr-owner{margin-left:62px}}
+  .cr-summary{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);white-space:pre-wrap;font-size:15px;line-height:1.55;word-break:break-word}
   /* Documento presupuesto */
   .doc{background:#fff;color:#12242f;border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
   .doc-head{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0a1f2e;padding-bottom:14px;margin-bottom:14px}
@@ -200,6 +384,12 @@
   .doc th{text-align:left;color:#5b7180;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid #dbe7ec}
   .doc td{padding:10px 6px;border-bottom:1px solid #eef3f5;vertical-align:top}
   .doc td.r,.doc th.r{text-align:right;white-space:nowrap}
+  @media(max-width:560px){
+    .doc{padding:20px 14px}
+    .doc table{font-size:13.5px}
+    .doc th{padding:8px 3px;font-size:11px}
+    .doc td{padding:9px 3px}
+  }
   .totals{margin-left:auto;max-width:280px;width:100%;margin-top:14px}
   .totals div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
   .totals .grand{border-top:2px solid #0a1f2e;margin-top:6px;padding-top:10px;font-family:Outfit,sans-serif;font-weight:900;font-size:21px}
@@ -212,10 +402,6 @@
   .logo-show .big{width:84px;height:84px;flex:0 0 84px;border-radius:20px;background:#07141d;display:grid;place-items:center}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
-<link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
 
@@ -223,7 +409,7 @@
   <div class="top-in">
     <div class="brand">
       <div class="logo-mark">
-        <img src="data:image/png;base64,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" alt="Logo de FONSISNET Work IA" width="52" height="52" />
+        <img src="icon-512.png" alt="Logo de FONSISNET Work IA" width="52" height="52" />
       </div>
       <div>
         <div class="brand-name">FONSISNET <em>Work IA</em></div>
@@ -232,11 +418,13 @@
       <div class="brand-tag">Webs y apps con IA<br>para pymes de Mallorca</div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
-      <button class="tab" role="tab" aria-selected="true" data-go="inicio">Inicio</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="informe">Informe</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="equipo">JARVIS</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="clientes">Clientes</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="presupuestos">Presupuestos</button>
+      <button class="tab" role="tab" aria-selected="true" data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/></svg>Inicio</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="informe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M12 20V6"/><path d="M19 20v-9"/></svg>Informe</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="equipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h5.5L9.5 21.5 19 10h-5.5L13 2.5Z"/></svg>JARVIS</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg>Clientes</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="crear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Crear</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="presupuestos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>Presupuestos</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9-8-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Precios de mercado</button>
     </nav>
   </div>
 </header>
@@ -251,17 +439,17 @@
         <span class="home-example">Datos de ejemplo</span>
       </div>
       <h1 class="home-title">¿Qué toca hoy?</h1>
-      <p class="home-lede">Empieza por el presupuesto. Lo demás, de un vistazo.</p>
+      <p class="home-lede">Presupuesto primero. Lo demás, de un vistazo.</p>
       <button class="home-primary" type="button" data-go="presupuestos">
-        <span>Crear presupuesto en 3 pasos</span>
-        <span aria-hidden="true">→</span>
+        <span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>Crear presupuesto en 3 pasos</span>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></span>
       </button>
 
       <div class="home-metrics" aria-label="Datos de ejemplo de hoy">
-        <div class="home-metric"><strong>3</strong><span>Clientes en negociación</span></div>
-        <div class="home-metric"><strong>2</strong><span>Presupuestos pendientes</span></div>
-        <div class="home-metric"><strong>3</strong><span>Seguimientos de hoy</span></div>
-        <div class="home-metric"><strong>6</strong><span>Agentes activos hoy</span></div>
+        <div class="home-metric"><div class="home-metric-head"><strong>3</strong><span class="metric-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg></span></div><span>Clientes en negociación</span></div>
+        <div class="home-metric"><div class="home-metric-head"><strong>2</strong><span class="metric-ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg></span></div><span>Presupuestos pendientes</span></div>
+        <div class="home-metric"><div class="home-metric-head"><strong>3</strong><span class="metric-ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div><span>Seguimientos de hoy</span></div>
+        <div class="home-metric"><div class="home-metric-head"><strong>6</strong><span class="metric-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h5.5L9.5 21.5 19 10h-5.5L13 2.5Z"/></svg></span></div><span>Agentes activos hoy</span></div>
       </div>
 
       <div class="home-section-head">
@@ -270,17 +458,17 @@
       </div>
       <div class="home-tasks">
         <button class="home-task" type="button" data-go="presupuestos">
-          <span class="home-task-num">1</span>
+          <span class="home-task-ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg></span>
           <span><strong>Revisar un presupuesto pendiente</strong><small>Déjalo listo para enviar.</small></span>
           <span class="home-task-arrow" aria-hidden="true">›</span>
         </button>
         <button class="home-task" type="button" data-go="clientes">
-          <span class="home-task-num">2</span>
+          <span class="home-task-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg></span>
           <span><strong>Hacer un seguimiento</strong><small>Un cliente espera respuesta.</small></span>
           <span class="home-task-arrow" aria-hidden="true">›</span>
         </button>
         <button class="home-task" type="button" data-go="equipo">
-          <span class="home-task-num">3</span>
+          <span class="home-task-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
           <span><strong>Revisar borradores</strong><small>Nada se envía sin tu OK.</small></span>
           <span class="home-task-arrow" aria-hidden="true">›</span>
         </button>
@@ -297,12 +485,12 @@
       <p class="big-idea">IA y aplicaciones prácticas para pymes de Mallorca: menos llamadas perdidas, menos papel y menos administración repetitiva.</p>
       <p class="mini">Tu ventaja: proximidad local + conocimiento técnico. Empieza por instaladores, hostelería e inmobiliarias.</p>
       <div class="chips">
-        <span class="chip on">Manacor</span><span class="chip on">Llucmajor</span><span class="chip on">Algaida</span>
+        <span class="chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Manacor</span><span class="chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Llucmajor</span><span class="chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Algaida</span>
       </div>
     </div>
     <div class="grid2">
       <div class="card">
-        <h3>¿Dónde hay más oportunidad?</h3>
+        <h3 class="h-ic"><span class="ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>¿Dónde hay más oportunidad?</h3>
         <div class="bar-row"><label><span>Instaladores y talleres</span><span>Alta</span></label><div class="bar"><i style="width:90%"></i></div></div>
         <div class="bar-row"><label><span>Hostelería</span><span>Alta</span></label><div class="bar"><i style="width:78%"></i></div></div>
         <div class="bar-row"><label><span>Inmobiliarias</span><span>Media-alta</span></label><div class="bar"><i style="width:64%"></i></div></div>
@@ -310,34 +498,62 @@
         <p class="mini">Lectura visual de tu informe: webs antiguas, sin reservas online y sin atención automática por WhatsApp.</p>
       </div>
       <div class="card">
-        <h3>Qué vendes primero</h3>
+        <h3 class="h-ic"><span class="ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l4 4 7.5-8.5"/><path d="M15 7.5h5.5V13"/></svg></span>Qué vendes primero</h3>
         <p class="big-idea" style="font-size:17px">1 · Web nueva o actualizada<br>2 · App que ahorra horas de oficina<br>3 · Asistente IA que no pierde clientes</p>
         <p class="mini">Caso de referencia: Talleres Servera (Llucmajor) — web 3D + app de partes por voz.</p>
-        <div class="navrow"><button class="btn btn-teal" data-go="clientes">Ver empresas →</button><button class="btn btn-light" data-go="presupuestos">Hacer presupuesto</button></div>
+        <div class="navrow"><button class="btn btn-teal" data-go="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg>Ver empresas</button><button class="btn btn-light" data-go="presupuestos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>Hacer presupuesto</button></div>
       </div>
     </div>
   </section>
 
   <!-- EQUIPO / JARVIS -->
   <section class="view" id="v-equipo">
-    <div class="faraday">
+    <div class="jarvis">
       <div style="display:flex;gap:16px;align-items:center">
         <div class="bolt"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#5b4bc4"/></svg></div>
         <div><p class="kicker" style="color:#bdb2ff;margin:0">Coordinador</p><h2>JARVIS</h2></div>
       </div>
-      <p>Habla con JARVIS por turnos. Él asigna el encargo y te devuelve una respuesta para revisar. Nada se envía sin tu aprobación.</p>
+      <p>Habla con JARVIS por turnos. Él coordina con la arquitectura de Arnau, asigna el encargo y te devuelve una respuesta para revisar. Nada se envía sin tu aprobación.</p>
+    </div>
+
+    <div class="arnau" aria-label="JARVIS con la arquitectura de Arnau y el creador de agentes">
+      <div class="arnau-head">
+        <span class="arnau-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="5.5" r="2.4"/><circle cx="19" cy="18.5" r="2.4"/><path d="M7.2 10.8 16.8 6.7M7.2 13.2l9.6 4.1"/></svg></span>
+        <div>
+          <h3>JARVIS trabaja con la arquitectura de Arnau</h3>
+          <p>Orden claro para que ningún asunto se pierda ni se duplique.</p>
+        </div>
+      </div>
+      <ul class="arnau-rules">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Un asunto, un dueño</b><span>Cada tema tiene un solo responsable.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Máximo 5 hilos directos</b><span>Contigo hablan pocos, y solo lo necesario.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>JARVIS coordina, no ejecuta</b><span>Reparte el encargo y junta el resultado.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Sí o no en 100 palabras</b><span>Decisiones cortas, sin rodeos.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Nada irreversible sin tu sí</b><span>Sin el sí de Alfonso, no se hace.</span></div></li>
+      </ul>
+      <div class="arnau-creator">
+        <h4>Puede crear agentes o subagentes si es necesario</h4>
+        <p>Solo cuando hacen falta, siguiendo el creador de agentes:</p>
+        <ol class="arnau-steps">
+          <li><i>1</i>Filtro: bot, skill, rutina o script</li>
+          <li><i>2</i>Dossier de 4 líneas</li>
+          <li><i>3</i>Sí de Alfonso</li>
+          <li><i>4</i>Nace en modo borrador</li>
+          <li><i>5</i>Registro en la flota</li>
+        </ol>
+      </div>
     </div>
 
     <h2 class="section-title" style="margin-top:4px">Equipo de agentes</h2>
     <div class="team" id="team"></div>
 
     <div class="card" style="margin-top:16px">
-      <h3 style="font-size:20px">Encargar una tarea</h3>
+      <h3 class="h-ic" style="font-size:20px"><span class="ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></span>Encargar una tarea</h3>
       <p class="mini" id="selAgentText">Agente seleccionado: <b>JARVIS · Coordinador</b></p>
       <label class="f" for="taskInput">¿Qué necesitas?</label>
       <textarea id="taskInput" placeholder="Ej.: Prepara el presupuesto de una web nueva para un taller de Manacor"></textarea>
       <div class="navrow">
-        <button class="btn btn-dark" id="assignBtn">Asignar encargo →</button>
+        <button class="btn btn-dark" id="assignBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>Asignar encargo</button>
       </div>
       <div class="reply" id="replyBox" role="status" aria-live="polite"></div>
     </div>
@@ -345,7 +561,7 @@
 
   <!-- CLIENTES -->
   <section class="view" id="v-clientes">
-    <h1 style="font-size:32px;margin:4px 0 14px">Buscar empresas</h1>
+    <h1 class="h-ic" style="font-size:32px;margin:4px 0 14px"><span class="ic ic-cyan" style="width:48px;height:48px;flex-basis:48px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>Buscar empresas</h1>
     <div class="card">
       <label class="f" for="q" style="margin-top:0">Nombre o sector</label>
       <input type="text" id="q" placeholder="Ej.: instalaciones">
@@ -361,21 +577,21 @@
 
   <!-- PRESUPUESTOS -->
   <section class="view" id="v-presupuestos">
-    <h1 style="font-size:32px;margin:4px 0 6px">Nuevo presupuesto</h1>
-    <p class="mini" style="margin-bottom:16px">Tres pasos y listo: cliente, servicios y un documento bonito para enviar.</p>
+    <h1 class="presu-title">Nuevo presupuesto</h1>
+    <p class="presu-lede">Precios de mercado de Baleares: cada trabajo muestra su rango y un precio de partida que puedes ajustar. Al final, descarga el PDF con tu logo y envíaselo al cliente.</p>
     <div class="steps">
-      <div class="stepdot on" id="dot1">1 · Cliente</div>
-      <div class="stepdot" id="dot2">2 · Servicios</div>
-      <div class="stepdot" id="dot3">3 · Resumen</div>
+      <div class="stepdot on" id="dot1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c1-3.6 3.6-5.4 7-5.4s6 1.8 7 5.4"/></svg>1 · Cliente</div>
+      <div class="stepdot" id="dot2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>2 · Trabajos</div>
+      <div class="stepdot" id="dot3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>3 · PDF</div>
     </div>
 
     <!-- Paso 1 -->
     <div id="step1">
       <div class="card">
         <label class="f" for="cName" style="margin-top:0">Empresa cliente *</label>
-        <input type="text" id="cName" placeholder="Ej.: Talleres Servera">
+        <input type="text" id="cName" placeholder="Ej.: Talleres Servera" autocomplete="organization">
         <label class="f" for="cContact">Persona de contacto</label>
-        <input type="text" id="cContact" placeholder="Ej.: Toni">
+        <input type="text" id="cContact" placeholder="Ej.: Toni" autocomplete="name">
         <label class="f" for="cTown">Municipio</label>
         <select id="cTown"><option>Llucmajor</option><option>Manacor</option><option>Algaida</option><option>Otro municipio de Mallorca</option></select>
         <label class="f" for="cNum">Número de presupuesto</label>
@@ -383,30 +599,247 @@
         <label class="f" for="cValid">Validez</label>
         <select id="cValid"><option>30 días</option><option>15 días</option><option>60 días</option></select>
       </div>
-      <div class="navrow"><span class="sp"></span><button class="btn btn-dark" id="toStep2">Siguiente: servicios →</button></div>
+      <div class="navrow"><span class="sp"></span><button class="btn btn-dark" id="toStep2">Siguiente: trabajos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
     </div>
 
     <!-- Paso 2 -->
     <div id="step2" style="display:none">
-      <p class="mini" style="margin:0 0 12px">Toca para añadir o quitar. Los precios son los de tu propuesta tipo y se pueden ajustar en el resumen final hablando con el cliente.</p>
+      <p class="mini" style="margin:0 0 12px;font-size:15px">Toca un trabajo para añadirlo. Vendes a precio de mercado de Baleares: el precio de partida está dentro del rango y puedes ajustarlo a mano, junto con la cantidad. La oferta, solo si hace falta, va en el descuento de abajo.</p>
       <div id="svcList"></div>
-      <label class="f" for="cDisc">Descuento (%)</label>
-      <input type="number" id="cDisc" min="0" max="50" value="0" style="max-width:160px">
-      <label class="f" for="cNotes">Notas para el cliente (opcional)</label>
-      <textarea id="cNotes" placeholder="Ej.: Pago 50 % al inicio y 50 % a la entrega. Plazo estimado: 6–8 semanas."></textarea>
-      <div class="navrow"><button class="btn btn-light" id="back1">← Cliente</button><span class="sp"></span><button class="btn btn-dark" id="toStep3">Ver resumen →</button></div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="font-size:19px;margin-bottom:4px">Añadir un trabajo a medida</h3>
+        <p class="mini" style="margin-bottom:12px">Para lo que no esté en el catálogo: escribe el trabajo y su precio.</p>
+        <div class="custom-grid">
+          <div>
+            <label class="f" for="customName" style="margin-top:0">Trabajo</label>
+            <input type="text" id="customName" placeholder="Ej.: Formación del equipo (2 h)">
+          </div>
+          <div>
+            <label class="f" for="customPrice" style="margin-top:0">Precio (€)</label>
+            <input type="number" id="customPrice" min="0" step="1" inputmode="decimal" placeholder="0">
+          </div>
+          <button class="btn btn-teal" type="button" id="addCustom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir trabajo</button>
+        </div>
+        <div id="customList" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <label class="f" for="cDisc" style="margin-top:0">Descuento / oferta (%) — solo si hace falta</label>
+        <input type="number" id="cDisc" min="0" max="50" value="0" inputmode="decimal" style="max-width:160px">
+        <label class="f" for="cNotes">Notas para el cliente (opcional)</label>
+        <textarea id="cNotes" placeholder="Ej.: Pago 50 % al inicio y 50 % a la entrega. Plazo estimado: 6–8 semanas."></textarea>
+      </div>
+
+      <div class="live-totals" aria-live="polite">
+        <div class="lt-rows" id="ltRows"></div>
+        <div class="lt-main"><span>Total con IVA</span><strong id="ltTotal">0 €</strong></div>
+        <div class="lt-monthly" id="ltMonthly" hidden></div>
+      </div>
+
+      <div class="navrow"><button class="btn btn-light" id="back1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Cliente</button><span class="sp"></span><button class="btn btn-dark" id="toStep3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Ver presupuesto</button></div>
     </div>
 
     <!-- Paso 3 -->
     <div id="step3" style="display:none">
       <div class="doc" id="docOut"></div>
+      <button class="btn btn-pdf" type="button" id="pdfBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>
+        Descargar PDF con mi logo
+      </button>
       <div class="navrow">
-        <button class="btn btn-light" id="back2">← Servicios</button>
-        <button class="btn btn-teal" id="copyBtn">📋 Copiar resumen</button>
-        <a class="btn btn-grad" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp →</a>
-        <button class="btn btn-dark" id="dlBtn">⬇ Descargar</button>
+        <button class="btn btn-light" id="back2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Trabajos</button>
+        <button class="btn btn-light" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar resumen</button>
+        <a class="btn btn-grad" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar por WhatsApp</a>
       </div>
-      <p class="note">El botón de WhatsApp abre la app con el resumen ya escrito: tú eliges el contacto y pulsas enviar. Nada se envía solo.</p>
+      <p class="note">El PDF se descarga en tu móvil u ordenador y tú se lo envías al cliente por donde quieras. Nada se envía solo.</p>
+    </div>
+  </section>
+
+  <!-- PRECIOS DE MERCADO -->
+  <section class="view" id="v-precios">
+    <h1 class="presu-title">Precios de mercado en Baleares</h1>
+    <p class="presu-lede">Solo Baleares — Mallorca: Manacor, Llucmajor y Algaida. Para enseñar a tus clientes cuánto cuesta esto aquí… y cuánto se ahorran contigo. Si te lo piden, descárgalo en PDF con tu logo y envíaselo.</p>
+
+    <div class="vs">
+      <div class="vs-card">
+        <span class="vs-ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9-8-8Z"/><circle cx="8" cy="8" r="1.6"/></svg></span>
+        <p class="vs-label">Mercado en Baleares · estimación</p>
+        <p class="vs-big">8.000–15.000&nbsp;€</p>
+        <p class="vs-sub">App PWA + panel de control + agentes IA para una pyme balear, según la estimación de tu estudio. Y el soporte, 250–400&nbsp;€/mes.</p>
+      </div>
+      <div class="vs-card mine">
+        <span class="vs-ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+        <p class="vs-label">Con FONSISNET Work IA</p>
+        <p class="vs-big">4.000&nbsp;€</p>
+        <p class="vs-sub">+ 200&nbsp;€/mes de cuota de servicio. Ejemplo real: app por voz 3.200&nbsp;€ + web nueva 800&nbsp;€.</p>
+        <span class="vs-save">Te ahorras entre 4.000 y 11.000&nbsp;€</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:21px;margin-bottom:4px">La comparativa, en barras</h2>
+      <p class="mini" style="margin-bottom:6px">Mismo trabajo en Baleares, dos precios.</p>
+      <div class="cmp" style="border-top:0;padding-top:8px">
+        <div class="cmp-row"><span class="cmp-who">Baleares</span><span class="cmp-bar"><i style="width:100%"></i></span><span class="cmp-val">hasta 15.000&nbsp;€</span></div>
+        <div class="cmp-row"><span class="cmp-who">FONSISNET</span><span class="cmp-bar"><i class="mine" style="width:27%"></i></span><span class="cmp-val">4.000&nbsp;€</span></div>
+        <div class="cmp-row"><span class="cmp-who">Cuota Baleares</span><span class="cmp-bar"><i style="width:100%"></i></span><span class="cmp-val">hasta 400&nbsp;€/mes</span></div>
+        <div class="cmp-row"><span class="cmp-who">Tu cuota</span><span class="cmp-bar"><i class="mine" style="width:50%"></i></span><span class="cmp-val">200&nbsp;€/mes</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="font-family:inherit">Rangos estimados para pymes de Baleares</h2>
+    <div class="mkt">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/></svg></span>
+        <span class="mkt-txt"><strong>App PWA + panel + agentes IA</strong><small>Lo que tú ofreces por 4.000&nbsp;€</small></span>
+        <span class="mkt-price">8.000–15.000&nbsp;€<small>Baleares · est.</small></span>
+      </div>
+    </div>
+    <div class="mkt">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-6h5v6"/></svg></span>
+        <span class="mkt-txt"><strong>App nativa / ERP complejo</strong><small>Desarrollo a medida de gran alcance</small></span>
+        <span class="mkt-price">20.000–25.000&nbsp;€<small>o más</small></span>
+      </div>
+    </div>
+    <div class="mkt">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></span>
+        <span class="mkt-txt"><strong>Diagnóstico previo</strong><small>Estudio antes de empezar el proyecto</small></span>
+        <span class="mkt-price">900–1.500&nbsp;€<small>Baleares · est.</small></span>
+      </div>
+    </div>
+    <div class="mkt">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9.8 2.6 2.6.8a4 4  0 0 1-5.2 3.4L8 19.5a2 2 0 0 1-2.8-2.8l7.1-7.1a4 4 0 0 1 2.2-3.1Z"/></svg></span>
+        <span class="mkt-txt"><strong>Soporte y mantenimiento</strong><small>Tu cuota: 200&nbsp;€/mes</small></span>
+        <span class="mkt-price">250–400&nbsp;€/mes<small>Baleares · est.</small></span>
+      </div>
+    </div>
+    <div class="mkt">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.8V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.2M21 9.5V15"/></svg></span>
+        <span class="mkt-txt"><strong>Formación del equipo</strong><small>Según horas y personas</small></span>
+        <span class="mkt-price">400–2.000&nbsp;€<small>Baleares · est.</small></span>
+      </div>
+    </div>
+
+    <div class="mkt" style="margin-top:14px">
+      <div class="mkt-head">
+        <span class="mkt-ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="mkt-txt"><strong>Coste laboral medio en Baleares</strong><small>Cada hora que tu app ahorra vale esto · Fuente: INE</small></span>
+        <span class="mkt-price">24,52&nbsp;€/h<small>Baleares · INE</small></span>
+      </div>
+    </div>
+
+    <div class="roi" aria-label="Ejemplo Talleres Servera">
+      <div class="home-metric"><strong>4.000&nbsp;€</strong><span>Tu propuesta (app 3.200 + web 800)</span></div>
+      <div class="home-metric"><strong>200&nbsp;€/mes</strong><span>Tu cuota de servicio</span></div>
+      <div class="home-metric"><strong>5–11 meses</strong><span>Retorno estimado según escenario</span></div>
+    </div>
+    <p class="mini" style="margin:0 2px">Ejemplo: Talleres Servera. Rangos estimados para pymes de Baleares según tu estudio, orientativos y sin IVA; el presupuesto final depende del alcance de cada proyecto.</p>
+
+    <button class="btn btn-pdf" type="button" id="marketPdfBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>
+      Descargar PDF con mi logo
+    </button>
+    <div class="navrow">
+      <button class="btn btn-light" type="button" id="marketCopyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar resumen</button>
+      <a class="btn btn-grad" id="marketWaBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar resumen por WhatsApp</a>
+      <button class="btn btn-light" type="button" data-go="presupuestos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>Hacer el presupuesto</button>
+    </div>
+    <p class="note">El PDF se descarga en tu móvil u ordenador y tú se lo envías al cliente por donde quieras. Nada se envía solo.</p>
+  </section>
+
+  <!-- CREAR · apps y webs con la arquitectura de Arnau -->
+  <section class="view" id="v-crear">
+    <h1 class="presu-title">Crear y actualizar</h1>
+    <p class="presu-lede">Apps y webs con tus agentes y la arquitectura de Arnau: filtro antes de crear, un dueño por asunto y tu sí en todo lo irreversible.</p>
+    <div class="cr-honest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span><strong>Esta página prepara el encargo, no construye la app ni la web dentro de la oficina.</strong> La construcción la hace TESLA con FARADAY y contigo, paso a paso. Nada se envía solo.</span>
+    </div>
+    <div class="steps cr-steps">
+      <div class="stepdot on" id="crDot1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>1 · Tipo</div>
+      <div class="stepdot" id="crDot2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c1-3.6 3.6-5.4 7-5.4s6 1.8 7 5.4"/></svg>2 · Cliente</div>
+      <div class="stepdot" id="crDot3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1.5v-8L4 5Z"/></svg>3 · Filtro</div>
+      <div class="stepdot" id="crDot4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg>4 · Equipo</div>
+      <div class="stepdot" id="crDot5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>5 · Resumen</div>
+    </div>
+
+    <!-- Crear paso 1 -->
+    <div id="crStep1">
+      <h2 class="cr-h">¿Qué quieres crear o actualizar?</h2>
+      <p class="cr-sub">Toca una tarjeta. Cada una lleva su rango de precio de mercado de Baleares.</p>
+      <div id="crTypes"></div>
+      <div class="navrow"><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo2">Siguiente: cliente<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
+    </div>
+
+    <!-- Crear paso 2 -->
+    <div id="crStep2" style="display:none">
+      <h2 class="cr-h">Cliente y dolor</h2>
+      <p class="cr-sub">Entrevista breve, como pide Arnau: primero el dolor, una cosa cada vez. Sin dolor claro, no hay agente ni app que valga.</p>
+      <div class="card">
+        <label class="f" for="crName" style="margin-top:0">Empresa cliente *</label>
+        <input type="text" id="crName" placeholder="Ej.: Talleres Servera" autocomplete="organization">
+        <label class="f" for="crContact">Persona de contacto</label>
+        <input type="text" id="crContact" placeholder="Ej.: Toni" autocomplete="name">
+        <label class="f" for="crTown">Municipio</label>
+        <select id="crTown"><option>Llucmajor</option><option>Manacor</option><option>Algaida</option><option>Otro municipio de Mallorca</option></select>
+        <label class="f" for="crPain">¿Qué duele hoy? *</label>
+        <textarea id="crPain" placeholder="Ej.: Cada mañana se pierde 1 hora organizando trabajos y los partes se quedan en las furgonetas"></textarea>
+        <label class="f" for="crGoal">¿Qué quieres que pase?</label>
+        <textarea id="crGoal" placeholder="Ej.: Que cada técnico reciba su trabajo por WhatsApp y cierre el parte por voz con foto"></textarea>
+        <label class="f" for="crUsers">¿Quién lo usará?</label>
+        <select id="crUsers"><option>El equipo de la empresa</option><option>Los clientes de la empresa</option><option>El equipo y los clientes</option><option>Solo el dueño / la oficina</option></select>
+      </div>
+      <div class="navrow"><button class="btn btn-light" type="button" id="crBack1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Tipo</button><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo3">Siguiente: filtro Arnau<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
+    </div>
+
+    <!-- Crear paso 3 -->
+    <div id="crStep3" style="display:none">
+      <h2 class="cr-h">Filtro de Arnau</h2>
+      <p class="cr-sub">Antes de crear nada: ¿esto necesita juicio propio, o lo resuelve una skill, una rutina o un script? Si no razona, es código.</p>
+      <div class="cr-filter" id="crFilters"></div>
+      <div class="card cr-dossier">
+        <h3 style="font-size:20px;margin-bottom:4px">Dossier de 4 líneas</h3>
+        <p class="mini" style="margin-bottom:6px">Si no cabe en 4 líneas, no es un agente o son dos. Revísalo y ajústalo: nace en modo borrador y necesita tu sí.</p>
+        <label class="f" for="crD1">1 · Qué hace</label>
+        <textarea id="crD1"></textarea>
+        <label class="f" for="crD2">2 · Qué no hace</label>
+        <textarea id="crD2"></textarea>
+        <label class="f" for="crD3">3 · Qué necesita tu sí</label>
+        <textarea id="crD3"></textarea>
+        <label class="f" for="crD4">4 · Cómo sabremos que funciona</label>
+        <textarea id="crD4"></textarea>
+      </div>
+      <div class="navrow"><button class="btn btn-light" type="button" id="crBack2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Cliente</button><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo4">Siguiente: equipo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
+    </div>
+
+    <!-- Crear paso 4 -->
+    <div id="crStep4" style="display:none">
+      <h2 class="cr-h">Equipo asignado</h2>
+      <p class="cr-sub">Un dueño único por asunto: los demás consultan al dueño, nadie copia datos. Tú hablas con pocos hilos directos — máximo 5, como manda Arnau.</p>
+      <div id="crTeam"></div>
+      <div class="navrow"><button class="btn btn-light" type="button" id="crBack3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Filtro</button><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo5">Siguiente: resumen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
+    </div>
+
+    <!-- Crear paso 5 -->
+    <div id="crStep5" style="display:none">
+      <h2 class="cr-h">Encargo listo</h2>
+      <p class="cr-sub">Cópialo y pégaselo a FARADAY o invoca TESLA con él. O pasa directo a Presupuestos con el trabajo ya elegido.</p>
+      <div class="cr-summary" id="crSummary"></div>
+      <button class="btn btn-pdf" type="button" id="crToBudget">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg>
+        Pasar a Presupuestos con el trabajo elegido
+      </button>
+      <div class="navrow">
+        <button class="btn btn-light" type="button" id="crBack4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Equipo</button>
+        <button class="btn btn-light" type="button" id="crCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar encargo</button>
+        <a class="btn btn-grad" id="crWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar por WhatsApp</a>
+      </div>
+      <p class="note">Nada se envía solo: tú copias o envías el encargo cuando des tu sí. Al aprobarlo, el asunto se registra en tu registro de flota con su dueño único.</p>
     </div>
   </section>
 
@@ -416,8 +849,41 @@
   </footer>
 </div>
 
+<nav class="bnav" aria-label="Secciones">
+  <button class="bnav-item" type="button" data-go="inicio" aria-current="page">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/></svg></span>
+    Inicio
+  </button>
+  <button class="bnav-item" type="button" data-go="informe">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M12 20V6"/><path d="M19 20v-9"/></svg></span>
+    Informe
+  </button>
+  <button class="bnav-item" type="button" data-go="crear">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+    Crear
+  </button>
+  <button class="bnav-plus" type="button" data-go="presupuestos" aria-label="Crear presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="28" height="28" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="bnav-item" type="button" data-go="equipo">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h5.5L9.5 21.5 19 10h-5.5L13 2.5Z"/></svg></span>
+    JARVIS
+  </button>
+  <button class="bnav-item" type="button" data-go="clientes">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg></span>
+    Clientes
+  </button>
+  <button class="bnav-item" type="button" data-go="presupuestos">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L19 8v12.5H7z"/><path d="M14 3.5V8h5"/><path d="M10 13h5M10 16.5h5"/></svg></span>
+    Presupuestos
+  </button>
+  <button class="bnav-item" type="button" data-go="precios">
+    <span class="bnav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9-8-8Z"/><circle cx="8" cy="8" r="1.6"/></svg></span>
+    Precios
+  </button>
+</nav>
+
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -431,6 +897,9 @@
     $$(".view").forEach(function(v){v.classList.remove("active")});
     $("#v-"+id).classList.add("active");
     $$(".tab").forEach(function(t){t.setAttribute("aria-selected", t.getAttribute("data-go")===id ? "true":"false")});
+    $$(".bnav-item").forEach(function(t){
+      if(t.getAttribute("data-go")===id){t.setAttribute("aria-current","page")}else{t.removeAttribute("aria-current")}
+    });
     window.scrollTo({top:0,behavior:"smooth"});
   }
   document.addEventListener("click",function(e){
@@ -439,18 +908,18 @@
 
   /* Equipo */
   var AGENTS=[
-    {id:"jarvis",name:"JARVIS",role:"Coordinador",desc:"Recibe tu encargo y lo reparte al equipo.",icon:"⚡",cls:"ic-violet",reply:"He repartido tu encargo y te traigo el resultado para que lo revises antes de enviar nada."},
-    {id:"ada",name:"ADA",role:"Secretaría",desc:"Consulta la agenda y prepara tareas.",icon:"🗓️",cls:"ic-lime",reply:"He revisado la agenda y te he preparado la tarea con fecha y recordatorio."},
-    {id:"hertz",name:"HERTZ",role:"Comercial",desc:"Consulta oportunidades y redacta propuestas.",icon:"📈",cls:"ic-cyan",reply:"He preparado una propuesta breve y clara, lista para que la revises."},
-    {id:"volta",name:"VOLTA",role:"Administración",desc:"Prepara borradores de presupuesto.",icon:"🧾",cls:"ic-amber",reply:"He preparado el borrador de presupuesto. Puedes abrirlo en la pestaña Presupuestos y ajustarlo en 3 pasos."},
-    {id:"ford",name:"FORD",role:"Contabilidad",desc:"Resume cobros y pagos registrados.",icon:"⚖️",cls:"ic-cyan",reply:"He resumido los cobros y pagos registrados para que veas el estado de un vistazo."},
-    {id:"paul",name:"PAUL",role:"Ventas",desc:"Prepara embudos y calendarios de contenido.",icon:"🎯",cls:"ic-lime",reply:"He preparado el embudo de ventas y un calendario de contenido sencillo para esta semana."}
+    {id:"jarvis",name:"JARVIS",role:"Coordinador",desc:"Coordina con la arquitectura de Arnau: recibe tu encargo, lo reparte a un dueño y puede crear agentes si es necesario.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h5.5L9.5 21.5 19 10h-5.5L13 2.5Z"/></svg>',cls:"ic-violet",reply:"He repartido tu encargo y te traigo el resultado para que lo revises antes de enviar nada."},
+    {id:"ada",name:"ADA",role:"Secretaría",desc:"Consulta la agenda y prepara tareas.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h3"/></svg>',cls:"ic-lime",reply:"He revisado la agenda y te he preparado la tarea con fecha y recordatorio."},
+    {id:"hertz",name:"HERTZ",role:"Comercial",desc:"Consulta oportunidades y redacta propuestas.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 12l4 4 7.5-8.5"/><path d="M15 7.5h5.5V13"/></svg>',cls:"ic-cyan",reply:"He preparado una propuesta breve y clara, lista para que la revises."},
+    {id:"volta",name:"VOLTA",role:"Administración",desc:"Prepara borradores de presupuesto.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20z"/><path d="M9 8h6M9 12h6"/></svg>',cls:"ic-amber",reply:"He preparado el borrador de presupuesto. Puedes abrirlo en la pestaña Presupuestos y ajustarlo en 3 pasos."},
+    {id:"ford",name:"FORD",role:"Contabilidad",desc:"Resume cobros y pagos registrados.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6ZM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6Z"/></svg>',cls:"ic-cyan",reply:"He resumido los cobros y pagos registrados para que veas el estado de un vistazo."},
+    {id:"paul",name:"PAUL",role:"Ventas",desc:"Prepara embudos y calendarios de contenido.",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',cls:"ic-lime",reply:"He preparado el embudo de ventas y un calendario de contenido sencillo para esta semana."}
   ];
   var selected=AGENTS[0];
   var team=$("#team");
   AGENTS.slice(1).forEach(function(a){
     var btn=document.createElement("button");btn.className="agent";btn.type="button";
-    btn.innerHTML='<div class="ic '+a.cls+'" style="font-size:25px">'+a.icon+'</div><div><h3>'+a.name+' <span>· '+a.role+'</span></h3><p>'+a.desc+'</p></div>';
+    btn.innerHTML='<div class="ic '+a.cls+'">'+a.icon+'</div><div><h3>'+a.name+' <span>· '+a.role+'</span></h3><p>'+a.desc+'</p></div>';
     btn.addEventListener("click",function(){selectAgent(a,btn)});
     team.appendChild(btn);
   });
@@ -488,32 +957,156 @@
       return (!q || (x.n+" "+x.s).toLowerCase().indexOf(q)>-1) && (!town || x.t===town) && (!prio || x.p===prio);
     });
     $("#count").textContent=list.length+" empresa"+(list.length===1?"":"s")+" en esta muestra · 20 en tu informe completo";
+    var SECTOR_ICONS={
+      "Instalaciones":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9.8 2.6 2.6.8a4 4 0 0 1-5.2 3.4L8 19.5a2 2 0 0 1-2.8-2.8l7.1-7.1a4 4 0 0 1 2.2-3.1Z"/></svg>',
+      "Hostelería":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h11A1.5 1.5 0 0 1 19 5.5V21"/><path d="M3.5 21h17M9 21v-4h6v4M9 8h.01M12 8h.01M15 8h.01M9 11.5h.01M15 11.5h.01"/></svg>',
+      "Inmobiliarias":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+      "Talleres":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5l2 7"/><path d="M3.5 16.5h17V20h-2.5v-1.8H6V20H3.5z"/><circle cx="7.5" cy="13.5" r="1.1"/><circle cx="16.5" cy="13.5" r="1.1"/></svg>',
+      "Salud":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7Z"/></svg>',
+      "Comercio":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2L5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>'
+    };
+    var SECTOR_CLS={"Instalaciones":"ic-cyan","Hostelería":"ic-amber","Inmobiliarias":"ic-violet","Talleres":"ic-lime","Salud":"ic-cyan","Comercio":"ic-amber"};
+    function sectorIcon(x){
+      var key=Object.keys(SECTOR_ICONS).filter(function(k){return x.s.indexOf(k)>-1})[0]||"Comercio";
+      return '<span class="prospect-ic '+SECTOR_CLS[key]+'">'+SECTOR_ICONS[key]+'</span>';
+    }
     $("#plist").innerHTML=list.length? list.map(function(x){
-      return '<div class="prospect"><div><h3>'+x.n+'</h3><p>'+x.t+' · '+x.s+(x.tel?'<br>☎ '+x.tel:'')+'</p><span class="opp">'+x.o+'</span></div><span class="prio '+x.p+'">Prioridad '+x.p+'</span></div>';
+      return '<div class="prospect">'+sectorIcon(x)+'<div><h3>'+x.n+'</h3><p>'+x.t+' · '+x.s+(x.tel?'<br><span class="tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>'+x.tel+'</span>':'')+'</p><span class="opp">'+x.o+'</span></div><span class="prio '+x.p+'">Prioridad '+x.p+'</span></div>';
     }).join("") : '<div class="card"><p class="mini">Sin resultados con esos filtros. Prueba con «Todos».</p></div>';
   }
   ["q","town","prio"].forEach(function(id){$("#"+id).addEventListener("input",renderProspects);$("#"+id).addEventListener("change",renderProspects)});
   renderProspects();
 
   /* Presupuestos */
+  function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function eur2(n){return n.toLocaleString("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:(Math.round(n*100)%100===0?0:2),maximumFractionDigits:2})}
+  var ICONS={
+    web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>',
+    update:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5v4h-4"/></svg>',
+    app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/></svg>',
+    voice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>',
+    maint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9.8 2.6 2.6.8a4 4 0 0 1-5.2 3.4L8 19.5a2 2 0 0 1-2.8-2.8l7.1-7.1a4 4 0 0 1 2.2-3.1Z"/></svg>',
+    booking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h3"/></svg>',
+    shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2L5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>',
+    agents:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.5M9 4.5h6"/><circle cx="9.2" cy="13.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.2" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/></svg>',
+    diag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>',
+    training:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.8V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.2M21 9.5V15"/></svg>',
+    custom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+  /* Precios de mercado de Baleares (estudio 13-12-2026): rango publicado y precio de partida editable dentro del rango. Sin tarifa propia todavía; la oferta va en el descuento. */
   var SERVICES=[
-    {id:"web",name:"Web nueva profesional",desc:"Diseño moderno, móvil primero y lista para Google.",price:800,icon:"🌐",cls:"ic-cyan",on:true},
-    {id:"update",name:"Actualización / rediseño web",desc:"Puesta al día de una web existente.",price:490,icon:"✨",cls:"ic-lime",on:false},
-    {id:"app",name:"App operativa a medida",desc:"App interna para organizar trabajos y ahorrar horas.",price:3200,icon:"📱",cls:"ic-violet",on:false},
-    {id:"voice",name:"Asistente IA por voz",desc:"Coordinación y encargos hablando, sin teclear.",price:950,icon:"🎙️",cls:"ic-amber",on:false},
-    {id:"wa",name:"Automatización WhatsApp",desc:"Avisos y respuestas automáticas a clientes.",price:390,icon:"💬",cls:"ic-lime",on:false},
-    {id:"maint",name:"Cuota mensual de servicio",desc:"Mantenimiento, mejoras y soporte. Se factura al mes.",price:200,icon:"🛠️",cls:"ic-cyan",monthly:true,on:false}
+    {id:"web",name:"Web corporativa profesional",desc:"Hasta 5–6 páginas, móvil primero y lista para Google.",range:"Mercado Baleares: 990–3.500 €",price:1800,qty:1,icon:"web",cls:"ic-cyan",on:true},
+    {id:"booking",name:"Web con reservas / multiidioma",desc:"Reservas online y varios idiomas para captar clientes.",range:"Mercado Baleares: 1.800–3.500 €",price:2500,qty:1,icon:"booking",cls:"ic-lime",on:false},
+    {id:"shop",name:"Tienda online",desc:"Catálogo, pagos y pedidos desde el móvil.",range:"Mercado Baleares: desde 2.500 €",price:2500,qty:1,icon:"shop",cls:"ic-amber",on:false},
+    {id:"pwa",name:"App PWA de trabajo",desc:"App instalable para organizar trabajos y ahorrar horas.",range:"Mercado Baleares: 3.880–7.500 €",price:4900,qty:1,icon:"app",cls:"ic-violet",on:false},
+    {id:"app",name:"App iOS + Android sencilla",desc:"App sencilla para iPhone y Android.",range:"Mercado Baleares: 7.500–15.000 €",price:8500,qty:1,icon:"app",cls:"ic-violet",on:false},
+    {id:"agents",name:"Automatización / agentes IA",desc:"Agentes IA y avisos automáticos por WhatsApp.",range:"Mercado Baleares: desde 3.000 €",price:3000,qty:1,icon:"agents",cls:"ic-amber",on:false},
+    {id:"diag",name:"Diagnóstico previo",desc:"Estudio previo: qué necesita la empresa y qué retorno esperar.",range:"Mercado Baleares: 900–1.500 €",price:1200,qty:1,icon:"diag",cls:"ic-cyan",on:false},
+    {id:"maintweb",name:"Mantenimiento web",desc:"Actualizaciones, copias y cambios pequeños cada mes.",range:"Mercado Baleares: 60–150 €/mes",price:99,qty:1,icon:"update",cls:"ic-lime",monthly:true,on:false},
+    {id:"support",name:"Soporte app + agentes",desc:"Soporte de la app y los agentes, mejoras y seguimiento.",range:"Mercado Baleares: 250–400 €/mes",price:300,qty:1,icon:"maint",cls:"ic-cyan",monthly:true,on:false},
+    {id:"training",name:"Formación del equipo",desc:"Formación práctica del equipo para usar la web o la app.",range:"Mercado Baleares: 400–2.000 €",price:800,qty:1,icon:"training",cls:"ic-lime",on:false}
   ];
-  var svcList=$("#svcList");
-  SERVICES.forEach(function(s){
-    var b=document.createElement("button");b.type="button";b.className="svc"+(s.on?" on":"");b.setAttribute("data-svc",s.id);
-    b.innerHTML='<div class="ic '+s.cls+'">'+s.icon+'</div><div><h3>'+s.name+'</h3><p>'+s.desc+'</p></div><span class="price">'+eur(s.price)+(s.monthly?"/mes":"")+'</span><span class="check">'+(s.on?"✓":"")+'</span>';
-    b.addEventListener("click",function(){
-      s.on=!s.on;b.classList.toggle("on",s.on);
-      b.querySelector(".check").textContent=s.on?"✓":"";
+  var CUSTOM=[]; var customSeq=0;
+
+  function priceHtml(item){
+    var sub=(item.on&&item.qty>1)
+      ? '<small>× '+item.qty+' = '+eur2(item.price*item.qty)+(item.monthly?"/mes":"")+'</small>'
+      : (item.range?'<small>precio de partida</small>':'');
+    return eur2(item.price)+(item.monthly?"/mes":"")+sub;
+  }
+  function lineCard(item,opts){
+    opts=opts||{};
+    var wrap=document.createElement("div");
+    wrap.className="svc2"+(item.on?" on":"");
+    wrap.innerHTML=
+      '<button type="button" class="svc2-main" aria-pressed="'+(!!item.on)+'">'+
+        '<span class="svc2-ic '+item.cls+'">'+ICONS[item.icon]+'</span>'+
+        '<span class="svc2-txt"><strong>'+esc(item.name)+'</strong><small>'+esc(item.desc)+'</small>'+
+          (item.range?'<small class="svc2-range">'+esc(item.range)+'</small>':'')+'</span>'+
+        '<span class="svc2-price">'+priceHtml(item)+'</span>'+
+        '<span class="check">'+(item.on?"✓":"")+'</span>'+
+      '</button>'+
+      '<div class="svc2-controls"'+(item.on?"":" hidden")+'>'+
+        '<div class="qty"><span>Cantidad</span>'+
+          '<button type="button" data-act="dec" aria-label="Quitar uno">−</button><b>'+item.qty+'</b>'+
+          '<button type="button" data-act="inc" aria-label="Añadir uno">+</button></div>'+
+        '<label class="price-edit">Precio '+(item.monthly?"€/mes":"€")+
+          ' <input type="number" min="0" step="1" inputmode="decimal" value="'+item.price+'" aria-label="Precio de '+esc(item.name)+'"></label>'+
+        (opts.removable?'<button type="button" class="svc2-remove">Quitar trabajo</button>':'')+
+      '</div>';
+    wrap.querySelector(".svc2-main").addEventListener("click",function(){
+      if(opts.removable){return}
+      item.on=!item.on; renderServices(); renderTotals();
     });
-    svcList.appendChild(b);
+    wrap.querySelector('[data-act="dec"]').addEventListener("click",function(){
+      item.qty=Math.max(1,item.qty-1); renderServices(); renderCustom(); renderTotals();
+    });
+    wrap.querySelector('[data-act="inc"]').addEventListener("click",function(){
+      item.qty=Math.min(99,item.qty+1); renderServices(); renderCustom(); renderTotals();
+    });
+    var priceInput=wrap.querySelector(".price-edit input");
+    priceInput.addEventListener("input",function(){
+      var v=parseFloat(priceInput.value);
+      item.price=isNaN(v)||v<0?0:v;
+      renderTotals();
+      wrap.querySelector(".svc2-price").innerHTML=priceHtml(item);
+    });
+    if(opts.removable){
+      wrap.querySelector(".svc2-remove").addEventListener("click",function(){
+        CUSTOM=CUSTOM.filter(function(x){return x!==item});
+        renderCustom(); renderTotals(); toast("Trabajo quitado");
+      });
+    }
+    return wrap;
+  }
+  function renderServices(){
+    var list=$("#svcList"); list.innerHTML="";
+    SERVICES.forEach(function(s){list.appendChild(lineCard(s))});
+  }
+  function renderCustom(){
+    var list=$("#customList"); list.innerHTML="";
+    CUSTOM.forEach(function(c){list.appendChild(lineCard(c,{removable:true}))});
+  }
+  renderServices(); renderCustom();
+
+  $("#addCustom").addEventListener("click",function(){
+    var name=$("#customName").value.trim();
+    var price=parseFloat($("#customPrice").value);
+    if(!name){toast("Escribe el nombre del trabajo");$("#customName").focus();return}
+    if(isNaN(price)||price<0){toast("Escribe el precio del trabajo");$("#customPrice").focus();return}
+    customSeq++;
+    CUSTOM.push({id:"custom"+customSeq,name:name,desc:"Trabajo a medida",price:price,qty:1,icon:"custom",cls:"ic-amber",on:true});
+    $("#customName").value=""; $("#customPrice").value="";
+    renderCustom(); renderTotals();
+    toast("Trabajo añadido: "+name);
   });
+
+  function calc(){
+    var items=SERVICES.filter(function(s){return s.on}).concat(CUSTOM);
+    var once=items.filter(function(s){return !s.monthly});
+    var monthly=items.filter(function(s){return s.monthly});
+    var sub=once.reduce(function(a,s){return a+s.price*s.qty},0);
+    var discPct=Math.min(50,Math.max(0,parseFloat($("#cDisc").value)||0));
+    var disc=Math.round(sub*discPct)/100;
+    var base=sub-disc, iva=Math.round(base*21)/100, total=base+iva;
+    var mTotal=monthly.reduce(function(a,s){return a+s.price*s.qty},0);
+    return {items:items,once:once,monthly:monthly,sub:sub,disc:disc,discPct:discPct,base:base,iva:iva,total:total,mTotal:mTotal};
+  }
+  function renderTotals(){
+    var c=calc();
+    $("#ltRows").innerHTML=
+      "<span>Subtotal <b>"+eur2(c.sub)+"</b></span>"+
+      (c.disc?"<span>Descuento <b>−"+eur2(c.disc)+"</b></span>":"")+
+      "<span>IVA 21 % <b>"+eur2(c.iva)+"</b></span>";
+    $("#ltTotal").textContent=eur2(c.total);
+    var m=$("#ltMonthly");
+    if(c.mTotal){m.hidden=false;m.textContent="+ Cuota mensual: "+eur2(c.mTotal)+"/mes (se factura aparte)"}
+    else{m.hidden=true;m.textContent=""}
+  }
+  $("#cDisc").addEventListener("input",renderTotals);
+  renderTotals();
+
   function setStep(n){
     [1,2,3].forEach(function(i){
       $("#step"+i).style.display=(i===n?"block":"none");
@@ -528,44 +1121,47 @@
   $("#back1").addEventListener("click",function(){setStep(1)});
   $("#back2").addEventListener("click",function(){setStep(2)});
   $("#toStep3").addEventListener("click",function(){
-    if(!SERVICES.some(function(s){return s.on})){toast("Elige al menos un servicio");return}
+    if(!calc().items.length){toast("Elige al menos un trabajo");return}
     buildDoc();setStep(3);
   });
-  function calc(){
-    var once=SERVICES.filter(function(s){return s.on&&!s.monthly});
-    var monthly=SERVICES.filter(function(s){return s.on&&s.monthly});
-    var sub=once.reduce(function(a,s){return a+s.price},0);
-    var disc=Math.round(sub*(parseFloat($("#cDisc").value)||0)/100);
-    var base=sub-disc, iva=Math.round(base*0.21), total=base+iva;
-    var mTotal=monthly.reduce(function(a,s){return a+s.price},0);
-    return {once:once,monthly:monthly,sub:sub,disc:disc,base:base,iva:iva,total:total,mTotal:mTotal};
+
+  function todayEs(){
+    var t=new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+    return t;
   }
   var lastText="";
   function buildDoc(){
     var c=calc(), name=$("#cName").value.trim(), contact=$("#cContact").value.trim(), town=$("#cTown").value;
-    var rows=c.once.map(function(s){return "<tr><td><b>"+s.name+"</b><br><span style='color:#5b7180;font-size:13px'>"+s.desc+"</span></td><td class='r'>"+eur(s.price)+"</td></tr>"}).join("");
-    var totals="<div><span>Subtotal</span><b>"+eur(c.sub)+"</b></div>"+
-      (c.disc?"<div><span>Descuento</span><b>−"+eur(c.disc)+"</b></div>":"")+
-      "<div><span>IVA (21 %)</span><b>"+eur(c.iva)+"</b></div>"+
-      "<div class='grand'><span>Total</span><span>"+eur(c.total)+"</span></div>";
-    var monthlyHtml=c.mTotal? "<div class='monthly'>+ Cuota mensual de servicio: "+eur(c.mTotal)+"/mes (sin permanencia, se factura aparte)</div>":"";
+    var rows=c.once.map(function(s){
+      return "<tr><td><b>"+esc(s.name)+"</b><br><span style='color:#5b7180;font-size:13px'>"+esc(s.desc)+"</span></td>"+
+        "<td class='r'>"+s.qty+"</td><td class='r'>"+eur2(s.price)+"</td><td class='r'><b>"+eur2(s.price*s.qty)+"</b></td></tr>";
+    }).join("");
+    var mRows=c.monthly.map(function(s){
+      return "<tr><td><b>"+esc(s.name)+"</b><br><span style='color:#5b7180;font-size:13px'>"+esc(s.desc)+"</span></td>"+
+        "<td class='r'>"+s.qty+"</td><td class='r'>"+eur2(s.price)+"/mes</td><td class='r'><b>"+eur2(s.price*s.qty)+"/mes</b></td></tr>";
+    }).join("");
+    var totals="<div><span>Subtotal</span><b>"+eur2(c.sub)+"</b></div>"+
+      (c.disc?"<div><span>Descuento ("+c.discPct+" %)</span><b>−"+eur2(c.disc)+"</b></div>":"")+
+      "<div><span>IVA (21 %)</span><b>"+eur2(c.iva)+"</b></div>"+
+      "<div class='grand'><span>Total</span><span>"+eur2(c.total)+"</span></div>";
+    var monthlyHtml=c.mTotal? "<div class='monthly'>+ Cuota mensual de servicio: "+eur2(c.mTotal)+"/mes (sin permanencia, se factura aparte)</div>":"";
     var notes=$("#cNotes").value.trim();
     $("#docOut").innerHTML=
-      "<div class='doc-head'><div class='logo-mark' style='width:48px;height:48px;flex-basis:48px;border-radius:12px'>"+
-      "<svg width='36' height='36' viewBox='0 0 48 48' fill='none'><defs><linearGradient id='lg3' x1='4' y1='44' x2='44' y2='4'><stop stop-color='#00c2e8'/><stop offset='.55' stop-color='#37d99a'/><stop offset='1' stop-color='#b8e62e'/></linearGradient></defs><path d='M14 42 V6 H36' stroke='url(#lg3)' stroke-width='5' stroke-linecap='round'/><path d='M14 24 H30' stroke='url(#lg3)' stroke-width='5' stroke-linecap='round'/><circle cx='14' cy='6' r='4.5' fill='#00c2e8'/><circle cx='36' cy='6' r='4.5' fill='#b8e62e'/><circle cx='14' cy='24' r='4.5' fill='#37d99a'/><circle cx='30' cy='24' r='4' fill='#00c2e8'/><circle cx='14' cy='42' r='4.5' fill='#37d99a'/></svg></div>"+
+      "<div class='doc-head'><div class='logo-mark' style='width:52px;height:52px;flex-basis:52px;border-radius:12px'>"+
+      "<img src='icon-512.png' alt='Logo de FONSISNET Work IA' width='52' height='52'></div>"+
       "<div><h3>FONSISNET Work IA</h3><p style='margin:2px 0 0;color:#5b7180;font-size:13px'>Consultoría de IA · Mallorca</p></div>"+
-      "<div style='margin-left:auto;text-align:right'><b>"+$("#cNum").value+"</b><br><span style='color:#5b7180;font-size:13px'>10 de diciembre de 2026</span></div></div>"+
-      "<p style='margin:0 0 4px'><b>Cliente:</b> "+name.replace(/</g,"&lt;")+(contact?" · "+contact.replace(/</g,"&lt;"):"")+" · "+town+"</p>"+
-      "<table><thead><tr><th>Servicio</th><th class='r'>Importe</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+      "<div style='margin-left:auto;text-align:right'><b>"+esc($("#cNum").value)+"</b><br><span style='color:#5b7180;font-size:13px'>"+todayEs()+"</span></div></div>"+
+      "<p style='margin:0 0 4px'><b>Cliente:</b> "+esc(name)+(contact?" · "+esc(contact):"")+" · "+esc(town)+"</p>"+
+      "<table><thead><tr><th>Trabajo</th><th class='r'>Cant.</th><th class='r'>Precio</th><th class='r'>Importe</th></tr></thead><tbody>"+rows+mRows+"</tbody></table>"+
       "<div class='totals'>"+totals+"</div>"+monthlyHtml+
-      (notes?"<p class='note'><b>Condiciones:</b> "+notes.replace(/</g,"&lt;")+"</p>":"")+
-      "<p class='note'>Presupuesto válido durante "+$("#cValid").value+". Precios sin IVA salvo el total indicado. FONSISNET Work IA · Mallorca.</p>";
-    var lines=["PRESUPUESTO "+$("#cNum").value+" — FONSISNET Work IA","Cliente: "+name+(contact?" ("+contact+")":"")+" · "+town,""];
-    c.once.forEach(function(s){lines.push("• "+s.name+": "+eur(s.price))});
-    lines.push("","Subtotal: "+eur(c.sub));
-    if(c.disc)lines.push("Descuento: −"+eur(c.disc));
-    lines.push("IVA (21 %): "+eur(c.iva),"TOTAL: "+eur(c.total));
-    if(c.mTotal)lines.push("Cuota mensual de servicio: "+eur(c.mTotal)+"/mes");
+      (notes?"<p class='note'><b>Condiciones:</b> "+esc(notes)+"</p>":"")+
+      "<p class='note'>Presupuesto válido durante "+esc($("#cValid").value)+". Precios sin IVA salvo el total indicado. FONSISNET Work IA · Mallorca.</p>";
+    var lines=["PRESUPUESTO "+$("#cNum").value+" — FONSISNET Work IA","Cliente: "+name+(contact?" ("+contact+")":"")+" · "+town,"Fecha: "+todayEs(),""];
+    c.once.forEach(function(s){lines.push("• "+s.name+(s.qty>1?" × "+s.qty:"")+": "+eur2(s.price*s.qty))});
+    lines.push("","Subtotal: "+eur2(c.sub));
+    if(c.disc)lines.push("Descuento ("+c.discPct+" %): −"+eur2(c.disc));
+    lines.push("IVA (21 %): "+eur2(c.iva),"TOTAL: "+eur2(c.total));
+    if(c.mTotal)lines.push("Cuota mensual de servicio: "+eur2(c.mTotal)+"/mes");
     if(notes)lines.push("","Condiciones: "+notes);
     lines.push("","Validez: "+$("#cValid").value+". Gracias por tu confianza.");
     lastText=lines.join("\n");
@@ -576,13 +1172,406 @@
       navigator.clipboard.writeText(lastText).then(function(){toast("Resumen copiado ✓")},function(){toast("No se pudo copiar")});
     } else { toast("Tu navegador no permite copiar aquí"); }
   });
-  $("#dlBtn").addEventListener("click",function(){
-    var blob=new Blob([lastText],{type:"text/plain;charset=utf-8"});
-    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download=($("#cNum").value||"presupuesto")+".txt";document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-    toast("Presupuesto descargado ✓");
+
+  /* PDF con el logo exacto */
+  function loadLogoDataUrl(){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var cv=document.createElement("canvas");cv.width=256;cv.height=256;
+          cv.getContext("2d").drawImage(img,0,0,256,256);
+          resolve(cv.toDataURL("image/png"));
+        }catch(e){resolve(null)}
+      };
+      img.onerror=function(){resolve(null)};
+      img.src="icon-512.png";
+    });
+  }
+  $("#pdfBtn").addEventListener("click",function(){
+    var btn=this;
+    if(!(window.jspdf&&window.jspdf.jsPDF)){
+      toast("No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo otra vez.");
+      return;
+    }
+    btn.disabled=true;
+    var old=btn.innerHTML; btn.textContent="Generando PDF…";
+    loadLogoDataUrl().then(function(logo){
+      try{ makePdf(logo); toast("PDF descargado ✓ Ya puedes enviárselo al cliente"); }
+      catch(e){ toast("No se pudo generar el PDF. Inténtalo otra vez."); }
+      btn.disabled=false; btn.innerHTML=old;
+    });
   });
+  function makePdf(logo){
+    var c=calc(), name=$("#cName").value.trim(), contact=$("#cContact").value.trim(), town=$("#cTown").value;
+    var notes=$("#cNotes").value.trim();
+    var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    var W=210,M=16,R=W-M;
+    /* Cabecera */
+    doc.setFillColor(10,31,46); doc.rect(0,0,W,40,"F");
+    if(logo){doc.addImage(logo,"PNG",M,8,24,24)}
+    var tx=logo?M+29:M;
+    doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(19);
+    doc.text("FONSISNET Work IA",tx,18);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(159,216,232);
+    doc.text("Webs y apps con inteligencia artificial · Mallorca",tx,25.5);
+    doc.setFontSize(10); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold");
+    doc.text($("#cNum").value||"Presupuesto",R,16,{align:"right"});
+    doc.setFont("helvetica","normal"); doc.setTextColor(207,232,239);
+    doc.text(todayEs(),R,22.5,{align:"right"});
+    doc.text("Validez: "+$("#cValid").value,R,29,{align:"right"});
+    /* Cliente */
+    var y=52;
+    doc.setTextColor(91,113,128); doc.setFontSize(10); doc.setFont("helvetica","bold");
+    doc.text("PRESUPUESTO PARA",M,y);
+    doc.setTextColor(16,34,46); doc.setFontSize(18);
+    doc.text(name||"Cliente",M,y+8);
+    doc.setFont("helvetica","normal"); doc.setFontSize(11.5); doc.setTextColor(91,113,128);
+    var sub=[contact,town].filter(Boolean).join(" · ");
+    if(sub)doc.text(sub,M,y+15);
+    y+=24;
+    /* Tabla */
+    function tableHead(yy){
+      doc.setFillColor(238,244,246); doc.rect(M,yy-6,R-M,9,"F");
+      doc.setTextColor(91,113,128); doc.setFont("helvetica","bold"); doc.setFontSize(9.5);
+      doc.text("TRABAJO",M+2,yy);
+      doc.text("CANT.",140,yy,{align:"right"});
+      doc.text("PRECIO",166,yy,{align:"right"});
+      doc.text("IMPORTE",R-2,yy,{align:"right"});
+      return yy+8;
+    }
+    y=tableHead(y);
+    function row(s,monthly,yy){
+      var nameLines=doc.splitTextToSize(s.name,96);
+      var descLines=doc.splitTextToSize(s.desc,96);
+      var h=Math.max(nameLines.length*5+descLines.length*4.2,10)+3;
+      if(yy+h>268){doc.addPage();yy=tableHead(22)}
+      doc.setTextColor(16,34,46); doc.setFont("helvetica","bold"); doc.setFontSize(11.5);
+      doc.text(nameLines,M+2,yy);
+      doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(91,113,128);
+      doc.text(descLines,M+2,yy+nameLines.length*5);
+      doc.setTextColor(16,34,46); doc.setFontSize(11);
+      doc.text(String(s.qty),140,yy,{align:"right"});
+      doc.text(eur2(s.price)+(monthly?"/mes":""),166,yy,{align:"right"});
+      doc.setFont("helvetica","bold");
+      doc.text(eur2(s.price*s.qty)+(monthly?"/mes":""),R-2,yy,{align:"right"});
+      doc.setDrawColor(227,235,238); doc.line(M,yy+h-3.5,R,yy+h-3.5);
+      return yy+h;
+    }
+    c.once.forEach(function(s){y=row(s,false,y)});
+    c.monthly.forEach(function(s){y=row(s,true,y)});
+    /* Totales */
+    y+=6;
+    if(y>240){doc.addPage();y=24}
+    var tx2=128;
+    function totalRow(label,value,yy,bold,size){
+      doc.setFont("helvetica",bold?"bold":"normal"); doc.setFontSize(size||11.5);
+      doc.setTextColor(16,34,46);
+      doc.text(label,tx2,yy);
+      doc.text(value,R-2,yy,{align:"right"});
+      return yy+7;
+    }
+    y=totalRow("Subtotal",eur2(c.sub),y);
+    if(c.disc)y=totalRow("Descuento ("+c.discPct+" %)","-"+eur2(c.disc),y);
+    y=totalRow("IVA (21 %)",eur2(c.iva),y);
+    doc.setDrawColor(10,31,46); doc.setLineWidth(0.6); doc.line(tx2,y-4,R,y-4);
+    y=totalRow("Total",eur2(c.total),y+2,true,16);
+    if(c.mTotal){
+      y+=3;
+      doc.setFillColor(238,247,233); doc.roundedRect(M,y-6,R-M,13,2,2,"F");
+      doc.setTextColor(44,91,18); doc.setFont("helvetica","bold"); doc.setFontSize(11.5);
+      doc.text("+ Cuota mensual de servicio: "+eur2(c.mTotal)+"/mes (sin permanencia, se factura aparte)",M+4,y+2.5);
+      y+=16;
+    }
+    /* Notas y cierre */
+    y+=6;
+    doc.setTextColor(91,113,128); doc.setFont("helvetica","normal"); doc.setFontSize(10.5);
+    if(notes){
+      var nl=doc.splitTextToSize("Condiciones: "+notes,R-M);
+      if(y+nl.length*5>272){doc.addPage();y=22}
+      doc.text(nl,M,y); y+=nl.length*5+4;
+    }
+    var foot="Presupuesto válido durante "+$("#cValid").value+". Precios sin IVA salvo el total indicado. Gracias por tu confianza.";
+    var fl=doc.splitTextToSize(foot,R-M);
+    if(y+fl.length*5>272){doc.addPage();y=22}
+    doc.text(fl,M,y);
+    doc.setDrawColor(227,235,238); doc.setLineWidth(0.3); doc.line(M,282,R,282);
+    doc.setFontSize(9.5);
+    doc.text("FONSISNET Work IA · Mallorca · Webs y apps con inteligencia artificial para pymes",W/2,288,{align:"center"});
+    var fname=(($("#cNum").value||"presupuesto")+"-"+(name||"cliente")).replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g,"-")+".pdf";
+    doc.save(fname);
+  }
+
+  /* Precios de mercado en Baleares */
+  var marketText=[
+    "PRECIOS DE MERCADO EN BALEARES — FONSISNET Work IA",
+    "Mallorca: Manacor, Llucmajor y Algaida",
+    "",
+    "Rangos estimados para pymes de Baleares (según estudio propio, orientativos, sin IVA):",
+    "• App PWA + panel + agentes IA: 8.000–15.000 €",
+    "• App nativa / ERP complejo: 20.000–25.000 € o más",
+    "• Diagnóstico previo: 900–1.500 €",
+    "• Soporte y mantenimiento: 250–400 €/mes",
+    "• Formación del equipo: 400–2.000 €",
+    "",
+    "Coste laboral medio en Baleares: 24,52 €/h (INE). Cada hora que la app ahorra vale eso.",
+    "",
+    "CON FONSISNET Work IA: 4.000 € + 200 €/mes",
+    "Ejemplo Talleres Servera: app por voz 3.200 € + web nueva 800 €. Retorno estimado: 5–11 meses según escenario.",
+    "Ahorro frente al rango de mercado balear: entre 4.000 y 11.000 €."
+  ].join("\n");
+  $("#marketWaBtn").href="https://wa.me/?text="+encodeURIComponent(marketText);
+  $("#marketCopyBtn").addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(marketText).then(function(){toast("Resumen copiado ✓")},function(){toast("No se pudo copiar")});
+    } else { toast("Tu navegador no permite copiar aquí"); }
+  });
+  $("#marketPdfBtn").addEventListener("click",function(){
+    var btn=this;
+    if(!(window.jspdf&&window.jspdf.jsPDF)){
+      toast("No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo otra vez.");
+      return;
+    }
+    btn.disabled=true;
+    var old=btn.innerHTML; btn.textContent="Generando PDF…";
+    loadLogoDataUrl().then(function(logo){
+      try{ makeMarketPdf(logo); toast("PDF descargado ✓ Ya puedes enviárselo al cliente"); }
+      catch(e){ toast("No se pudo generar el PDF. Inténtalo otra vez."); }
+      btn.disabled=false; btn.innerHTML=old;
+    });
+  });
+  function makeMarketPdf(logo){
+    var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    var W=210,M=16,R=W-M;
+    doc.setFillColor(10,31,46); doc.rect(0,0,W,40,"F");
+    if(logo){doc.addImage(logo,"PNG",M,8,24,24)}
+    var tx=logo?M+29:M;
+    doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(19);
+    doc.text("FONSISNET Work IA",tx,18);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(159,216,232);
+    doc.text("Webs y apps con inteligencia artificial · Mallorca",tx,25.5);
+    doc.setFontSize(10); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold");
+    doc.text("Precios de Baleares",R,16,{align:"right"});
+    doc.setFont("helvetica","normal"); doc.setTextColor(207,232,239);
+    doc.text(todayEs(),R,22.5,{align:"right"});
+
+    var y=52;
+    doc.setTextColor(16,34,46); doc.setFont("helvetica","bold"); doc.setFontSize(21);
+    doc.text("Precios de mercado en Baleares",M,y);
+    doc.setFont("helvetica","normal"); doc.setFontSize(11.5); doc.setTextColor(91,113,128);
+    doc.text("Solo Baleares - Mallorca: Manacor, Llucmajor y Algaida.",M,y+7);
+    y+=16;
+
+    /* Dos cajas: mercado balear frente a FONSISNET */
+    var bw=(R-M-6)/2;
+    doc.setFillColor(238,244,246); doc.roundedRect(M,y,bw,38,3,3,"F");
+    doc.setFillColor(223,243,236); doc.roundedRect(M+bw+6,y,bw,38,3,3,"F");
+    doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.setTextColor(91,113,128);
+    doc.text("MERCADO EN BALEARES · ESTIMACIÓN",M+5,y+8);
+    doc.setTextColor(11,107,79);
+    doc.text("CON FONSISNET WORK IA",M+bw+11,y+8);
+    doc.setTextColor(16,34,46); doc.setFontSize(19);
+    doc.text("8.000-15.000 €",M+5,y+19);
+    doc.text("4.000 €",M+bw+11,y+19);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(91,113,128);
+    doc.text(doc.splitTextToSize("App PWA + panel + agentes IA. Soporte: 250-400 €/mes.",bw-10),M+5,y+26);
+    doc.text(doc.splitTextToSize("+ 200 €/mes. Ahorro: entre 4.000 y 11.000 €.",bw-10),M+bw+11,y+26);
+    y+=48;
+
+    doc.setTextColor(16,34,46); doc.setFont("helvetica","bold"); doc.setFontSize(14);
+    doc.text("Rangos estimados para pymes de Baleares",M,y);
+    y+=4;
+    var rows=[
+      ["App PWA + panel + agentes IA","8.000-15.000 €"],
+      ["App nativa / ERP complejo","20.000-25.000 € o más"],
+      ["Diagnóstico previo","900-1.500 €"],
+      ["Soporte y mantenimiento","250-400 €/mes"],
+      ["Formación del equipo","400-2.000 €"]
+    ];
+    rows.forEach(function(r){
+      y+=9;
+      doc.setFont("helvetica","normal"); doc.setFontSize(11.5); doc.setTextColor(16,34,46);
+      doc.text(r[0],M+2,y);
+      doc.setFont("helvetica","bold");
+      doc.text(r[1],R-2,y,{align:"right"});
+      doc.setDrawColor(227,235,238); doc.setLineWidth(0.3); doc.line(M,y+3,R,y+3);
+    });
+    y+=16;
+    doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(16,34,46);
+    doc.text("Lo que cuesta una hora en Baleares",M,y);
+    y+=4;
+    var hours=[
+      ["Coste laboral medio en Baleares (INE)","24,52 €/h"]
+    ];
+    hours.forEach(function(r){
+      y+=9;
+      doc.setFont("helvetica","normal"); doc.setFontSize(11.5); doc.setTextColor(16,34,46);
+      doc.text(r[0],M+2,y);
+      doc.setFont("helvetica","bold");
+      doc.text(r[1],R-2,y,{align:"right"});
+      doc.setDrawColor(227,235,238); doc.line(M,y+3,R,y+3);
+    });
+    y+=16;
+    doc.setFillColor(238,247,233); doc.roundedRect(M,y-6,R-M,22,2,2,"F");
+    doc.setTextColor(44,91,18); doc.setFont("helvetica","bold"); doc.setFontSize(11.5);
+    doc.text("Ejemplo Talleres Servera: app por voz 3.200 € + web nueva 800 € = 4.000 €, + 200 €/mes.",M+4,y+1);
+    doc.setFont("helvetica","normal");
+    doc.text("Retorno estimado: 5-11 meses según escenario.",M+4,y+8);
+    y+=26;
+    doc.setTextColor(91,113,128); doc.setFontSize(10);
+    var note="Fuentes: rangos de inversión estimados en el estudio de FONSISNET Work IA para pymes de Baleares; coste laboral medio de Baleares del INE. Precios orientativos, sin IVA; el presupuesto final depende del alcance de cada proyecto.";
+    doc.text(doc.splitTextToSize(note,R-M),M,y);
+    doc.setDrawColor(227,235,238); doc.line(M,282,R,282);
+    doc.setFontSize(9.5);
+    doc.text("FONSISNET Work IA · Mallorca · Webs y apps con inteligencia artificial para pymes",W/2,288,{align:"center"});
+    doc.save("precios-mercado-baleares-fonsisnet-work-ia.pdf");
+  }
+
+  /* Crear · apps y webs con la arquitectura de Arnau */
+  var CR_TYPES=[
+    {id:"web",name:"Web nueva",desc:"Web corporativa profesional, móvil primero y lista para Google.",range:"Mercado Baleares: 990–3.500 €",icon:"web",cls:"ic-cyan",svc:"web",filter:"script"},
+    {id:"update",name:"Actualizar una web",desc:"Poner al día diseño, textos, fotos y velocidad de la web que ya tiene.",range:"Mantenimiento Baleares: 60–150 €/mes",icon:"update",cls:"ic-lime",svc:"maintweb",filter:"script"},
+    {id:"pwa",name:"App PWA de trabajo",desc:"App instalable para organizar trabajos y ahorrar horas de oficina.",range:"Mercado Baleares: 3.880–7.500 €",icon:"app",cls:"ic-violet",svc:"pwa",filter:"script"},
+    {id:"app",name:"App iOS + Android",desc:"App sencilla para iPhone y Android.",range:"Mercado Baleares: 7.500–15.000 €",icon:"app",cls:"ic-violet",svc:"app",filter:"script"},
+    {id:"agents",name:"Agentes IA",desc:"Agentes que atienden, avisan por WhatsApp y preparan borradores.",range:"Mercado Baleares: desde 3.000 €",icon:"agents",cls:"ic-amber",svc:"agents",filter:"bot"}
+  ];
+  var CR_FILTERS=[
+    {id:"bot",name:"Agente (bot)",desc:"Necesita juicio propio, contexto y decidir caso a caso. Nace en modo borrador.",icon:"agents",cls:"ic-violet"},
+    {id:"skill",name:"Skill",desc:"Un método que se repite y usa un agente que ya existe. No hace falta un bot nuevo.",icon:"training",cls:"ic-lime"},
+    {id:"rutina",name:"Rutina",desc:"Despierta a una hora o cuando pasa algo, y avisa solo si supera el listón.",icon:"booking",cls:"ic-amber"},
+    {id:"script",name:"Script",desc:"Si no razona, es código: calcula, copia y avisa en silencio, sin gastar atención.",icon:"custom",cls:"ic-cyan"}
+  ];
+  var crType=null, crFilter=null, crText="", crDossierSig="";
+  function crSetStep(n){
+    [1,2,3,4,5].forEach(function(i){
+      $("#crStep"+i).style.display=(i===n?"block":"none");
+      var d=$("#crDot"+i); d.classList.toggle("on",i===n); d.classList.toggle("done",i<n);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderCrTypes(){
+    var box=$("#crTypes"); box.innerHTML="";
+    CR_TYPES.forEach(function(t){
+      var on=crType&&crType.id===t.id;
+      var wrap=document.createElement("div");
+      wrap.className="svc2"+(on?" on":"");
+      wrap.innerHTML='<button type="button" class="svc2-main" aria-pressed="'+(!!on)+'">'+
+        '<span class="svc2-ic '+t.cls+'">'+ICONS[t.icon]+'</span>'+
+        '<span class="svc2-txt"><strong>'+esc(t.name)+'</strong><small>'+esc(t.desc)+'</small>'+
+        '<small class="svc2-range">'+esc(t.range)+'</small></span>'+
+        '<span class="check">'+(on?"✓":"")+'</span></button>';
+      wrap.querySelector("button").addEventListener("click",function(){crType=t;renderCrTypes()});
+      box.appendChild(wrap);
+    });
+  }
+  function renderCrFilters(){
+    var box=$("#crFilters"); box.innerHTML="";
+    CR_FILTERS.forEach(function(f){
+      var on=crFilter&&crFilter.id===f.id;
+      var btn=document.createElement("button");
+      btn.type="button"; btn.className="cr-opt"+(on?" on":""); btn.setAttribute("aria-pressed",!!on);
+      btn.innerHTML='<span class="svc2-ic '+f.cls+'">'+ICONS[f.icon]+'</span><strong>'+esc(f.name)+'</strong><small>'+esc(f.desc)+'</small>';
+      btn.addEventListener("click",function(){crFilter=f;renderCrFilters()});
+      box.appendChild(btn);
+    });
+  }
+  renderCrTypes(); renderCrFilters();
+  function crVal(id){return $(id).value.trim()}
+  function buildDossier(){
+    var sig=[crType.id,crVal("#crName"),crVal("#crPain"),crVal("#crGoal")].join("|");
+    if(sig===crDossierSig)return;
+    crDossierSig=sig;
+    var name=crVal("#crName"), goal=crVal("#crGoal"), pain=crVal("#crPain");
+    $("#crD1").value=crType.name+" para "+name+": "+(goal||("resolver esto: "+pain));
+    $("#crD2").value="No envía nada a clientes sin tu sí, no inventa precios ni datos y no promete plazos sin confirmar.";
+    $("#crD3").value="Tu sí para aprobar este dossier, el presupuesto y la publicación o el envío al cliente.";
+    $("#crD4").value="Lo pruebas con "+name+" y aprueba el resultado sin rehacerlo; si es un agente, propuestas aprobadas sin editar durante 4 semanas.";
+  }
+  function agentIcon(id){
+    var a=AGENTS.filter(function(x){return x.id===id})[0];
+    return a?a.icon:ICONS.agents;
+  }
+  function crTeamRows(){
+    var extra={web:{id:"paul",name:"PAUL · Ventas",desc:"Contenido y embudo de la web nueva: qué se cuenta y cómo llegan los clientes."},
+      update:{id:"paul",name:"PAUL · Ventas",desc:"Contenido actualizado y calendario sencillo para que la web no se quede vieja otra vez."},
+      pwa:{id:"ford",name:"FORD · Contabilidad",desc:"Entra solo si la app toca cobros o pagos: resume lo registrado, nunca mueve dinero."},
+      app:{id:"ford",name:"FORD · Contabilidad",desc:"Entra solo si la app toca cobros o pagos: resume lo registrado, nunca mueve dinero."},
+      agents:{id:"ada",name:"ADA · Secretaría",desc:"Agenda y avisos del agente: qué despierta, cuándo avisa y cuándo calla."}}[crType.id];
+    return [
+      {icon:agentIcon("jarvis"),cls:"ic-violet",name:"JARVIS · Coordinador",desc:"Único que te habla en la oficina: reparte el encargo y junta el resultado. Coordina, no ejecuta.",owner:""},
+      {icon:ICONS.custom,cls:"ic-cyan",name:"TESLA · Construcción",desc:"Dueño único del asunto. Dentro: Turing requisitos, Newton arquitectura, Edison lo que se ve, Maxwell lo de dentro, Curie pruebas y Babbage documentación y despliegue. Solo TESLA te habla.",owner:"Dueño único"},
+      {icon:agentIcon("volta"),cls:"ic-amber",name:"VOLTA · Administración",desc:"Prepara el presupuesto a precio de mercado de Baleares, en borrador hasta tu visto bueno.",owner:""},
+      {icon:agentIcon("hertz"),cls:"ic-cyan",name:"HERTZ · Comercial",desc:"Prepara la propuesta para el cliente con el dolor y el retorno, sin prometer precios ni plazos no aprobados.",owner:""},
+      {icon:agentIcon(extra.id),cls:"ic-lime",name:extra.name,desc:extra.desc,owner:""}
+    ];
+  }
+  function renderCrTeam(){
+    $("#crTeam").innerHTML=crTeamRows().map(function(r){
+      return '<div class="cr-team-row"><span class="svc2-ic '+r.cls+'">'+r.icon+'</span>'+
+        '<div><h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p></div>'+
+        (r.owner?'<span class="cr-owner">'+esc(r.owner)+'</span>':'')+'</div>';
+    }).join("");
+  }
+  function buildCrSummary(){
+    var lines=[
+      "ENCARGO · FONSISNET Work IA — crear / actualizar",
+      "Tipo: "+crType.name+" ("+crType.range+")",
+      "Cliente: "+crVal("#crName")+(crVal("#crContact")?" · "+crVal("#crContact"):"")+" · "+$("#crTown").value,
+      "Dolor: "+crVal("#crPain")
+    ];
+    if(crVal("#crGoal"))lines.push("Objetivo: "+crVal("#crGoal"));
+    lines.push("Lo usará: "+$("#crUsers").value.toLowerCase(),"",
+      "Filtro de Arnau: "+crFilter.name+" — "+crFilter.desc,"",
+      "Dossier de 4 líneas:",
+      "1 · Qué hace: "+crVal("#crD1"),
+      "2 · Qué no hace: "+crVal("#crD2"),
+      "3 · Qué necesita tu sí: "+crVal("#crD3"),
+      "4 · Cómo sabremos que funciona: "+crVal("#crD4"),"",
+      "Equipo (un dueño por asunto, máximo 5 hilos directos):");
+    crTeamRows().forEach(function(r){lines.push("• "+r.name+(r.owner?" ("+r.owner.toLowerCase()+")":""))});
+    lines.push("","Siguiente paso: tu sí a este dossier. Después, TESLA construye paso a paso validando contigo y Volta deja el presupuesto listo. Nada se envía al cliente sin tu aprobación.");
+    crText=lines.join("\n");
+    $("#crSummary").textContent=crText;
+    $("#crWa").href="https://wa.me/?text="+encodeURIComponent(crText);
+  }
+  $("#crTo2").addEventListener("click",function(){
+    if(!crType){toast("Toca primero qué quieres crear o actualizar");return}
+    crSetStep(2);
+  });
+  $("#crBack1").addEventListener("click",function(){crSetStep(1)});
+  $("#crTo3").addEventListener("click",function(){
+    if(!crVal("#crName")){toast("Escribe la empresa cliente");$("#crName").focus();return}
+    if(!crVal("#crPain")){toast("Escribe qué duele hoy: sin dolor claro no se crea nada");$("#crPain").focus();return}
+    if(!crFilter){crFilter=CR_FILTERS.filter(function(f){return f.id===crType.filter})[0];renderCrFilters()}
+    buildDossier(); crSetStep(3);
+  });
+  $("#crBack2").addEventListener("click",function(){crSetStep(2)});
+  $("#crTo4").addEventListener("click",function(){
+    if(!crFilter){toast("Elige qué encaja en el filtro de Arnau");return}
+    if(!crVal("#crD1")||!crVal("#crD2")||!crVal("#crD3")||!crVal("#crD4")){toast("Completa las 4 líneas del dossier");return}
+    renderCrTeam(); crSetStep(4);
+  });
+  $("#crBack3").addEventListener("click",function(){crSetStep(3)});
+  $("#crTo5").addEventListener("click",function(){buildCrSummary();crSetStep(5)});
+  $("#crBack4").addEventListener("click",function(){crSetStep(4)});
+  $("#crCopy").addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(crText).then(function(){toast("Encargo copiado ✓ Pégaselo a FARADAY o a TESLA")},function(){toast("No se pudo copiar")});
+    } else { toast("Tu navegador no permite copiar aquí"); }
+  });
+  $("#crToBudget").addEventListener("click",function(){
+    $("#cName").value=crVal("#crName");
+    $("#cContact").value=crVal("#crContact");
+    $("#cTown").value=$("#crTown").value;
+    SERVICES.forEach(function(s){s.on=(s.id===crType.svc)});
+    renderServices(); renderTotals();
+    if(!crVal("#cNotes")){
+      $("#cNotes").value="Encargo: "+crType.name+". Dolor: "+crVal("#crPain")+(crVal("#crGoal")?" Objetivo: "+crVal("#crGoal"):"");
+    }
+    go("presupuestos"); setStep(2);
+    toast("Trabajo elegido: "+crType.name+". Ajusta el precio si hace falta");
+  });
+
 })();
 </script>
 </body>
