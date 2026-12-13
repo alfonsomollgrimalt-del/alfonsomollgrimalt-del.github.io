@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/parte/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/parte/icon-192.png">
+<link rel="apple-touch-icon" href="/parte/icon-192.png">
+<meta name="theme-color" content="#1A1A1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parte Servera">
+<title>Parte de trabajo Talleres Servera</title>
+<style>
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#14202b; --muted:#5b6b78; --line:#d7dee5;
+  --navy:#12314a; --navy2:#0b2236; --amber:#f5a800; --amber-ink:#3a2a00;
+  --green:#128c4b; --green-bg:#e7f6ec; --blue:#1a6fd4; --blue-bg:#e8f1fc;
+  --danger:#c0392b; --field:#f7f9fb; --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141b; --card:#16212c; --ink:#eef4f9; --muted:#9db0bf; --line:#2a3a48;
+    --navy:#1b425f; --navy2:#102c42; --field:#101a23; --green-bg:#123524; --blue-bg:#14304f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* Cabecera de trabajo */
+.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:20px 0 18px}
+.top h1{margin:0;font-size:1.65rem;letter-spacing:-.02em}
+.top p{margin:6px 0 0;color:#c8d9e6;font-size:.98rem;line-height:1.45}
+.top .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip-btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);
+  background:transparent;color:#fff;font-weight:650}
+.chip-btn.solid{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+
+/* Pasos */
+.steps{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px}
+.steps .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.step{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 4px;
+  border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  font-weight:700;font-size:.92rem;text-decoration:none;text-align:center}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;
+  background:var(--navy);color:#fff;font-size:.85rem}
+.step.done b{background:var(--green)}
+
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;margin:14px 0}
+section.card h2{margin:0 0 4px;font-size:1.25rem;letter-spacing:-.01em}
+.hint{margin:0 0 14px;color:var(--muted);font-size:.93rem;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .full{grid-column:1/-1}
+label.f{display:block}
+label.f span{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=time],textarea{
+  width:100%;min-height:52px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--field);font-size:1.05rem;outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+
+/* Carpeta Drive */
+.drive-box{margin-top:14px;border:1.5px dashed var(--blue);background:var(--blue-bg);
+  border-radius:12px;padding:13px 14px}
+.drive-box .path{font-weight:800;word-break:break-word;line-height:1.4}
+.drive-box p{margin:6px 0 0;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.seg button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  font-weight:700;padding:8px}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Jornadas y líneas */
+.jornada{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}
+.jornada .now{margin-top:6px;width:100%;min-height:36px;border:none;background:none;color:var(--blue);
+  font-weight:750;font-size:.88rem;padding:4px}
+.icon-btn{width:46px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);
+  font-size:1.15rem;color:var(--danger)}
+.linea{display:grid;grid-template-columns:84px 1fr auto;gap:8px;margin-bottom:10px}
+.add-btn{width:100%;min-height:52px;border-radius:12px;border:1.5px dashed var(--muted);
+  background:none;font-weight:750;color:var(--ink)}
+.total-horas{margin:12px 0 0;font-weight:800;font-size:1.02rem}
+.total-horas span{color:var(--green)}
+.mic-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mic-btn{min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--field);font-weight:750}
+.mic-btn.rec{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* Fotos */
+.photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big-btn{min-height:64px;border-radius:14px;border:none;font-weight:800;font-size:1.02rem;padding:12px}
+.big-btn.amber{background:var(--amber);color:var(--amber-ink)}
+.big-btn.navy{background:var(--navy);color:#fff}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.photo{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--field)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo button{position:absolute;top:6px;right:6px;width:38px;height:38px;border-radius:50%;border:none;
+  background:rgba(10,20,30,.78);color:#fff;font-size:1.05rem;line-height:1}
+.photo .n{position:absolute;left:6px;bottom:6px;background:rgba(10,20,30,.78);color:#fff;
+  border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.empty-photos{margin-top:14px;padding:18px;border:1.5px dashed var(--line);border-radius:12px;
+  color:var(--muted);text-align:center;line-height:1.5}
+
+/* Envío */
+.dest{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.dest{grid-template-columns:1fr 1fr}}
+.dest .box{border:1.5px solid var(--line);border-radius:14px;padding:15px}
+.dest .box.wa{border-color:var(--green);background:var(--green-bg)}
+.dest .box.dr{border-color:var(--blue);background:var(--blue-bg)}
+.dest h3{margin:0 0 6px;font-size:1.08rem}
+.dest p{margin:0 0 13px;font-size:.93rem;line-height:1.5}
+.dest button{width:100%;min-height:58px;border:none;border-radius:12px;font-weight:850;font-size:1.02rem;color:#fff}
+.dest .wa button{background:var(--green)}
+.dest .dr button{background:var(--blue)}
+.secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.secondary button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--field);font-weight:750;padding:8px}
+pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-family:inherit;font-size:.98rem;line-height:1.55;margin:14px 0 0}
+.aviso{display:none;margin-top:12px;padding:13px 14px;border-radius:12px;line-height:1.5;font-size:.95rem;
+  background:#fdf3e0;color:#6b4e00;border:1px solid #f0d48a}
+@media (prefers-color-scheme: dark){.aviso{background:#3a2f10;color:#f3d98b;border-color:#6b5a1e}}
+.aviso.show{display:block}
+.aviso.ok{background:var(--green-bg);color:var(--ink);border-color:var(--green)}
+
+/* Plan */
+.plan ol,.plan ul{margin:8px 0 0;padding-left:22px;line-height:1.6}
+.plan li{margin-bottom:8px}
+.plan h3{margin:20px 0 0;font-size:1.05rem}
+.prio{display:grid;gap:10px;margin-top:12px}
+.prio .item{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--field)}
+.prio .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-weight:850;background:var(--line);color:var(--ink)}
+.prio .item.top{border-color:var(--amber);border-width:2px}
+.prio .item.top .num{background:var(--amber);color:var(--amber-ink)}
+.prio h4{margin:2px 0 4px;font-size:1rem}
+.prio p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:2px}
+
+/* Barra inferior */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);
+  border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottombar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bottombar button{min-height:58px;border-radius:14px;font-weight:850;font-size:1.02rem;border:none}
+#btnShare{background:var(--green);color:#fff}
+#btnCopy{background:var(--field);border:1.5px solid var(--line);color:var(--ink)}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr 1fr}
+  .jornada{grid-template-columns:1fr 1fr; }
+  .jornada .icon-btn{width:100%;height:46px}
+  .linea{grid-template-columns:72px 1fr auto}
+  .photo-btns{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Nuevo parte de trabajo</h1>
+    <p>Rellena lo justo, haz las fotos y envía el parte al grupo de WhatsApp. Sin la parte de motores.</p>
+    <div class="row">
+      <button type="button" class="chip-btn solid" id="btnExample">Ver ejemplo: Tom Brown · 7071</button>
+      <button type="button" class="chip-btn" id="btnNew">Parte nuevo en blanco</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" aria-label="Pasos del parte">
+    <div class="in">
+      <a class="step" id="step1" href="#cliente"><b>1</b> Cliente</a>
+      <a class="step" id="step2" href="#trabajo"><b>2</b> Trabajo</a>
+      <a class="step" id="step3" href="#envio"><b>3</b> Fotos y envío</a>
+    </div>
+  </nav>
+
+  <!-- PASO 1 -->
+  <section class="card" id="cliente">
+    <h2>1 · Cliente</h2>
+    <p class="hint">Solo el nombre es obligatorio. Lo demás, si lo sabes.</p>
+    <div class="grid">
+      <label class="f"><span>Nº de trabajo</span>
+        <input type="text" id="numTrabajo" inputmode="numeric" placeholder="7071" autocomplete="off"></label>
+      <label class="f"><span>Técnico</span>
+        <input type="text" id="tecnico" value="Alfonso" autocomplete="off"></label>
+      <label class="f full"><span>Nombre del cliente *</span>
+        <input type="text" id="clienteNombre" placeholder="Ej.: Tom Brown" autocomplete="off"></label>
+      <label class="f"><span>Teléfono</span>
+        <input type="tel" id="telefono" placeholder="6xx xxx xxx" autocomplete="off"></label>
+      <label class="f"><span>Nº km</span>
+        <input type="number" id="km" inputmode="decimal" placeholder="0" min="0"></label>
+      <label class="f full"><span>Domicilio</span>
+        <input type="text" id="domicilio" placeholder="Calle y número" autocomplete="off"></label>
+      <label class="f"><span>Población</span>
+        <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
+      <label class="f"><span>C.P.</span>
+        <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
+    </div>
+
+    <div class="drive-box" aria-live="polite">
+      <div class="path" id="drivePath">📁 Drive empresa / Clientes / (nombre del cliente)</div>
+      <p id="driveNote">Al guardar en Drive, las fotos van a la carpeta de este cliente. Si no existe, se crea una nueva con su nombre.</p>
+      <div class="seg" role="group" aria-label="Carpeta del cliente en Drive">
+        <button type="button" id="segExiste" aria-pressed="false">Ya tiene carpeta</button>
+        <button type="button" id="segNuevo" aria-pressed="true">Cliente nuevo: crear carpeta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="card" id="trabajo">
+    <h2>2 · Trabajo realizado</h2>
+    <p class="hint">Fecha y horas de cada día que has ido. Pulsa «Ahora» al llegar y al salir.</p>
+    <div id="jornadas"></div>
+    <button type="button" class="add-btn" id="addJornada">＋ Añadir otro día</button>
+    <p class="total-horas" id="totalHoras"></p>
+
+    <h2 style="margin-top:26px">Descripción y materiales</h2>
+    <p class="hint">Una línea por cosa: cantidad y concepto. Puedes dictarlo con el micrófono.</p>
+    <div id="lineas"></div>
+    <button type="button" class="add-btn" id="addLinea">＋ Añadir línea</button>
+    <div class="mic-row">
+      <button type="button" class="mic-btn" id="micLinea">🎙 Dictar línea</button>
+    </div>
+
+    <label class="f" style="margin-top:18px"><span>Notas</span>
+      <textarea id="notas" placeholder="Ej.: queda pendiente volver con el material…"></textarea></label>
+    <div class="mic-row">
+      <button type="button" class="mic-btn" id="micNotas">🎙 Dictar notas</button>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="card" id="envio">
+    <h2>3 · Fotos y envío</h2>
+    <p class="hint">Haz las fotos del trabajo terminado. Se adjuntan al parte con el nombre del cliente y el nº de trabajo.</p>
+    <div class="photo-btns">
+      <button type="button" class="big-btn amber" id="btnCamera">📷 Hacer foto</button>
+      <button type="button" class="big-btn navy" id="btnGallery">🖼 Elegir fotos del móvil</button>
+    </div>
+    <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="inputGallery" accept="image/*" multiple hidden>
+    <div id="photoArea"></div>
+
+    <h2 style="margin-top:26px">Enviar el parte</h2>
+    <p class="hint">En esta demo se abre el menú Compartir de tu móvil: tú eliges el grupo o la carpeta. Nada se envía sin que lo confirmes.</p>
+    <div class="dest">
+      <div class="box wa">
+        <h3>💬 Grupo de WhatsApp de empresa</h3>
+        <p>Envía la imagen del parte, el texto y las fotos. Al compartir, elige WhatsApp y el grupo de la empresa.</p>
+        <button type="button" id="btnWhatsApp">Enviar parte al grupo</button>
+      </div>
+      <div class="box dr">
+        <h3>📁 Drive de la empresa</h3>
+        <p id="driveDestText">Guarda el parte y las fotos en la carpeta del cliente. Al compartir, elige Drive y esa carpeta; si es cliente nuevo, créala con su nombre.</p>
+        <button type="button" id="btnDrive">Guardar en Drive</button>
+      </div>
+    </div>
+    <div class="secondary">
+      <button type="button" id="btnDownload">⬇ Descargar imagen del parte</button>
+      <button type="button" id="btnCopy2">Copiar texto del parte</button>
+    </div>
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <h2 style="margin-top:26px">Así quedará el parte</h2>
+    <pre class="resumen" id="resumen"></pre>
+  </section>
+
+  <!-- PLAN -->
+  <section class="card plan" id="plan">
+    <h2>El problema, dividido en subproblemas</h2>
+    <p class="hint">Para enseñárselo a Toni: qué hay que resolver y en qué orden.</p>
+    <ul>
+      <li><strong>Rellenar rápido en la obra:</strong> con las manos ocupadas y sin perder tiempo; por eso pocos campos, botones grandes y dictado por voz.</li>
+      <li><strong>Las fotos, ordenadas por cliente:</strong> hoy quedan en el móvil de cada uno; deben acabar en la carpeta del cliente en el Drive de la empresa.</li>
+      <li><strong>Que el grupo se entere al momento:</strong> el parte terminado llega al WhatsApp de empresa sin pasos extra.</li>
+      <li><strong>Que oficina lo encuentre después:</strong> buscar por cliente o nº de trabajo para facturar sin perseguir papeles.</li>
+      <li><strong>Cliente nuevo sin fricción:</strong> si no tiene carpeta en Drive, se crea sola con su nombre.</li>
+    </ul>
+
+    <h3>5 soluciones, de menos a más prioridad</h3>
+    <div class="prio">
+      <div class="item"><div class="num">1</div><div>
+        <span class="tag">Menos prioridad</span>
+        <h4>Firma del cliente en pantalla</h4>
+        <p>Útil, pero no ahorra tiempo cada día. Se añade cuando lo básico ya funciona.</p></div></div>
+      <div class="item"><div class="num">2</div><div>
+        <span class="tag">Prioridad baja</span>
+        <h4>Materiales frecuentes con un toque</h4>
+        <p>Lista de conceptos habituales (caja de empalmes, tubo, cable…) para no escribirlos cada vez.</p></div></div>
+      <div class="item"><div class="num">3</div><div>
+        <span class="tag">Prioridad media</span>
+        <h4>Historial de partes con buscador</h4>
+        <p>Todos los partes guardados y buscables por cliente o nº de trabajo, para oficina y facturación.</p></div></div>
+      <div class="item"><div class="num">4</div><div>
+        <span class="tag">Prioridad alta</span>
+        <h4>Parte al grupo de WhatsApp con un toque</h4>
+        <p>Esta demo ya lo hace: imagen del parte + texto + fotos, eligiendo el grupo al compartir.</p></div></div>
+      <div class="item top"><div class="num">5</div><div>
+        <span class="tag">Máxima prioridad</span>
+        <h4>Drive automático por cliente</h4>
+        <p>La versión conectada busca la carpeta del cliente en el Drive de la empresa, la crea si no existe y sube fotos y parte sin tocar nada. Es lo que más tiempo ahorra y lo que hay que conectar con la cuenta de Google de la empresa.</p></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="bottombar">
+  <div class="in">
+    <button type="button" id="btnShare">💬 Enviar parte + fotos</button>
+    <button type="button" id="btnCopy">Copiar texto</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var photos = []; // {file, url}
+var clienteNuevo = true;
+
+function pad(n){ return (n<10?"0":"")+n; }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function nowHM(){ var d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function fmtFecha(iso){
+  if(!iso) return "";
+  var p=iso.split("-"); if(p.length!==3) return iso;
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function esc(s){ return String(s||"").replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* ---------- Jornadas ---------- */
+function addJornada(fecha, entrada, salida){
+  var div=document.createElement("div"); div.className="jornada";
+  div.innerHTML =
+    '<label class="f"><span>Fecha</span><input type="date" class="j-fecha" value="'+esc(fecha||todayISO())+'"></label>'+
+    '<label class="f"><span>Hora entrada</span><input type="time" class="j-entrada" value="'+esc(entrada||"")+'">'+
+      '<button type="button" class="now" data-t="j-entrada">Ahora</button></label>'+
+    '<label class="f"><span>Hora salida</span><input type="time" class="j-salida" value="'+esc(salida||"")+'">'+
+      '<button type="button" class="now" data-t="j-salida">Ahora</button></label>'+
+    '<button type="button" class="icon-btn j-del" aria-label="Quitar este día">✕</button>';
+  $("jornadas").appendChild(div);
+  div.querySelectorAll(".now").forEach(function(b){
+    b.addEventListener("click",function(){
+      div.querySelector("."+b.getAttribute("data-t")).value=nowHM(); update();
+    });
+  });
+  div.querySelector(".j-del").addEventListener("click",function(){
+    if(document.querySelectorAll(".jornada").length>1) div.remove();
+    else { div.querySelector(".j-entrada").value=""; div.querySelector(".j-salida").value=""; }
+    update();
+  });
+  div.addEventListener("input",update);
+}
+function getJornadas(){
+  var out=[];
+  document.querySelectorAll(".jornada").forEach(function(div){
+    out.push({ fecha:div.querySelector(".j-fecha").value,
+               entrada:div.querySelector(".j-entrada").value,
+               salida:div.querySelector(".j-salida").value });
+  });
+  return out;
+}
+function totalMinutos(){
+  var t=0;
+  getJornadas().forEach(function(j){
+    if(j.entrada && j.salida){
+      var a=j.entrada.split(":"), b=j.salida.split(":");
+      var m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);
+      if(m>0) t+=m;
+    }
+  });
+  return t;
+}
+function fmtDuracion(min){
+  if(!min) return "";
+  var h=Math.floor(min/60), m=min%60;
+  return h+" h"+(m? " "+pad(m)+" min":"");
+}
+
+/* ---------- Líneas ---------- */
+function addLinea(cantidad, concepto){
+  var div=document.createElement("div"); div.className="linea";
+  div.innerHTML =
+    '<input type="text" class="l-cant" inputmode="decimal" placeholder="Cant." value="'+esc(cantidad||"")+'" aria-label="Cantidad">'+
+    '<input type="text" class="l-conc" placeholder="Concepto: trabajo o material" value="'+esc(concepto||"")+'" aria-label="Concepto">'+
+    '<button type="button" class="icon-btn l-del" aria-label="Quitar línea">✕</button>';
+  $("lineas").appendChild(div);
+  div.querySelector(".l-del").addEventListener("click",function(){
+    if(document.querySelectorAll(".linea").length>1) div.remove();
+    else { div.querySelector(".l-cant").value=""; div.querySelector(".l-conc").value=""; }
+    update();
+  });
+  div.addEventListener("input",update);
+  return div;
+}
+function getLineas(){
+  var out=[];
+  document.querySelectorAll(".linea").forEach(function(div){
+    var c=div.querySelector(".l-cant").value.trim();
+    var t=div.querySelector(".l-conc").value.trim();
+    if(t) out.push({cantidad:c, concepto:t});
+  });
+  return out;
+}
+
+/* ---------- Datos y texto del parte ---------- */
+function getDatos(){
+  return {
+    num:$("numTrabajo").value.trim(), tecnico:$("tecnico").value.trim(),
+    cliente:$("clienteNombre").value.trim(), telefono:$("telefono").value.trim(),
+    domicilio:$("domicilio").value.trim(), poblacion:$("poblacion").value.trim(),
+    cp:$("cp").value.trim(), km:$("km").value.trim(), notas:$("notas").value.trim(),
+    jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos()
+  };
+}
+function parteTexto(d){
+  var L=[];
+  L.push("🔧 PARTE DE TRABAJO · TALLERES SERVERA");
+  if(d.num) L.push("Nº trabajo: "+d.num);
+  L.push("Cliente: "+(d.cliente||"—"));
+  if(d.telefono) L.push("Teléfono: "+d.telefono);
+  var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
+  if(dir) L.push("Dirección: "+dir);
+  if(d.km) L.push("Km: "+d.km);
+  if(d.tecnico) L.push("Técnico: "+d.tecnico);
+  L.push("");
+  L.push("🕐 Horario:");
+  var alguna=false;
+  d.jornadas.forEach(function(j){
+    if(j.fecha||j.entrada||j.salida){ alguna=true;
+      L.push("· "+fmtFecha(j.fecha)+"  "+(j.entrada||"--:--")+" → "+(j.salida||"--:--")); }
+  });
+  if(!alguna) L.push("· —");
+  if(d.minutos) L.push("Total: "+fmtDuracion(d.minutos));
+  L.push("");
+  L.push("📋 Trabajo y materiales:");
+  if(d.lineas.length) d.lineas.forEach(function(l){
+    L.push("· "+(l.cantidad? l.cantidad+" × ":"")+l.concepto); });
+  else L.push("· —");
+  if(d.notas){ L.push(""); L.push("📝 Notas: "+d.notas); }
+  if(photos.length){ L.push(""); L.push("📷 Fotos adjuntas: "+photos.length); }
+  return L.join("\n");
+}
+function carpetaCliente(d){
+  var nombre=d.cliente||"(nombre del cliente)";
+  var sub=(d.num? d.num+" · ":"")+(d.jornadas[0]&&d.jornadas[0].fecha? fmtFecha(d.jornadas[0].fecha):"");
+  return "Drive empresa / Clientes / "+nombre+(sub? " / "+sub:"");
+}
+
+/* ---------- Actualizar vista ---------- */
+function update(){
+  var d=getDatos();
+  $("resumen").textContent=parteTexto(d);
+  $("drivePath").textContent="📁 "+carpetaCliente(d);
+  $("driveNote").textContent = clienteNuevo
+    ? "Cliente nuevo: al guardar en Drive se crea la carpeta «"+(d.cliente||"nombre del cliente")+"» y dentro van el parte y las fotos."
+    : "Al guardar en Drive, el parte y las fotos van a la carpeta que ya tiene este cliente.";
+  $("driveDestText").textContent = clienteNuevo
+    ? "Guarda el parte y las fotos en Drive. Como es cliente nuevo, crea la carpeta «"+(d.cliente||"su nombre")+"» al compartir y guarda dentro."
+    : "Guarda el parte y las fotos en la carpeta de "+(d.cliente||"este cliente")+" en Drive. Al compartir, elige Drive y esa carpeta.";
+  var t=$("totalHoras");
+  t.innerHTML = d.minutos ? "Tiempo total en el cliente: <span>"+fmtDuracion(d.minutos)+"</span>" : "";
+  $("step1").classList.toggle("done", !!d.cliente);
+  $("step2").classList.toggle("done", d.lineas.length>0);
+  $("step3").classList.toggle("done", photos.length>0);
+}
+document.querySelectorAll("input,textarea").forEach(function(el){
+  el.addEventListener("input",update);
+});
+
+/* Segmentado carpeta */
+function setNuevo(v){
+  clienteNuevo=v;
+  $("segNuevo").setAttribute("aria-pressed", v?"true":"false");
+  $("segExiste").setAttribute("aria-pressed", v?"false":"true");
+  update();
+}
+$("segNuevo").addEventListener("click",function(){ setNuevo(true); });
+$("segExiste").addEventListener("click",function(){ setNuevo(false); });
+
+/* ---------- Fotos ---------- */
+function renderPhotos(){
+  var area=$("photoArea");
+  if(!photos.length){
+    area.innerHTML='<div class="empty-photos">Todavía no hay fotos.<br>Haz la foto del trabajo terminado antes de irte.</div>';
+  } else {
+    var html='<div class="photos">';
+    photos.forEach(function(p,i){
+      html+='<div class="photo"><img src="'+p.url+'" alt="Foto del trabajo '+(i+1)+'">'+
+        '<span class="n">'+(i+1)+'</span>'+
+        '<button type="button" data-del="'+i+'" aria-label="Quitar foto '+(i+1)+'">✕</button></div>';
+    });
+    html+='</div><p class="hint" style="margin-top:10px">'+photos.length+
+      (photos.length===1?" foto lista para enviar.":" fotos listas para enviar.")+'</p>';
+    area.innerHTML=html;
+    area.querySelectorAll("[data-del]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var i=+b.getAttribute("data-del");
+        URL.revokeObjectURL(photos[i].url); photos.splice(i,1);
+        renderPhotos(); update();
+      });
+    });
+  }
+  update();
+}
+function addFiles(fileList){
+  Array.prototype.forEach.call(fileList,function(f){
+    if(f.type.indexOf("image/")===0) photos.push({file:f,url:URL.createObjectURL(f)});
+  });
+  renderPhotos();
+}
+$("btnCamera").addEventListener("click",function(){ $("inputCamera").click(); });
+$("btnGallery").addEventListener("click",function(){ $("inputGallery").click(); });
+$("inputCamera").addEventListener("change",function(){ addFiles(this.files); this.value=""; });
+$("inputGallery").addEventListener("change",function(){ addFiles(this.files); this.value=""; });
+
+/* ---------- Imagen del parte (canvas) ---------- */
+function wrapText(ctx,text,maxW){
+  var words=String(text).split(/\s+/), lines=[], cur="";
+  words.forEach(function(w){
+    var test=cur? cur+" "+w : w;
+    if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=w; }
+    else cur=test;
+  });
+  if(cur) lines.push(cur);
+  return lines.length? lines : [""];
+}
+function parteImagen(d){
+  return new Promise(function(resolve){
+    var W=1080, padX=64, y=0;
+    var cv=document.createElement("canvas"); cv.width=W;
+    var ctx=cv.getContext("2d");
+    // Medir alto
+    var bloques=[];
+    function bloque(titulo, lineas){ bloques.push({titulo:titulo,lineas:lineas}); }
+    var cab=[];
+    if(d.num) cab.push("Nº trabajo: "+d.num);
+    cab.push("Cliente: "+(d.cliente||"—"));
+    if(d.telefono) cab.push("Teléfono: "+d.telefono);
+    var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
+    if(dir) cab.push("Dirección: "+dir);
+    if(d.km) cab.push("Km: "+d.km);
+    if(d.tecnico) cab.push("Técnico: "+d.tecnico);
+    bloque(null,cab);
+    var hor=d.jornadas.filter(function(j){return j.fecha||j.entrada||j.salida;})
+      .map(function(j){ return fmtFecha(j.fecha)+"   "+(j.entrada||"--:--")+" → "+(j.salida||"--:--"); });
+    if(d.minutos) hor.push("Total: "+fmtDuracion(d.minutos));
+    bloque("HORARIO", hor.length?hor:["—"]);
+    bloque("TRABAJO Y MATERIALES",
+      d.lineas.length? d.lineas.map(function(l){return (l.cantidad?l.cantidad+" × ":"")+l.concepto;}) : ["—"]);
+    if(d.notas) bloque("NOTAS",[d.notas]);
+    if(photos.length) bloque(null,["Fotos adjuntas: "+photos.length]);
+
+    ctx.font="42px system-ui, sans-serif";
+    var alto=190;
+    bloques.forEach(function(b){
+      if(b.titulo) alto+=64;
+      b.lineas.forEach(function(l){ alto+=wrapText(ctx,l,W-padX*2).length*56+8; });
+      alto+=26;
+    });
+    alto+=70;
+    cv.height=alto;
+    ctx=cv.getContext("2d");
+    ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,alto);
+    ctx.fillStyle="#12314a"; ctx.fillRect(0,0,W,150);
+    ctx.fillStyle="#f5a800"; ctx.fillRect(0,150,W,10);
+    ctx.fillStyle="#ffffff"; ctx.font="800 46px system-ui, sans-serif";
+    ctx.fillText("PARTE DE TRABAJO",padX,72);
+    ctx.font="400 34px system-ui, sans-serif"; ctx.fillStyle="#c8d9e6";
+    ctx.fillText("Talleres Servera",padX,120);
+    y=215;
+    bloques.forEach(function(b){
+      if(b.titulo){
+        ctx.fillStyle="#5b6b78"; ctx.font="800 30px system-ui, sans-serif";
+        ctx.fillText(b.titulo,padX,y); y+=52;
+      }
+      ctx.fillStyle="#14202b"; ctx.font="42px system-ui, sans-serif";
+      b.lineas.forEach(function(l){
+        wrapText(ctx,l,W-padX*2).forEach(function(wl){ ctx.fillText(wl,padX,y); y+=56; });
+        y+=8;
+      });
+      y+=26;
+      ctx.strokeStyle="#d7dee5"; ctx.beginPath(); ctx.moveTo(padX,y-14); ctx.lineTo(W-padX,y-14); ctx.stroke();
+    });
+    cv.toBlob(function(blob){ resolve(blob); },"image/png");
+  });
+}
+function nombreBase(d){
+  var s=(d.cliente||"cliente").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return "parte-"+(d.num? d.num+"-":"")+s;
+}
+function fotoRenombrada(p,i,d){
+  var ext=(p.file.name.split(".").pop()||"jpg").toLowerCase();
+  if(ext.length>5) ext="jpg";
+  return new File([p.file], nombreBase(d)+"-foto-"+(i+1)+"."+ext, {type:p.file.type||"image/jpeg"});
+}
+
+/* ---------- Avisos y validación ---------- */
+function aviso(msg,ok){
+  var a=$("aviso"); a.textContent=msg;
+  a.className="aviso show"+(ok?" ok":"");
+  a.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function validar(){
+  var d=getDatos(), falta=[];
+  $("clienteNombre").classList.toggle("missing",!d.cliente);
+  if(!d.cliente) falta.push("el nombre del cliente");
+  if(!d.lineas.length) falta.push("qué trabajo has hecho (paso 2)");
+  if(falta.length){
+    aviso("Antes de enviar falta: "+falta.join(" y ")+".");
+    if(!d.cliente){ $("cliente").scrollIntoView({behavior:"smooth"}); $("clienteNombre").focus(); }
+    else $("trabajo").scrollIntoView({behavior:"smooth"});
+    return null;
+  }
+  return d;
+}
+
+/* ---------- Compartir / enviar ---------- */
+function compartir(d, destino){
+  parteImagen(d).then(function(blob){
+    var files=[new File([blob], nombreBase(d)+".png", {type:"image/png"})];
+    photos.forEach(function(p,i){ files.push(fotoRenombrada(p,i,d)); });
+    var texto=parteTexto(d);
+    if(navigator.canShare && navigator.canShare({files:files})){
+      navigator.share({files:files, title:"Parte de trabajo "+(d.num||""), text:texto})
+        .then(function(){
+          aviso(destino==="drive"
+            ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
+            : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
+        })
+        .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
+    } else if(navigator.share){
+      navigator.share({title:"Parte de trabajo", text:texto})
+        .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
+      aviso("Tu móvil no deja adjuntar las fotos desde aquí: se comparte el texto. Descarga la imagen del parte y adjunta las fotos a mano.");
+    } else {
+      fallback(d,texto,destino);
+    }
+  });
+}
+function fallback(d,texto,destino){
+  if(destino==="drive"){
+    descargarImagen(d);
+    aviso("Aquí no se puede abrir Drive directamente: se ha descargado la imagen del parte. Súbela con las fotos a la carpeta «"+d.cliente+"» de Drive.");
+  } else {
+    window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+    aviso("Se abre WhatsApp con el texto del parte: elige el grupo de empresa y adjunta las fotos.");
+  }
+}
+function descargarImagen(d){
+  parteImagen(d).then(function(blob){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=nombreBase(d)+".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  });
+}
+function copiarTexto(){
+  var d=getDatos(), texto=parteTexto(d);
+  function ok(){ aviso("Texto del parte copiado. Pégalo en el grupo de WhatsApp.",true); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(ok).catch(function(){ copiaManual(texto,ok); });
+  } else copiaManual(texto,ok);
+}
+function copiaManual(texto,ok){
+  var ta=document.createElement("textarea"); ta.value=texto;
+  ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); ok(); }
+  catch(e){ aviso("No se ha podido copiar. Mantén pulsado el resumen de abajo para copiarlo."); }
+  ta.remove();
+}
+$("btnWhatsApp").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
+$("btnShare").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
+$("btnDrive").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"drive"); });
+$("btnDownload").addEventListener("click",function(){ var d=validar(); if(d){ descargarImagen(d); aviso("Imagen del parte descargada.",true); } });
+$("btnCopy").addEventListener("click",copiarTexto);
+$("btnCopy2").addEventListener("click",copiarTexto);
+
+/* ---------- Dictado por voz ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function dictar(btn, alRecibir){
+  if(!SR){ aviso("Este navegador no permite dictar por voz. Prueba con Chrome en Android."); return; }
+  var rec=new SR(); rec.lang="es-ES"; rec.interimResults=false;
+  btn.classList.add("rec"); var antes=btn.textContent; btn.textContent="● Escuchando… habla ahora";
+  rec.onresult=function(e){ alRecibir(e.results[0][0].transcript.trim()); update(); };
+  rec.onend=function(){ btn.classList.remove("rec"); btn.textContent=antes; };
+  rec.onerror=function(){ btn.classList.remove("rec"); btn.textContent=antes;
+    aviso("No se ha podido dictar. Revisa el permiso del micrófono."); };
+  rec.start();
+}
+$("micLinea").addEventListener("click",function(){
+  var btn=this;
+  dictar(btn,function(texto){
+    var vacia=null;
+    document.querySelectorAll(".linea .l-conc").forEach(function(inp){
+      if(!vacia && !inp.value.trim()) vacia=inp;
+    });
+    if(vacia) vacia.value=texto; else addLinea("",texto);
+  });
+});
+$("micNotas").addEventListener("click",function(){
+  dictar(this,function(texto){
+    var n=$("notas"); n.value=(n.value.trim()? n.value.trim()+" ":"")+texto;
+  });
+});
+
+/* ---------- Ejemplo y parte nuevo ---------- */
+function limpiar(){
+  ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","km","notas"]
+    .forEach(function(id){ $(id).value=""; $(id).classList.remove("missing"); });
+  $("jornadas").innerHTML=""; addJornada(todayISO(),"","");
+  $("lineas").innerHTML=""; addLinea("",""); addLinea("","");
+  photos.forEach(function(p){ URL.revokeObjectURL(p.url); }); photos=[];
+  setNuevo(true); renderPhotos(); update();
+}
+$("btnNew").addEventListener("click",function(){
+  limpiar(); window.scrollTo({top:0,behavior:"smooth"});
+  aviso("Parte nuevo en blanco. Empieza por el nombre del cliente.",true);
+});
+$("btnExample").addEventListener("click",function(){
+  limpiar();
+  $("numTrabajo").value="7071";
+  $("clienteNombre").value="Tom Brown";
+  $("jornadas").innerHTML="";
+  addJornada("2026-10-15","13:55","14:48");
+  addJornada("2026-10-16","13:56","17:02");
+  $("lineas").innerHTML="";
+  addLinea("","Poner caja de empalmes de bomba");
+  addLinea("1","Caja empalmes 0921 76");
+  setNuevo(false); update();
+  $("cliente").scrollIntoView({behavior:"smooth"});
+});
+$("addJornada").addEventListener("click",function(){ addJornada(todayISO(),"",""); update(); });
+$("addLinea").addEventListener("click",function(){
+  var div=addLinea("",""); div.querySelector(".l-conc").focus(); update();
+});
+
+/* Inicio */
+addJornada(todayISO(),"","");
+addLinea("",""); addLinea("","");
+renderPhotos(); update();
+})();
+</script>
+</body>
+</html>
