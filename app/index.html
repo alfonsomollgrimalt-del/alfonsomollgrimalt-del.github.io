@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FONSISNET">
+  <title>FONSISNET · App Móvil Presentación IA</title>
+  <meta name="description" content="FONSISNET Work IA: consultoría en IA, webs y automatización para empresas en Mallorca.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131c31;
+      --line: #283650;
+      --text: #f2f5ff;
+      --muted: #a9b8d2;
+      --accent: #a5b4fc;
+      --cyan: #67e8f9;
+      --lime: #a3e635;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 0, #223257 0, transparent 380px), var(--bg);
+      color: var(--text);
+      font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    main {
+      max-width: 580px;
+      margin: auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(106px + env(safe-area-inset-bottom));
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; border: 1px solid #3a4f7d; flex-shrink: 0; }
+    .wordmark {
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .client-chip {
+      background: #16223c;
+      border: 1px solid #3a4f7d;
+      border-radius: 999px;
+      padding: 10px 14px; min-height: 44px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 54%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .client-chip:active { transform: scale(0.97); }
+    .quick-bar {
+      background: #141f36;
+      border: 1px solid #3b5080;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .quick-bar[hidden] { display: none; }
+    .quick-bar input {
+      flex: 1;
+      min-width: 0;
+      background: #0b1020;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px; min-height: 48px;
+    }
+    .quick-bar button {
+      background: #26375e;
+      border: 1px solid #5266a1;
+      border-radius: 10px;
+      padding: 11px 14px; min-height: 48px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hero {
+      text-align: center;
+      padding: 12px 8px 20px;
+    }
+    .emblem {
+      width: 92px;
+      height: 92px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 1px solid #536eaa;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #283f6b, #16213e);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 36px #0005;
+    }
+    .emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 {
+      font-size: clamp(25px, 7.2vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      margin: 8px 0 10px;
+    }
+    h2 { font-size: 18.5px; letter-spacing: -.025em; margin: 0 0 7px; }
+    h3 { font-size: 15px; margin: 0 0 4px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      background: linear-gradient(90deg, var(--cyan), var(--lime)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-transform: uppercase;
+    }
+    .panel {
+      background: linear-gradient(155deg, #17223a, #111a2e);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 17px;
+      margin: 13px 0;
+    }
+    .sectionhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 8px;
+    }
+    .sectionhead small { color: var(--muted); }
+    .areas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .area {
+      position: relative;
+      text-align: left;
+      background: #131d32;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 14px;
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background .15s, border .15s, transform .1s;
+    }
+    .area:active { transform: scale(0.98); }
+    .area[aria-pressed=true] {
+      border-color: var(--c);
+      background: #202c47;
+      box-shadow: inset 0 0 0 1px var(--c);
+    }
+    .area .symbol { color: var(--c); width: 28px; height: 28px; }
+    .area strong { font-size: 14px; line-height: 1.25; }
+    .area .arrow {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      color: var(--c);
+      font-size: 15px;
+    }
+    .detail {
+      border-left: 3px solid var(--c, var(--cyan));
+      min-height: 192px;
+    }
+    .detail h2 { color: var(--c, var(--cyan)); }
+    ul { padding: 0; margin: 12px 0 0; list-style: none; }
+    li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      margin: 9px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+    li:before {
+      content: '✓';
+      color: var(--c, var(--cyan));
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0d1528f5;
+      border-top: 1px solid var(--line);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .nav button {
+      flex: 1;
+      max-width: 145px;
+      min-height: 58px;
+      background: none;
+      border: 0;
+      border-radius: 13px;
+      padding: 6px 2px;
+      color: var(--muted);
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .nav button:active { transform: scale(0.96); }
+    .nav button svg { width: 22px; height: 22px; }
+    .nav button[aria-current=page] {
+      color: #c4caff;
+      background: #202c48;
+      font-weight: 700;
+    }
+    .page[hidden] { display: none; }
+    .page-title { margin: 8px 0 16px; }
+    .node {
+      text-align: center;
+      border: 1px solid var(--line);
+      background: #131d32;
+      border-radius: 15px;
+      padding: 13px;
+    }
+    .node.highlight {
+      border-color: #4c649c;
+      background: linear-gradient(145deg, #1c2b4a, #141f36);
+    }
+    .node strong { display: block; font-size: 15px; }
+    .node small { color: var(--muted); font-size: 12.5px; }
+    .connector {
+      height: 24px;
+      width: 1px;
+      background: #6279a8;
+      margin: auto;
+      position: relative;
+    }
+    .connector:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -3px;
+      border: 4px solid transparent;
+      border-top-color: #6279a8;
+      transform: translateY(4px);
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .agent {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #18243c;
+      padding: 12px;
+      text-align: left;
+      min-height: 90px;
+      transition: background .15s, border .15s, transform .1s;
+    }
+    .agent:active { transform: scale(0.98); }
+    .agent[aria-pressed=true] {
+      border-color: var(--cyan);
+      background: #202f4d;
+      box-shadow: inset 0 0 0 1px var(--cyan);
+    }
+    .agent strong { display: block; color: #a5b4fc; margin-bottom: 3px; font-size: 14px; }
+    .agent[aria-pressed=true] strong { color: var(--cyan); }
+    .agent small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    details:last-child { border: 0; padding-bottom: 2px; }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      min-height: 44px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: '+'; font-size: 21px; color: var(--accent); }
+    details[open] summary:after { content: '−'; }
+    details p { margin: 9px 0 0; font-size: 14px; }
+    .principle {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .principle:first-child { padding-top: 2px; }
+    .principle:last-child { border: 0; padding-bottom: 2px; }
+    .principle svg { color: var(--cyan); width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; }
+    .principle p { margin: 0; font-size: 14px; }
+    .quote {
+      font-size: 17.5px;
+      color: #dbe5ff;
+      line-height: 1.45;
+      margin: 8px 0 0;
+      font-weight: 500;
+    }
+    .cta-box {
+      background: linear-gradient(145deg, #1b2947, #131d33);
+      border: 1px solid #3f5587;
+      border-radius: 16px;
+      padding: 15px;
+      margin: 14px 0;
+    }
+    .cta-box h3 { color: var(--cyan); margin-bottom: 6px; }
+    .field-group { margin: 14px 0 10px; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field-group input {
+      width: 100%;
+      background: #0e1528;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 16px; min-height: 52px;
+    }
+    .action {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid #5266a1; font-size: 15.5px;
+      background: #26375e;
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-weight: 700;
+      margin: 8px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      transition: background .15s, transform .1s;
+    }
+    .action:active { transform: scale(0.98); }
+    .action.secondary {
+      background: transparent;
+      border-color: var(--line);
+    }
+    .action svg { width: 19px; height: 19px; }
+    .status {
+      min-height: 20px;
+      font-size: 12.5px;
+      color: var(--cyan);
+      text-align: center;
+      margin-top: 8px;
+    }
+    .foot {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 20px;
+    }
+    .print-banner { display: none; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      body { background: white; color: #111; }
+      .nav, .action, header, .status, .quick-bar, .field-group { display: none !important; }
+      .print-banner {
+        display: block;
+        border-bottom: 2px solid #222;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+      }
+      .panel, .area, .node, .agent, .cta-box {
+        background: white;
+        color: #111;
+        border-color: #bbb;
+        box-shadow: none;
+      }
+      .page[hidden] { display: block; }
+      main { padding: 0; max-width: none; }
+      p, .foot, small { color: #444 !important; }
+      h1, h2, h3, strong, li { color: #111 !important; }
+      .page { break-inside: avoid; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app-main">
+    <div class="print-banner">
+      <strong>FONSISNET · Consultoría en IA, Webs y Automatización</strong><br>
+      <small id="print-client-label">Dossier comercial de servicios · Edición 2026</small>
+    </div>
+
+    <header>
+      <span class="brand"><img src="data:image/jpeg;base64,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" alt="Logo FONSISNET"><span class="wordmark">FONSISNET <span style="color:#67e8f9">Work IA</span></span></span>
+      <button type="button" class="client-chip" id="toggle-client-bar" aria-expanded="false">
+        <span id="client-chip-text">+ Cliente</span>
+      </button>
+    </header>
+
+    <div class="quick-bar" id="quick-bar" hidden>
+      <input id="quick-client-input" type="text" placeholder="Nombre del cliente..." autocomplete="off">
+      <button type="button" id="quick-bar-done">Listo</button>
+    </div>
+
+    <!-- PÁGINA 1: SOLUCIONES -->
+    <section class="page" id="servicios" aria-labelledby="services-title">
+      <div class="hero">
+        <div class="emblem"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD50ooor1zzwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKXa2zftbZnG7HH50AJRRRQAUUVe0fQ9T1+6+yaVYz3k+NxWJc7R6k9APrQlfREznGEXKbsl3KNFX9Y0HVPD90LXVbGezmI3Ksq43D1B6H8KoZoatuEJxnFSg7p9UFFFFBQUUU4owUMVYKehI4NADaKKKACiiuutfhT4wvNKGpw6Q5hZN6ozqJXX1CE5/rTjFy2RhXxVHDpOtNRvortI5GilZSjFWBVgcEEYINJSNwooooAKKKKACiiigC7otvbXWs2FvePstZbiNJmzjCFgDz9K+tho+nDT/AOzRY232LZ5f2fyxs29MYr486101l8SvF2n20NtBrt0IYCNithuB0BJGSPbNdOHrxp35le58pxNkOIzN03QqcvLfR3+/TqZGv2tvY67qNraEm3gupY4if7oYgfpVCvUtS0zT/i3pkut6LFFaeJ7ZN17YKcC6A/jT3/8A1HsTyOkfDjxXrkBuLLRbgxZI3ykRAkdcbiM1lKm7+7rc9bDZpR9l/tEuSUbKSk0rP16p7p9Tm69v/Z71HTl0/UtO3xpqLTCXaxw0ke0AY9cHP5149rGh6n4fu/smq2U1nPjIWRcbh6g9CPpVNHaNgyMysOQynBFFKo6c+aws1wEM0wboKdlKzTWu2vzR9FfGnQ7jxD4YVNNtReXljOszpGQZI4yrA4Xrzxx7e1fOeMHBGCODWnofiTVfDuprqWm3kkVyPvMTuEg9GB+8PrXftbeHfi4hktPJ0PxXty0B4gvT6j3/AF9c9a1qSVZ8y0Z5mXUKmR0VQq+/S/mS1jfe61081t1XU8torZPg7xB/bT6INIum1BOTCqZ4/vZ6bffOK0NR+GHjDS40kn0K4ZXYKDCVlwScDO0nH41hyS7HvSx+Gi1GVSKb1Wq19Ct4A02z1fxnpFjqC77aWcB0PR8AkKfYkAV9Pavo2l6jo89hf20BsTEQylQFjUDqP7uOue1eK4sPg3peT5F74xvI+nDJYIf6/wA/p143UfiF4q1bT20+91u6mtnGHTgFx6MQMkexrrp1I0YuMlds+QzPLMTneIhiMNPkpw0Td9ddZRX4Ju1/Q5+QKsjKh3KCQD6jPWm0oBJAAJJ4AA616N4a+GENpbwat4xeW1glI+zaZECbq7bsoUcj6Dn1xXJCDk9D67GY6jhIc1V77Ldv0X9eZz3gXwZqvirVYXtLZTZ28qvcXE3yxIoIJBPc4HQV9Kr4o0J7OS+TWLA2sed8onXauOvevIfGdl4/1bSvsem+GpdI8PxL8ljauhkdfVwpyfoPxz1ryNkKsVZSrA4IIwQa6o1fYaJHymLylcQWq1aqio7Ri1Kye/M72u/LReZqeK9RttX8TapqFmmy3ubl5IxjHyk9ce/X8ayqKK427u59pSpqnBQjslb7gooooLCiiigAooooAAKKKKAOo+GUckvj3RUiuZLcmfl0bBKgElfoQMfjX1PXzV8NfCktzdr4pv7ttM0bSnEzXZ4MjqfuJ6+h+uOpr3XwX40sfG+nT31jDcQpDMYWWYDJIAIIx6givSwTUVZ9T8q47pyr1lVpaxgrSfZt6K/fy6fMk8W+DtL8aaellqiSbY3EkcsRCyIe+CQeD3Fch/woHwp/z86t/wB/l/8AiKwvi78U7m3u5fDmiPcWk1vIPtN2rbWJABCpjnHPJ/CvNP8AhOvFP/Qx6r/4Ev8A40q1ejzu8bm2SZFnP1SMqWI9nF6qPk+vzPaP+FA+FP8An51b/v8AL/8AEUqfATwvG6ul5q6OpDKyzqCD6g7a8W/4TrxT/wBDFqv/AIEv/jR/wnXir/oYtV/8CX/xrL29H+Q9b+ws8/6DfwZ9U6dYmwtY4HuZ7t412efcEGRh23EAZq10rwb4dfGaXRw9h4nmury3dt0d2SZJIieobPJX9RXba38cfC2n2TSadNLqV0R+7iSNkXP+0zAYH0ya7YYmm43vY+Hx3C+Z08V7NU3O+0ktH/l8x2p/BHw3q2pXOoXF1qvnXMjSvicEZJzxlScVUPwA8K/8/Wrf9/k/+Jrx26+IXiu7uZbhtf1GMyuX2RTsqLk9AAeBUX/CdeKf+hj1Xn/p6f8Axrjdej/IfbQyHPIxSWMt959BeFvhT4b8J3ZvbSGa5uh/q5bpg5i91GAAffrWnpvg6y0/XbjXpbm8vtRmTyxLdOG8lc/djAACj6V5L4a0zxXNYf274r8W6romirhgZLlxNP7KucjP0z6Cry/HuC01iC3ttNmfQ4lMbPLIXuZP9vJP6E856it41qSSurHz+KyfM686io1/au1pNbWX2bvr5L5ntVfPfx50e107xXb3dsixtfweZMqjGXDY3fiMflXpM3xs8FxWZnS/nmfGRAlu+8n05AH614V438XXPjXXpNTnjEMYURwQg58uMdBnueST9anGVoShZO7OjgvJ8dh8Y61WDhBJp30v2/zMCiiivNP1MKKKKACiiigAq3p+k6hq0jR6fY3V46DLLBEzlR74HFVK+mPgWmnnwBbGyEf2gyyfa9v3vM3HG7/gO3HtQrdTyc5zKWAw/tox5ndL/hz50stIvb/VYtKht5BeSyiERMpBVicfMOoxXuVn+z1oMdvALvUdQmuFKmVkZVR/UAYyB+OaX4vfEG88G6va2Xh9bFdQuY/MupDAHlAyAi59xnr2xXX/ANv+Kf8AhFf7SHhJ/wC0vK3/AGM3K9cdcdffb17VcZRjufMZpmWZYijRq4e1KMv7yu/vS0/p9DwT4keL7jV9QbQ7a2/s7SNLkaCGyTgbkJXc2Op4OPT65Nek/s8LnwvqX/X9/wC01rwm9up769uLq5OZ55GkkOMfMSSePrXvf7Oa58K6n/1/H/0WtOFRqfMzu4jwcKOTujBW1X331fnd9Tyb4o8fEHXB/wBPH/sorY+CGiabrnjBxqUcUwtrdp4YZBlXcMBkjvgEnFZPxUGPiJrw/wCnn/2Va53TdRvNHvYr6wuZLa5hO5JYzgrU83vcx7Cw06+WxoU5crcEr9tEfTnxE8I+HtZ8OzPq72+mpbgMt+Ixug5A/EHpj3rx/wD4Qf4ff9FGj/8AAQ/40t9D8UfiJoUdzPbXl5pg+dFREiEuP4gowX9uD7V53JG8UjRyIyOhKsrDBBHUEVU6ik72PJyTKa2Houi8U7p7Rs0v/Ak3+R6F/wAIP8Pu/wARo/8AwENH/CDfD/t8R4//AAENed0VPMux7P1Cv/0Ez+6H/wAieteFPh/4BufENlHH4xj1d9+RZGAoJyATgn04zjvivZNV0vSoNNeebT7ApZI08fmQrtiKgkEccYx2r5V8N6PrWtapHDoNtcT3sREqmDgx4PDbui89811PjnxF8RrS1TRfFM1zbwyr93YiicD1dPve4z9auFblTVj53Nchr4vFU19ZvbdNpO3VpRS/rqcx4l8V6t4tvftmq3TTMPuRjiOIeir2/nWSKKMVk227s+ypUoUoKFNWS2SCiiikaBRRRTAKKKKACiiigAq5pusalo0jSabqF3ZO4wzW8rIWHvg81T70UhSipK0ldGjpWrtaeIbLVr0yXZhuo7iXzGLNJtYE5J6nivrOx8deFtQtre6g17TilwyqitOqvuPRSpOQfY18dd6XAz0qJw5up5OZ5NSx3K5tpx7HR/ELRtQ0PxjqkOo2n2V5riS4jA5R0ZiQVPcc17H+zeufCmp/9f8A/wC00ri/CvibTPiDpEPgvxlMI7tPl0rV2+/E/QRuT1B4HPXoecGvWPg74G1TwNoV9ZaqYDLNeNKnkvuBQKFBPHGcZxXPWrcsbPc83Oal8E8PV0mrejS6r9ex4D8Vv+Sja/8A9fP/ALKtcnx3GR3HrXo3xt8I6to3i6+1q4gB0/Upt0M6HIB2j5W9G4P17V5zmumnJSimj3sDKMsPBxd9F+R9k+G9b0jV/D9pfabdW/2PyVAAcARYGNrD+Ejpg183fGfT5rH4iapJJZPaxXLLLESPlmG0AuD3yQfxriAxAIBIB6jPBr07wl4t0vxpo8fgnxrNsA+XTNVbl7Z+gRie3QZP0PYjLlcPe3R5GFyr+zqssRTbknuuqXfzPMKK9d039m3xFcyTi+1SwskRykbKDKZQOjYGMA+hOaW3+Bo8MahNqfjHVLQeHbFBK8kLEPcnPEe08jJ+uc4Hs/rNPZM9P+08NdpTu+y6+h0X7Olk1n4f1O9ubY26Xdyiw3EmFE4CkbVz1wc/n7U79onV9LHh200oyxSak10syRqQWiQKQxPpnIHv+FeVfED4g3PjO8iigiFho1l8llYx8LGo4DEDjdj8ug9+SZixLE5J6kmnGDb5mefTydzxax1V2e9vwWv5hRXo/gr4GeIPFunR6nNcQaXZzDdCZlLSSr/eCjGB6EkZqr47+DmveBrX+0Hkh1DTgQHuIAQYiem9T0HuMimq9Pm5b6nqLHYd1PZKa5jgqKKK1OsOaKKKACiiigAooooADSUtFKwAKKBxSEjPUUAdV8LY7Sb4h6Al6EMJu14foWwduf8AgW2vsPbXzV4U8K6Z8OdGh8beNId92/zaTpDcPI/USOO2ODz06nnAr1z4PeOtR8f+H7u+1OC3int7owjyAQrLtDDgk8jdj8K8PMKjl+8h8K0v5+R8znNF137WPwx0/wCGOp1u00i70949cjspLHcpYXm3y854zu4zmub/ALB+GH/Pp4T/ADgrifF3xD0fXvFuseAfF9rFb6N5qw299Ex3wTAZEjZ4xk+mB3yCceO+OPA2o+A9Yaw1BFkhcb7a6Qfu7iPswPr6jt+Row1CUvdlJxb1XmiMJlbaUZTcW9bLZr+tz6Y/sL4Y9rTwn/5Ap0ehfDQSJ5dp4U8zcNu3yM5zxivkTapHAFAUdcDPrXX9Ql/Ozt/sZ/8AP2X9fM+7cVS1m20u506WLWI7SSxOPNW72+V1GM7uOuK8D8J/tG6hpGmx2WuaX/ajQqFS5jm8uRgOm8EEE+/FWm+Nuk+Pbqfw94q0mOx0C/URrNHKWkt5AcrIx6YzjoOMdxmvPeDrxlqtF1X6HlLJq0J3ey6r9D0saD8Mf+fTwn/5Ao/sH4Zf8+nhP/yBXzX488B3/gPVfst1tns5hvtL1B+7uE9Qex6ZH9MVzW1SOgIruhg+ePNGo7HpwyjnXNGtKx91xIiRosQURhQFC9AMcY9sVneJobWXw7qiXwU2rWkvm7um3Yc18/eBf2gNS8MaZDpWraeNVtoFCQyiXZKijopJBDAduhqp8Q/jlqnjTT30mysl0vT5f9cBJvlmH90tgAL7Ac+tciwNf2lunc4IZJWVZdr7nmKngUtAor3j60KKKKYBRRRQAUUUUAFFFFAF/QNOj1fXtN06aXyYru6igeT+4rMAT+tfYlh8PvCmm2tva2/h7TRHblWjL26s+4HhixGSfevixSVYMpIIOQR1Br0L/hfPjv8Asj+zf7Shzs8v7V5I8/HT73TPvjNeTmeEr13H2UrJbnDjMNUrW5JWsYfxJ1rUdc8a6tLqV59re3uZLeIjhEjRyAFHYf1r2v8AZjGfCOq/9hA/+i0r5vJLEsxLMTkknJJr6R/ZhGfCGrf9hA/+i0rPOLUsFZdLCxtNfV+VeR458XR/xcvxEP8Ap6/9lWvYfgEB4r8FzW2vrbarBpt4I7OK6iWQ242A9Tnj5jj0xXkHxhiki+JviESIy7rkMu4YyCq4I9qzvB/jvXvAt5Jc6JdrF5wAlhkXfHKB0yvqPUYNa1aEsRg4xpvWysXUourQUY72R6z+0R4H0LStHs9e06zt7C6a5FvIkCBFmUqxztHGRt6+9eDZro/GXxA8QePLiGXWrtXSDPlQRJsjjz1IHqfU5Nc5XTgaNSlRUKruzTDU5U6ajN3YlKBRRXWdB9Efs+N/wlPhS+07XFt9TtNNuk+yQXUQk8jKk8Z7enpzVf8AaG8DaFp/h631+wsrewvFuVt3ECBFnVg3VRxkYzn0zXjnhHxvrnge/e90S7ELSLtljdQ8co7BlPp69RVjxn8RPEPj2WFtaukaKDJighTZGhPU47n3JNeP9RrLGe1hK0P66Hn/AFSaxHtIuyOaoozRXsnoBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAE9jY3Op3sFjZQvPc3EgiijUcuxOAK+vvhZ4V07wXoEmhWtylzf28gbUZEOQLhkVtv0ClQPb614r4HtLf4XeEH8f6rEj6xfo0Gh2kg5GRzMR6Y/T/AHq779mu7uNQ8N65eXczz3E+qNJLI5yXYxoSTXyefVp1qEpQfuRaXq+vyX5nHiveg+yM3xxbaP8AFbX9Z8KuIbDxXo8rDTpycLexABvLY+oyfp1HcV8/31jdaZez2N7BJb3Vu5jlikGGRh1BrrvirdT2PxX126tZnguIb0SRyRnDIwVcEGuumSz+O2hm4gWG18dabD+8jGFXU4h3H+1/I8dCMd+ElLB0oSetOSX/AG62vyf4GsP3aXb8jxyinTRvbzyQTo0U0bFHjcYZWHBBHrTa9xO+xuFFFApgBooooAKKSlpAFFFFMAooooAKKKKACiiigAxRRRQB0vgDwJqHxB10aVYyJAqIZZ7iQErEgIGcDqSSABXqv/DONj4f1C31XVfEMVxoNmGnvllhMTFVGcDBIIOMHocdM1wHwe+IVv8AD3xJLdX0EktheQ+ROYhl48HIYDvg9R716F8Wfjl4f13wpdaF4eM93LfgJLNJEY0iTIJ+9yWOMdMV85mE8wli1So6U31S+936NdDmqOrzpR2POvFGvah8XvH1rb2aCCGaVbLTrc8LBFngkDpx8x/LsK+n/A3gbS/AGijS9M8197eZPNI2WmkwAWx0HQcCvkbwH4gi8LeMdI1qdS0FpcBpQBk7CCrEe4BJr7Usb611SzhvbG4jubWdQ8csbZVwe4NeZxIp0Y06FPSnb8fMxxd0lFbHh3x/+FdsLS78baXvS4V1e/hLZV1OF8xfQjjI6Y57c+I+GLu4svEemXFrevYzLdRhbhTgxZYAn6YJyDxX038e/FtjoXga90mSVGv9UTyIYAfmC5G5yOwAGM+pFfKNetkE6tbBuNbbVK/Y2wzlKn7x9zX/AIa0XU4riG90mxuUuc+dvgUmQ9Mk4zn3618YeL9MttE8VavpllIZLa0u5YYmJydqsQBnvjp+FdBa/Gjx1Z6MNJh1xxAqeWsrRqZlXGMByM/j1964lizsWZizE5JJySaeTZZXwcp+1ndPZfqOhRlTbuxKKKK986A70UUUAFJ0opaQBRRRTAKKKKACiiigAooooAKKKKACkxS0UgAVqaT4o13QUaPStZ1Cxjc5ZLe4ZFJ+gOKy6KUoRkrSVwtcmvLy61G4e5vLma5nf70szl2b6k81BiloppJaIA5ooopgFGKKKADFFFFIAooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/2Q==" alt="Logo FONSISNET Work IA"></div>
+        <div class="eyebrow">Consultoría y desarrollo tecnológico</div>
+        <h1 id="services-title">Impulsa tu negocio con<br>Inteligencia Artificial</h1>
+        <p>Webs · Aplicaciones a medida · Automatización de procesos</p>
+      </div>
+
+      <div class="sectionhead">
+        <h2>Nuestras soluciones</h2>
+        <small>Toca un área para ver detalles</small>
+      </div>
+      <div id="areas" class="areas"></div>
+      <article id="detail" class="panel detail" aria-live="polite"></article>
+      <div class="foot">FONSISNET · Desliza o usa el menú inferior</div>
+    </section>
+
+    <!-- PÁGINA 2: MÉTODO DE TRABAJO -->
+    <section class="page" id="metodo" hidden aria-labelledby="method-title">
+      <div class="page-title">
+        <div class="eyebrow">Metodología</div>
+        <h1 id="method-title">Cómo trabajamos</h1>
+        <p>Implantación ágil por fases, sin frenar tu operativa diaria y con control total en cada paso.</p>
+      </div>
+
+      <div class="panel">
+        <div class="node highlight">
+          <strong>Tu empresa y objetivos</strong>
+          <small>Necesidades reales · Procesos actuales · Prioridades</small>
+        </div>
+        <div class="connector"></div>
+        <div class="node">
+          <strong>Arquitectura FONSISNET</strong>
+          <small>Diseño a medida · Automatización · Integración</small>
+        </div>
+        <div class="connector"></div>
+        <div class="agent-grid" id="steps"></div>
+        <div class="connector"></div>
+        <div class="node highlight">
+          <strong>Resultados medibles</strong>
+          <small>Ahorro de tiempo · Menos errores · Mejor imagen digital</small>
+        </div>
+      </div>
+
+      <article class="panel detail" id="stepdetail" aria-live="polite"></article>
+
+      <div class="panel">
+        <h2>Casos de aplicación habituales</h2>
+        <details open>
+          <summary>Webs corporativas y apps a medida</summary>
+          <p>Creación y modernización de páginas web rápidas, adaptadas a móvil y conectadas con formularios inteligentes, reservas o catálogos para captar más clientes.</p>
+        </details>
+        <details>
+          <summary>Coordinación de equipos y partes de trabajo</summary>
+          <p>Aplicaciones internas conectadas con mensajería y ubicación para asignar tareas, registrar horarios y eliminar el papeleo entre oficina y equipo técnico.</p>
+        </details>
+        <details>
+          <summary>Automatización de atención y presupuestos</summary>
+          <p>Flujos inteligentes que recogen solicitudes de clientes, organizan los datos y preparan respuestas o borradores listos para revisar y enviar en segundos.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: GARANTÍAS -->
+    <section class="page" id="garantias" hidden aria-labelledby="guarantees-title">
+      <div class="page-title">
+        <div class="eyebrow">Compromiso con el cliente</div>
+        <h1 id="guarantees-title">Nuestras garantías</h1>
+        <p>Innovación práctica con seguridad, transparencia y resultados comprobables.</p>
+      </div>
+
+      <div id="principlelist" class="panel"></div>
+
+      <div class="panel">
+        <div class="eyebrow">Filosofía FONSISNET</div>
+        <p class="quote">«Tecnología clara que trabaja para tu empresa, manteniendo siempre el control y las decisiones en tus manos».</p>
+      </div>
+    </section>
+
+    <!-- PÁGINA 4: CONTACTO Y PRESENTACIÓN -->
+    <section class="page" id="contacto" hidden aria-labelledby="contact-title">
+      <div class="page-title">
+        <div class="eyebrow">Presentación comercial</div>
+        <h1 id="contact-title">Trabajemos juntos</h1>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">FONSISNET</div>
+        <h2 style="font-size:22px;margin-top:8px">Consultoría en IA, Webs y Automatización para Empresas</h2>
+        <p id="bio">Ayudamos a pymes y profesionales a modernizar su presencia digital, desarrollar aplicaciones a medida y automatizar tareas repetitivas mediante inteligencia artificial práctica, segura y fácil de usar.</p>
+
+        <div class="cta-box">
+          <h3>Primer paso: Sesión de diagnóstico</h3>
+          <p style="margin-bottom:0;font-size:14px">Analizamos tus procesos actuales o tu web actual y te proponemos una solución concreta con alcance claro, plazos definidos y presupuesto cerrado.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="client-name-input">Personalizar propuesta para un cliente (opcional)</label>
+          <input id="client-name-input" type="text" placeholder="Ej. Talleres Servera, Clínica Dental..." autocomplete="off">
+        </div>
+
+        <button class="action" id="share" type="button">Compartir por WhatsApp / Email</button>
+        <button class="action secondary" id="copy" type="button">Copiar presentación comercial</button>
+        <button class="action secondary" id="print" type="button">Guardar o imprimir en PDF</button>
+        <div class="status" id="status" role="status"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Cómo tenerla como App en tu móvil</h2>
+        <p><strong>Android (Chrome):</strong> Toca el menú <strong>⋮</strong> arriba a la derecha y selecciona <em>«Instalar app»</em> o <em>«Añadir a pantalla de inicio»</em>. Quedará con el logo de FONSISNET.</p>
+        <p style="margin-bottom:0"><strong>iPhone (Safari):</strong> Toca el botón <strong>Compartir</strong> en la barra inferior y selecciona <em>«Añadir a pantalla de inicio»</em>.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Navegación principal" id="nav"></nav>
+
+  <script>
+    const paths = {
+      brain: '<path d="M12 18V5a3 3 0 0 0-5.8-1.1A4 4 0 0 0 4 11a4 4 0 0 0 2 7.5A3 3 0 0 0 12 18Zm0 0V5a3 3 0 0 1 5.8-1.1A4 4 0 0 1 20 11a4 4 0 0 1-2 7.5A3 3 0 0 1 12 18Z"/><path d="M7 8c0 2 1 3 3 3m7-3c0 2-1 3-3 3M5 15h3m8 0h3"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+      brief: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2"/>',
+      network: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/>',
+      code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
+      chart: '<path d="M3 3v18h18M7 15l4-4 4 3 6-8"/>',
+      shield: '<path d="m12 2 8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4Z"/><path d="m8 12 3 3 5-6"/>',
+      wallet: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l14-3v3m4 6h-6v4h6"/>',
+      check: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 12 3 3 5-6"/>',
+      lock: '<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/>',
+      user: '<circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',
+      copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/>',
+      print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'
+    };
+
+    function icon(k, cls = '') {
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`;
+    }
+
+    
+    const areas = [
+      [
+        'Webs y Apps a medida',
+        'code',
+        '#5eead4',
+        'Diseño, creación y actualización de páginas web y aplicaciones móviles rápidas, modernas y orientadas a resultados.',
+        [
+          'Imagen profesional adaptada a móvil, tablet y ordenador',
+          'Integración con formularios, reservas, catálogos y WhatsApp',
+          'Despliegue ágil, seguro y con mantenimiento continuo'
+        ]
+      ],
+      [
+        'Automatización operativa',
+        'network',
+        '#fbbf24',
+        'Eliminamos tareas repetitivas conectando las herramientas que ya usa tu equipo en el día a día.',
+        [
+          'Automatización de partes de trabajo, avisos y presupuestos',
+          'Sincronización de agendas, correos y seguimiento de clientes',
+          'Ahorro real de horas administrativas cada semana'
+        ]
+      ],
+      [
+        'Asistentes de IA',
+        'brain',
+        '#c4b5fd',
+        'Asistentes inteligentes entrenados con la información de tu negocio para agilizar la atención y la gestión interna.',
+        [
+          'Respuestas rápidas y coherentes 24/7 para tus clientes',
+          'Soporte interno para equipos comerciales y técnicos',
+          'Funcionamiento seguro bajo las reglas de tu empresa'
+        ]
+      ],
+      [
+        'Consultoría estratégica IA',
+        'compass',
+        '#a5b4fc',
+        'Diagnóstico claro para detectar dónde la inteligencia artificial aporta retorno inmediato sin inversiones innecesarias.',
+        [
+          'Auditoría de procesos y detección de cuellos de botella',
+          'Plan de implantación por fases según prioridades',
+          'Formación práctica y acompañamiento cercano al equipo'
+        ]
+      ],
+      [
+        'Digitalización de gestión',
+        'brief',
+        '#67d5f6',
+        'Ordenamos flujos internos, documentación y comunicación entre oficina y equipo operativo.',
+        [
+          'Sustitución de procesos manuales en papel por apps simples',
+          'Centralización de pedidos, incidencias y documentación',
+          'Mayor trazabilidad y menos errores de coordinación'
+        ]
+      ],
+      [
+        'Analítica y control',
+        'chart',
+        '#86efac',
+        'Paneles visuales e informes automáticos para conocer el estado de tu negocio en tiempo real.',
+        [
+          'Cuadros de mando claros con tus indicadores clave',
+          'Resúmenes periódicos automáticos sin hojas complejas',
+          'Información fiable para tomar decisiones con criterio'
+        ]
+      ]
+    ];
+
+    const grid = document.querySelector('#areas');
+    const detail = document.querySelector('#detail');
+
+    areas.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.className = 'area';
+      b.type = 'button';
+      b.style.setProperty('--c', a[2]);
+      b.innerHTML = icon(a[1], 'symbol') + `<span class="arrow" aria-hidden="true">↗</span><strong>${a[0]}</strong>`;
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => selectArea(i);
+      grid.append(b);
+    });
+
+    function selectArea(i) {
+      const a = areas[i];
+      [...grid.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      detail.style.setProperty('--c', a[2]);
+      detail.innerHTML = `<div class="eyebrow">Solución ${i + 1} de 6</div><h2>${a[0]}</h2><p>${a[3]}</p><ul>${a[4].map(t => `<li>${t}</li>`).join('')}</ul>`;
+      try { localStorage.setItem('fonsisnet-mobile-area', String(i)); } catch (e) {}
+    }
+
+    let start = 0;
+    try { start = Number(localStorage.getItem('fonsisnet-mobile-area')) || 0; } catch (e) {}
+    selectArea(start >= 0 && start < 6 ? start : 0);
+
+    const steps = [
+      [
+        '1. Diagnóstico',
+        'Detección de oportunidades',
+        'Analizamos contigo cómo funciona hoy tu negocio para identificar qué tareas consumen más tiempo y dónde una web, app o automatización genera impacto inmediato.',
+        ['Revisión práctica de procesos actuales', 'Propuesta clara con objetivos y alcance definido']
+      ],
+      [
+        '2. Prototipo ágil',
+        'Validación visual rápida',
+        'Construimos una primera versión funcional en días para que puedas probarla en tu móvil u ordenador y validar el diseño antes del lanzamiento definitivo.',
+        ['Sin esperas de meses para ver resultados', 'Ajustes rápidos basados en tu opinión real']
+      ],
+      [
+        '3. Integración',
+        'Conexión con tus herramientas',
+        'Conectamos la solución con tus canales habituales (WhatsApp, correo, mapas, formularios o bases de datos) para que todo fluya sin complicar al equipo.',
+        ['Adaptado a la forma de trabajar de tu empresa', 'Puesta en marcha progresiva y acompañada']
+      ],
+      [
+        '4. Control humano',
+        'Supervisión y autonomía',
+        'Configuramos reglas claras de validación para que ninguna acción crítica se ejecute sin tu aprobación. Mantienes siempre el control y la propiedad total.',
+        ['Tú conservas la decisión en cada paso clave', 'Soporte y evolución continua según crezcas']
+      ]
+    ];
+
+    const stepGrid = document.querySelector('#steps');
+    const stepDetail = document.querySelector('#stepdetail');
+
+    steps.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'agent';
+      b.type = 'button';
+      b.innerHTML = `<strong>${s[0]}</strong><small>${s[1]}</small>`;
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => selectStep(i);
+      stepGrid.append(b);
+    });
+
+    function selectStep(i) {
+      const s = steps[i];
+      [...stepGrid.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      stepDetail.style.setProperty('--c', '#67e8f9');
+      stepDetail.innerHTML = `<div class="eyebrow">Fase ${i + 1} de 4</div><h2>${s[0]} · ${s[1]}</h2><p>${s[2]}</p><ul>${s[3].map(t => `<li>${t}</li>`).join('')}</ul>`;
+    }
+
+    selectStep(0);
+
+    const principles = [
+      ['shield', 'Control humano garantizado', 'La inteligencia artificial agiliza el trabajo operativo, pero tú y tu equipo mantenéis siempre la última palabra.'],
+      ['wallet', 'Presupuesto claro y escalable', 'Sin costes ocultos ni desarrollos innecesarios: empezamos por soluciones concretas que aportan retorno desde el primer día.'],
+      ['check', 'Resultados reales y verificables', 'Trabajamos con entregas funcionales y comprobables desde las primeras fases del proyecto.'],
+      ['lock', 'Confidencialidad y propiedad total', 'La información de tu empresa y tus clientes se trata de forma aislada y segura; todo lo desarrollado es tuyo.'],
+      ['network', 'Fácil de usar para todo el equipo', 'Diseñamos interfaces limpias e intuitivas para que cualquier persona pueda usarlas sin conocimientos técnicos.'],
+      ['compass', 'Acompañamiento cercano', 'Te acompañamos antes, durante y después de la implantación para asegurar que la herramienta realmente se utiliza.']
+    ];
+
+    document.querySelector('#principlelist').innerHTML = principles
+      .map(a => `<div class="principle">${icon(a[0])}<div><h3>${a[1]}</h3><p>${a[2]}</p></div></div>`)
+      .join('');
+
+    const tabs = [
+      ['servicios', 'compass', 'Soluciones'],
+      ['metodo', 'network', 'Método'],
+      ['garantias', 'shield', 'Garantías'],
+      ['contacto', 'user', 'Contacto']
+    ];
+
+    let currentTabIdx = 0;
+    const nav = document.querySelector('#nav');
+    tabs.forEach((t, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = icon(t[1]) + `<span>${t[2]}</span>`;
+      b.dataset.page = t[0];
+      b.onclick = () => go(t[0]);
+      nav.append(b);
+    });
+
+    function go(id) {
+      const idx = tabs.findIndex(t => t[0] === id);
+      if (idx !== -1) currentTabIdx = idx;
+      document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== id);
+      [...nav.children].forEach(b => b.dataset.page === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+      window.scrollTo(0, 0);
+    }
+
+    go('servicios');
+
+    // Navegación por deslizamiento horizontal (swipe) en móvil
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const mainEl = document.querySelector('#app-main');
+    mainEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    mainEl.addEventListener('touchend', (e) => {
+      if (!touchStartX || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = 0;
+      touchStartY = 0;
+      if (Math.abs(dx) > 68 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentTabIdx < tabs.length - 1) go(tabs[currentTabIdx + 1][0]);
+        else if (dx > 0 && currentTabIdx > 0) go(tabs[currentTabIdx - 1][0]);
+      }
+    }, { passive: true });
+
+    // Personalización rápida de cliente
+    const toggleBtn = document.querySelector('#toggle-client-bar');
+    const quickBar = document.querySelector('#quick-bar');
+    const quickInput = document.querySelector('#quick-client-input');
+    const quickDone = document.querySelector('#quick-bar-done');
+    const contactInput = document.querySelector('#client-name-input');
+    const chipText = document.querySelector('#client-chip-text');
+    const printLabel = document.querySelector('#print-client-label');
+
+    function syncClientName(val) {
+      const clean = val.trim();
+      quickInput.value = val;
+      contactInput.value = val;
+      if (clean) {
+        chipText.textContent = 'Para: ' + clean;
+        printLabel.textContent = 'Propuesta preparada para ' + clean + ' · Edición 2026';
+      } else {
+        chipText.textContent = '+ Cliente';
+        printLabel.textContent = 'Dossier comercial de servicios · Edición 2026';
+      }
+      try { localStorage.setItem('fonsisnet-mobile-client', clean); } catch (e) {}
+    }
+
+    toggleBtn.onclick = () => {
+      const willOpen = quickBar.hidden;
+      quickBar.hidden = !willOpen;
+      toggleBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) quickInput.focus();
+    };
+
+    quickDone.onclick = () => {
+      quickBar.hidden = true;
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    quickInput.addEventListener('input', (e) => syncClientName(e.target.value));
+    contactInput.addEventListener('input', (e) => syncClientName(e.target.value));
+
+    try {
+      const saved = localStorage.getItem('fonsisnet-mobile-client') || '';
+      if (saved) syncClientName(saved);
+    } catch (e) {}
+
+    function getCommercialSummary() {
+      const client = contactInput.value.trim();
+      const headerLine = client
+        ? `FONSISNET — Propuesta de IA, Webs y Automatización para ${client}`
+        : 'FONSISNET — Consultoría en IA, Webs y Automatización para Empresas';
+      return [
+        headerLine,
+        document.querySelector('#bio').textContent,
+        '',
+        'Áreas principales:',
+        '• Webs corporativas y aplicaciones a medida',
+        '• Automatización de tareas y flujos operativos',
+        '• Asistentes de IA y digitalización de gestión',
+        '• Diagnóstico inicial con alcance y presupuesto cerrado'
+      ].join('
+');
+    }
+
+    const status = document.querySelector('#status');
+
+    async function copy() {
+      const summary = getCommercialSummary();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(summary);
+        } else {
+          const t = document.createElement('textarea');
+          t.value = summary;
+          t.style.position = 'fixed';
+          t.style.opacity = '0';
+          document.body.append(t);
+          t.select();
+          const ok = document.execCommand('copy');
+          t.remove();
+          if (!ok) throw Error('copy');
+        }
+        status.textContent = 'Presentación comercial copiada al portapapeles.';
+      } catch (e) {
+        status.textContent = 'No se pudo copiar automáticamente. Selecciona el texto manualmente.';
+      }
+    }
+
+    document.querySelector('#share').insertAdjacentHTML('afterbegin', icon('share'));
+    document.querySelector('#copy').insertAdjacentHTML('afterbegin', icon('copy'));
+    document.querySelector('#print').insertAdjacentHTML('afterbegin', icon('print'));
+
+    document.querySelector('#copy').onclick = copy;
+    document.querySelector('#share').onclick = async () => {
+      const summary = getCommercialSummary();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'FONSISNET · Soluciones de IA, Webs y Automatización',
+            text: summary
+          });
+          status.textContent = '';
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+      await copy();
+    };
+    document.querySelector('#print').onclick = () => window.print();
+  </script>
+</body>
+</html>
