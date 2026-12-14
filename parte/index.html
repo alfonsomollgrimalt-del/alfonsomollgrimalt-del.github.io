@@ -82,7 +82,29 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
   font-weight:750;font-size:.88rem;padding:4px}
 .icon-btn{width:46px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);
   font-size:1.15rem;color:var(--danger)}
-.linea{display:grid;grid-template-columns:84px 1fr auto;gap:8px;margin-bottom:10px}
+.linea{display:grid;grid-template-columns:56px 84px 56px 1fr;gap:8px;margin-bottom:12px;
+  border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--field)}
+.linea .l-conc{grid-column:1/-1;background:var(--card)}
+.linea .l-cant{text-align:center;font-weight:800;background:var(--card)}
+.qty-btn{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  font-size:1.5rem;font-weight:850;line-height:1}
+.qty-btn:active{background:var(--amber)}
+.linea .l-del{width:auto;height:52px;padding:0 14px;font-size:.95rem;font-weight:800}
+/* Materiales frecuentes */
+.mat-box{border:2px solid var(--amber);border-radius:14px;padding:14px;margin:14px 0;background:var(--field)}
+.mat-box h3{margin:0 0 4px;font-size:1.12rem}
+.mat-box .hint{margin-bottom:10px}
+.mat-groups{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mat-group{min-height:50px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);font-weight:800}
+.mat-group[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mat-chips{display:flex;gap:8px;flex-wrap:wrap}
+.mat-chip{min-height:54px;padding:11px 15px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--card);font-weight:750;text-align:left}
+.mat-chip:active{background:var(--amber)}
+.mat-chip .en-parte{display:inline-block;margin-left:7px;background:var(--green);color:#fff;
+  border-radius:999px;padding:1px 9px;font-weight:850}
+.mat-empty{color:var(--muted);line-height:1.5;padding:8px 2px}
 .add-btn{width:100%;min-height:52px;border-radius:12px;border:1.5px dashed var(--muted);
   background:none;font-weight:750;color:var(--ink)}
 .total-horas{margin:12px 0 0;font-weight:800;font-size:1.02rem}
@@ -168,7 +190,6 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
   .grid{grid-template-columns:1fr 1fr}
   .jornada{grid-template-columns:1fr 1fr; }
   .jornada .icon-btn{width:100%;height:46px}
-  .linea{grid-template-columns:72px 1fr auto}
   .photo-btns{grid-template-columns:1fr}
 }
 </style>
@@ -257,9 +278,16 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
     <p class="total-horas" id="totalHoras"></p>
 
     <h2 style="margin-top:26px">Descripción y materiales</h2>
-    <p class="hint">Una línea por cosa: cantidad y concepto. Puedes dictarlo con el micrófono.</p>
+    <p class="hint">Toca un material frecuente y se añade solo. Tócalo otra vez o usa ＋ y − para la cantidad. Lo que no esté, escríbelo o díctalo abajo.</p>
+    <div class="mat-box">
+      <h3>🧰 Materiales frecuentes</h3>
+      <p class="hint">Elige el tipo de trabajo o busca el material.</p>
+      <input type="text" id="matBuscar" placeholder="🔎 Buscar material: cable, bomba, filtro…" autocomplete="off" aria-label="Buscar material frecuente">
+      <div class="mat-groups" id="matGrupos" role="group" aria-label="Tipo de trabajo"></div>
+      <div class="mat-chips" id="matChips"></div>
+    </div>
     <div id="lineas"></div>
-    <button type="button" class="add-btn" id="addLinea">＋ Añadir línea</button>
+    <button type="button" class="add-btn" id="addLinea">＋ Añadir línea libre (trabajo o material no listado)</button>
     <div class="mic-row">
       <button type="button" class="mic-btn" id="micLinea">🎙 Dictar línea</button>
     </div>
@@ -318,7 +346,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       <div class="item"><div class="num">2</div><div>
         <span class="tag">Prioridad baja</span>
         <h4>Materiales frecuentes con un toque</h4>
-        <p>Lista de conceptos habituales (caja de empalmes, tubo, cable…) para no escribirlos cada vez.</p></div></div>
+        <p>Ya en esta demo: materiales por tipo de trabajo con un toque y cantidad con ＋ y −, sin escribirlos cada vez.</p></div></div>
       <div class="item"><div class="num">3</div><div>
         <span class="tag">Prioridad media</span>
         <h4>Historial de partes con buscador</h4>
@@ -416,10 +444,14 @@ function fmtDuracion(min){
 function addLinea(cantidad, concepto){
   var div=document.createElement("div"); div.className="linea";
   div.innerHTML =
-    '<input type="text" class="l-cant" inputmode="decimal" placeholder="Cant." value="'+esc(cantidad||"")+'" aria-label="Cantidad">'+
     '<input type="text" class="l-conc" placeholder="Concepto: trabajo o material" value="'+esc(concepto||"")+'" aria-label="Concepto">'+
-    '<button type="button" class="icon-btn l-del" aria-label="Quitar línea">✕</button>';
+    '<button type="button" class="qty-btn l-menos" aria-label="Quitar uno">−</button>'+
+    '<input type="text" class="l-cant" inputmode="decimal" placeholder="Cant." value="'+esc(cantidad||"")+'" aria-label="Cantidad">'+
+    '<button type="button" class="qty-btn l-mas" aria-label="Añadir uno">＋</button>'+
+    '<button type="button" class="icon-btn l-del" aria-label="Quitar línea">✕ Quitar</button>';
   $("lineas").appendChild(div);
+  div.querySelector(".l-mas").addEventListener("click",function(){ cambiarCantidad(div,1); });
+  div.querySelector(".l-menos").addEventListener("click",function(){ cambiarCantidad(div,-1); });
   div.querySelector(".l-del").addEventListener("click",function(){
     if(document.querySelectorAll(".linea").length>1) div.remove();
     else { div.querySelector(".l-cant").value=""; div.querySelector(".l-conc").value=""; }
@@ -436,6 +468,86 @@ function getLineas(){
     if(t) out.push({cantidad:c, concepto:t});
   });
   return out;
+}
+
+function cambiarCantidad(div,delta){
+  var inp=div.querySelector(".l-cant");
+  var n=parseFloat(String(inp.value||"").replace(",","."));
+  if(isNaN(n)) n=0;
+  n=n+delta; if(n<0) n=0;
+  inp.value=(n===0? "" : String(Math.round(n*100)/100).replace(".",","));
+  update();
+}
+
+/* ---------- Materiales frecuentes ---------- */
+var MATERIALES=[
+ {grupo:"☀️ Solar", items:["Panel solar","Inversor","Batería","Perfil de aluminio (m)","Grapa de panel","Conector MC4 (pareja)","Cable solar (m)","Fusible DC","Seccionador DC","Protector de sobretensiones","Cuadro de protecciones","Tornillería de estructura"]},
+ {grupo:"💧 Bombeo y agua", items:["Bomba sumergible","Bomba de superficie","Caja de empalmes de bomba","Cable de bomba (m)","Tubo PE (m)","Racor / enlace","Válvula antirretorno","Presostato","Boya / interruptor de nivel","Sonda de nivel","Variador de frecuencia","Cuerda de seguridad (m)"]},
+ {grupo:"⚙️ Grupos electrógenos", items:["Filtro de aceite","Filtro de combustible","Filtro de aire","Aceite de motor (l)","Anticongelante (l)","Batería de arranque","Correa","Manguito","Abrazadera de manguera","Junta","Agua destilada (l)"]},
+ {grupo:"⚡ Electricidad", items:["Cable (m)","Magnetotérmico","Diferencial","Cuadro eléctrico","Enchufe","Interruptor","Conmutador","Foco / luminaria","Tubo rígido (m)","Caja de mecanismos","Caja de registro","Regleta / bornes"]},
+ {grupo:"🧰 General", items:["Caja de empalmes","Tubo corrugado (m)","Canaleta (m)","Prensaestopas","Terminales","Bridas (bolsa)","Cinta aislante","Tornillos (bolsa)","Tacos (bolsa)","Abrazaderas","Silicona","Espuma de poliuretano"]}
+];
+var grupoMaterial=MATERIALES[0].grupo;
+function sinAcentos(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function cantidadEnParte(nombre){
+  var total=0;
+  document.querySelectorAll(".linea").forEach(function(div){
+    if(div.querySelector(".l-conc").value.trim()===nombre){
+      var n=parseFloat(String(div.querySelector(".l-cant").value||"").replace(",","."));
+      total+=isNaN(n)?1:n;
+    }
+  });
+  return total;
+}
+function anadirMaterial(nombre){
+  var existente=null, vacia=null;
+  document.querySelectorAll(".linea").forEach(function(div){
+    var conc=div.querySelector(".l-conc").value.trim();
+    if(conc===nombre && !existente) existente=div;
+    if(!conc && !vacia) vacia=div;
+  });
+  if(existente){ cambiarCantidad(existente,1); return; }
+  if(vacia){
+    vacia.querySelector(".l-conc").value=nombre;
+    vacia.querySelector(".l-cant").value="1";
+    update(); return;
+  }
+  addLinea("1",nombre); update();
+}
+function renderMateriales(){
+  var grupos=$("matGrupos"), chips=$("matChips");
+  if(!grupos||!chips) return;
+  grupos.innerHTML="";
+  MATERIALES.forEach(function(g){
+    var b=document.createElement("button");
+    b.type="button"; b.className="mat-group"; b.textContent=g.grupo;
+    b.setAttribute("aria-pressed", g.grupo===grupoMaterial?"true":"false");
+    b.addEventListener("click",function(){
+      grupoMaterial=g.grupo; $("matBuscar").value=""; renderMateriales();
+    });
+    grupos.appendChild(b);
+  });
+  var q=sinAcentos($("matBuscar").value.trim());
+  var lista=[];
+  MATERIALES.forEach(function(g){
+    g.items.forEach(function(nombre){
+      if(q ? q.split(/\s+/).every(function(pal){return sinAcentos(nombre).indexOf(pal)>-1;}) : g.grupo===grupoMaterial) lista.push(nombre);
+    });
+  });
+  chips.innerHTML="";
+  if(!lista.length){
+    chips.innerHTML='<div class="mat-empty">No está en la lista. Añádelo abajo con «Añadir línea libre» o díctalo.</div>';
+    return;
+  }
+  lista.forEach(function(nombre){
+    var b=document.createElement("button");
+    b.type="button"; b.className="mat-chip";
+    var n=cantidadEnParte(nombre);
+    b.innerHTML="＋ "+esc(nombre)+(n? '<span class="en-parte">× '+esc(String(n).replace(".",","))+"</span>":"");
+    b.setAttribute("aria-label","Añadir "+nombre+" al parte");
+    b.addEventListener("click",function(){ anadirMaterial(nombre); });
+    chips.appendChild(b);
+  });
 }
 
 /* ---------- Datos y texto del parte ---------- */
@@ -498,6 +610,7 @@ function update(){
   $("step1").classList.toggle("done", photos.length>0);
   $("step2").classList.toggle("done", !!d.cliente);
   $("step3").classList.toggle("done", d.lineas.length>0);
+  renderMateriales();
   guardarBorrador();
 }
 document.querySelectorAll("input,textarea").forEach(function(el){
