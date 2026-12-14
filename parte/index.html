@@ -92,6 +92,14 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
   background:var(--field);font-weight:750}
 .mic-btn.rec{background:var(--danger);border-color:var(--danger);color:#fff}
 
+/* Fotos arriba del todo */
+section.card.fotos-top{border:2.5px solid var(--amber);margin-top:14px}
+section.card.fotos-top h2{font-size:1.45rem}
+.fotos-aviso{margin:0 0 14px;padding:13px 14px;border-radius:12px;background:#fdf3e0;color:#6b4e00;
+  border:1.5px solid var(--amber);font-weight:800;font-size:1.02rem;line-height:1.45}
+@media (prefers-color-scheme: dark){.fotos-aviso{background:#3a2f10;color:#f3d98b}}
+.fotos-top .big-btn{min-height:78px;font-size:1.12rem}
+.fotos-top .photos{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 /* Fotos */
 .photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .big-btn{min-height:64px;border-radius:14px;border:none;font-weight:800;font-size:1.02rem;padding:12px}
@@ -170,7 +178,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 <header class="top">
   <div class="wrap">
     <h1>Nuevo parte de trabajo</h1>
-    <p>Rellena lo justo, haz las fotos y envía el parte al grupo de WhatsApp. Sin la parte de motores.</p>
+    <p>Primero las fotos, que es lo que más se olvida. Después rellena lo justo y envía el parte al grupo de WhatsApp.</p>
     <div class="row">
       <button type="button" class="chip-btn solid" id="btnExample">Ver ejemplo: Tom Brown · 7071</button>
       <button type="button" class="chip-btn" id="btnNew">Parte nuevo en blanco</button>
@@ -186,15 +194,30 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
   <p class="saved-note" id="savedNote">Lo que escribas se guarda solo en este móvil. Si sales de la app, al volver seguirá aquí.</p>
   <nav class="steps" aria-label="Pasos del parte">
     <div class="in">
-      <a class="step" id="step1" href="#cliente"><b>1</b> Cliente</a>
-      <a class="step" id="step2" href="#trabajo"><b>2</b> Trabajo</a>
-      <a class="step" id="step3" href="#envio"><b>3</b> Fotos y envío</a>
+      <a class="step" id="step1" href="#fotos"><b>1</b> Fotos</a>
+      <a class="step" id="step2" href="#cliente"><b>2</b> Cliente</a>
+      <a class="step" id="step3" href="#trabajo"><b>3</b> Trabajo y envío</a>
     </div>
   </nav>
 
-  <!-- PASO 1 -->
+  <!-- PASO 1: FOTOS ARRIBA DEL TODO -->
+  <section class="card fotos-top" id="fotos">
+    <h2>📷 1 · Fotos primero</h2>
+    <p class="fotos-aviso">Primero las fotos, que es lo que más se olvida. Hazlas nada más llegar y antes de irte.</p>
+    <div class="photo-btns">
+      <button type="button" class="big-btn amber" id="btnCamera">📷 Hacer foto</button>
+      <button type="button" class="big-btn navy" id="btnGallery">🖼 Elegir fotos del móvil</button>
+    </div>
+    <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="inputGallery" accept="image/*" multiple hidden>
+    <div id="photoArea"></div>
+    <p class="hint" id="photoSaveNote">Las fotos también se guardan en este móvil hasta que envíes el parte o borres el borrador.</p>
+
+  </section>
+
+  <!-- PASO 2 -->
   <section class="card" id="cliente">
-    <h2>1 · Cliente</h2>
+    <h2>2 · Cliente</h2>
     <p class="hint">Solo el nombre es obligatorio. Lo demás, si lo sabes.</p>
     <div class="grid">
       <label class="f"><span>Nº de trabajo</span>
@@ -225,9 +248,9 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
     </div>
   </section>
 
-  <!-- PASO 2 -->
+  <!-- PASO 3 -->
   <section class="card" id="trabajo">
-    <h2>2 · Trabajo realizado</h2>
+    <h2>3 · Trabajo realizado</h2>
     <p class="hint">Fecha y horas de cada día que has ido. Pulsa «Ahora» al llegar y al salir.</p>
     <div id="jornadas"></div>
     <button type="button" class="add-btn" id="addJornada">＋ Añadir otro día</button>
@@ -248,20 +271,9 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
     </div>
   </section>
 
-  <!-- PASO 3 -->
+  <!-- ENVÍO -->
   <section class="card" id="envio">
-    <h2>3 · Fotos y envío</h2>
-    <p class="hint">Haz las fotos del trabajo terminado. Se adjuntan al parte con el nombre del cliente y el nº de trabajo.</p>
-    <div class="photo-btns">
-      <button type="button" class="big-btn amber" id="btnCamera">📷 Hacer foto</button>
-      <button type="button" class="big-btn navy" id="btnGallery">🖼 Elegir fotos del móvil</button>
-    </div>
-    <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden>
-    <input type="file" id="inputGallery" accept="image/*" multiple hidden>
-    <div id="photoArea"></div>
-    <p class="hint" id="photoSaveNote">Las fotos también se guardan en este móvil hasta que envíes el parte o borres el borrador.</p>
-
-    <h2 style="margin-top:26px">Enviar el parte</h2>
+    <h2>Enviar el parte</h2>
     <p class="hint">En esta demo se abre el menú Compartir de tu móvil: tú eliges el grupo o la carpeta. Nada se envía sin que lo confirmes.</p>
     <div class="dest">
       <div class="box wa">
@@ -336,7 +348,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 var $ = function(id){ return document.getElementById(id); };
 var photos = []; // {file, url}
 var clienteNuevo = true;
-var pasoActual = "cliente";
+var pasoActual = "fotos";
 var restoring = false;
 var DRAFT_KEY = "parte-servera-borrador-v1";
 
@@ -483,9 +495,9 @@ function update(){
     : "Guarda el parte y las fotos en la carpeta de "+(d.cliente||"este cliente")+" en Drive. Al compartir, elige Drive y esa carpeta.";
   var t=$("totalHoras");
   t.innerHTML = d.minutos ? "Tiempo total en el cliente: <span>"+fmtDuracion(d.minutos)+"</span>" : "";
-  $("step1").classList.toggle("done", !!d.cliente);
-  $("step2").classList.toggle("done", d.lineas.length>0);
-  $("step3").classList.toggle("done", photos.length>0);
+  $("step1").classList.toggle("done", photos.length>0);
+  $("step2").classList.toggle("done", !!d.cliente);
+  $("step3").classList.toggle("done", d.lineas.length>0);
   guardarBorrador();
 }
 document.querySelectorAll("input,textarea").forEach(function(el){
@@ -557,7 +569,7 @@ function aplicarBorrador(d){
   $("lineas").innerHTML="";
   (d.lineas&&d.lineas.length?d.lineas:[{cantidad:"",concepto:""},{cantidad:"",concepto:""}])
     .forEach(function(l){ addLinea(l.cantidad||"", l.concepto||""); });
-  pasoActual=d.paso||"cliente";
+  pasoActual=d.paso||"fotos";
   setNuevo(d.clienteNuevo!==false);
   restoring=false;
   update();
@@ -627,7 +639,7 @@ if("IntersectionObserver" in window){
       if(en.isIntersecting && !restoring){ pasoActual=en.target.id; guardarBorrador(); }
     });
   },{rootMargin:"-35% 0px -55% 0px"});
-  ["cliente","trabajo","envio"].forEach(function(id){ obs.observe($(id)); });
+  ["fotos","cliente","trabajo","envio"].forEach(function(id){ obs.observe($(id)); });
 }
 window.addEventListener("pagehide",guardarBorrador);
 document.addEventListener("visibilitychange",function(){ if(document.hidden) guardarBorrador(); });
@@ -760,7 +772,7 @@ function validar(){
   var d=getDatos(), falta=[];
   $("clienteNombre").classList.toggle("missing",!d.cliente);
   if(!d.cliente) falta.push("el nombre del cliente");
-  if(!d.lineas.length) falta.push("qué trabajo has hecho (paso 2)");
+  if(!d.lineas.length) falta.push("qué trabajo has hecho (paso 3)");
   if(falta.length){
     aviso("Antes de enviar falta: "+falta.join(" y ")+".");
     if(!d.cliente){ $("cliente").scrollIntoView({behavior:"smooth"}); $("clienteNombre").focus(); }
@@ -879,7 +891,7 @@ function empezarDeNuevo(){
   if(borradorTieneContenido(datosBorrador()) &&
      !confirm("Se borrará el borrador guardado en este móvil, incluidas las fotos. ¿Seguir?")) return;
   borrarBorradorCompleto().then(function(){
-    limpiar(); pasoActual="cliente";
+    limpiar(); pasoActual="fotos";
     try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
     $("draftBar").classList.remove("show");
     window.scrollTo({top:0,behavior:"smooth"});
