@@ -145,6 +145,10 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
   color:var(--muted);margin-bottom:2px}
 
 /* Barra inferior */
+.draft-bar{display:none;margin:14px 0 0;background:#e8f6ec;border:1.5px solid #9fd3ae;color:#14532d;border-radius:14px;padding:12px 14px;font-weight:700}
+.draft-bar.show{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.draft-bar button{min-height:46px;border-radius:12px;border:1.5px solid #b91c1c;background:#fff;color:#b91c1c;font-weight:850;padding:8px 14px}
+.saved-note{font-size:.9rem;color:var(--muted);margin-top:8px}
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);
   border-top:1px solid var(--line);
   padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -175,6 +179,11 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 </header>
 
 <div class="wrap">
+  <div class="draft-bar" id="draftBar" role="status">
+    <span id="draftMsg">Borrador recuperado: lo que escribiste sigue aquí.</span>
+    <button type="button" id="btnClearDraft">Borrar borrador / Empezar de nuevo</button>
+  </div>
+  <p class="saved-note" id="savedNote">Lo que escribas se guarda solo en este móvil. Si sales de la app, al volver seguirá aquí.</p>
   <nav class="steps" aria-label="Pasos del parte">
     <div class="in">
       <a class="step" id="step1" href="#cliente"><b>1</b> Cliente</a>
@@ -250,6 +259,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
     <input type="file" id="inputCamera" accept="image/*" capture="environment" hidden>
     <input type="file" id="inputGallery" accept="image/*" multiple hidden>
     <div id="photoArea"></div>
+    <p class="hint" id="photoSaveNote">Las fotos también se guardan en este móvil hasta que envíes el parte o borres el borrador.</p>
 
     <h2 style="margin-top:26px">Enviar el parte</h2>
     <p class="hint">En esta demo se abre el menú Compartir de tu móvil: tú eliges el grupo o la carpeta. Nada se envía sin que lo confirmes.</p>
@@ -326,6 +336,9 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 var $ = function(id){ return document.getElementById(id); };
 var photos = []; // {file, url}
 var clienteNuevo = true;
+var pasoActual = "cliente";
+var restoring = false;
+var DRAFT_KEY = "parte-servera-borrador-v1";
 
 function pad(n){ return (n<10?"0":"")+n; }
 function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
@@ -473,6 +486,7 @@ function update(){
   $("step1").classList.toggle("done", !!d.cliente);
   $("step2").classList.toggle("done", d.lineas.length>0);
   $("step3").classList.toggle("done", photos.length>0);
+  guardarBorrador();
 }
 document.querySelectorAll("input,textarea").forEach(function(el){
   el.addEventListener("input",update);
@@ -487,6 +501,136 @@ function setNuevo(v){
 }
 $("segNuevo").addEventListener("click",function(){ setNuevo(true); });
 $("segExiste").addEventListener("click",function(){ setNuevo(false); });
+
+
+/* ---------- Borrador automático en este móvil ---------- */
+function datosBorrador(){
+  var lineas=[];
+  document.querySelectorAll(".linea").forEach(function(div){
+    lineas.push({cantidad:div.querySelector(".l-cant").value, concepto:div.querySelector(".l-conc").value});
+  });
+  return {
+    num:$("numTrabajo").value, tecnico:$("tecnico").value, cliente:$("clienteNombre").value,
+    telefono:$("telefono").value, domicilio:$("domicilio").value, poblacion:$("poblacion").value,
+    cp:$("cp").value, km:$("km").value, notas:$("notas").value,
+    jornadas:getJornadas(), lineas:lineas, clienteNuevo:clienteNuevo, paso:pasoActual,
+    guardado:new Date().toISOString()
+  };
+}
+function borradorTieneContenido(d){
+  if(!d) return false;
+  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.notas].some(function(v){return String(v||"").trim();})) return true;
+  if((d.jornadas||[]).some(function(j){return j.entrada||j.salida;})) return true;
+  if((d.lineas||[]).some(function(l){return String(l.concepto||"").trim()||String(l.cantidad||"").trim();})) return true;
+  return photos.length>0;
+}
+function guardarBorrador(){
+  if(restoring) return;
+  try{
+    var d=datosBorrador();
+    if(borradorTieneContenido(d)){
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+      $("draftBar").classList.add("show");
+      $("draftMsg").textContent="Borrador guardado en este móvil. Si sales, al volver seguirá aquí.";
+      $("savedNote").textContent="Guardado automático activado en este móvil.";
+    } else {
+      localStorage.removeItem(DRAFT_KEY);
+      if(!photos.length) $("draftBar").classList.remove("show");
+    }
+  }catch(e){
+    $("savedNote").textContent="Ojo: este navegador no deja guardar el borrador en el móvil.";
+  }
+}
+function leerBorrador(){
+  try{ var raw=localStorage.getItem(DRAFT_KEY); return raw? JSON.parse(raw):null; }
+  catch(e){ return null; }
+}
+function aplicarBorrador(d){
+  restoring=true;
+  $("numTrabajo").value=d.num||""; $("tecnico").value=d.tecnico||"Alfonso";
+  $("clienteNombre").value=d.cliente||""; $("telefono").value=d.telefono||"";
+  $("domicilio").value=d.domicilio||""; $("poblacion").value=d.poblacion||"";
+  $("cp").value=d.cp||""; $("km").value=d.km||""; $("notas").value=d.notas||"";
+  $("jornadas").innerHTML="";
+  (d.jornadas&&d.jornadas.length?d.jornadas:[{fecha:todayISO(),entrada:"",salida:""}])
+    .forEach(function(j){ addJornada(j.fecha||todayISO(), j.entrada||"", j.salida||""); });
+  $("lineas").innerHTML="";
+  (d.lineas&&d.lineas.length?d.lineas:[{cantidad:"",concepto:""},{cantidad:"",concepto:""}])
+    .forEach(function(l){ addLinea(l.cantidad||"", l.concepto||""); });
+  pasoActual=d.paso||"cliente";
+  setNuevo(d.clienteNuevo!==false);
+  restoring=false;
+  update();
+  var sec=$(pasoActual);
+  if(sec) setTimeout(function(){ sec.scrollIntoView({behavior:"smooth"}); },350);
+}
+/* Fotos en IndexedDB (solo en este móvil) */
+function idbAbrir(){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){ reject(new Error("sin IndexedDB")); return; }
+    var req=indexedDB.open("parte-servera",1);
+    req.onupgradeneeded=function(){ req.result.createObjectStore("fotos",{keyPath:"id",autoIncrement:true}); };
+    req.onsuccess=function(){ resolve(req.result); };
+    req.onerror=function(){ reject(req.error); };
+  });
+}
+function guardarFotosIDB(){
+  return idbAbrir().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("fotos","readwrite"), store=tx.objectStore("fotos");
+      store.clear();
+      photos.forEach(function(p){ store.add({name:p.file.name,type:p.file.type,blob:p.file}); });
+      tx.oncomplete=function(){ db.close(); resolve(); };
+      tx.onerror=function(){ db.close(); reject(tx.error); };
+    });
+  }).catch(function(){
+    $("photoSaveNote").textContent="Ojo: las fotos no se han podido guardar en este móvil; envía el parte antes de salir de la app.";
+  });
+}
+function cargarFotosIDB(){
+  return idbAbrir().then(function(db){
+    return new Promise(function(resolve){
+      var out=[], req=db.transaction("fotos","readonly").objectStore("fotos").getAll();
+      req.onsuccess=function(){
+        (req.result||[]).forEach(function(r){
+          var f=new File([r.blob], r.name||"foto.jpg", {type:r.type||"image/jpeg"});
+          out.push({file:f,url:URL.createObjectURL(f)});
+        });
+        db.close(); resolve(out);
+      };
+      req.onerror=function(){ db.close(); resolve([]); };
+    });
+  }).catch(function(){ return []; });
+}
+function borrarFotosIDB(){
+  return idbAbrir().then(function(db){
+    return new Promise(function(resolve){
+      var tx=db.transaction("fotos","readwrite");
+      tx.objectStore("fotos").clear();
+      tx.oncomplete=function(){ db.close(); resolve(); };
+      tx.onerror=function(){ db.close(); resolve(); };
+    });
+  }).catch(function(){});
+}
+function borrarBorradorCompleto(){
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  return borrarFotosIDB();
+}
+["step1","step2","step3"].forEach(function(id){
+  $(id).addEventListener("click",function(){
+    pasoActual=this.getAttribute("href").slice(1); guardarBorrador();
+  });
+});
+if("IntersectionObserver" in window){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && !restoring){ pasoActual=en.target.id; guardarBorrador(); }
+    });
+  },{rootMargin:"-35% 0px -55% 0px"});
+  ["cliente","trabajo","envio"].forEach(function(id){ obs.observe($(id)); });
+}
+window.addEventListener("pagehide",guardarBorrador);
+document.addEventListener("visibilitychange",function(){ if(document.hidden) guardarBorrador(); });
 
 /* ---------- Fotos ---------- */
 function renderPhotos(){
@@ -507,7 +651,7 @@ function renderPhotos(){
       b.addEventListener("click",function(){
         var i=+b.getAttribute("data-del");
         URL.revokeObjectURL(photos[i].url); photos.splice(i,1);
-        renderPhotos(); update();
+        guardarFotosIDB(); renderPhotos(); update();
       });
     });
   }
@@ -517,7 +661,7 @@ function addFiles(fileList){
   Array.prototype.forEach.call(fileList,function(f){
     if(f.type.indexOf("image/")===0) photos.push({file:f,url:URL.createObjectURL(f)});
   });
-  renderPhotos();
+  guardarFotosIDB(); renderPhotos();
 }
 $("btnCamera").addEventListener("click",function(){ $("inputCamera").click(); });
 $("btnGallery").addEventListener("click",function(){ $("inputGallery").click(); });
@@ -638,6 +782,11 @@ function compartir(d, destino){
           aviso(destino==="drive"
             ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
             : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
+          setTimeout(function(){
+            if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
+              borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
+            }
+          },400);
         })
         .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
     } else if(navigator.share){
@@ -718,18 +867,29 @@ $("micNotas").addEventListener("click",function(){
 
 /* ---------- Ejemplo y parte nuevo ---------- */
 function limpiar(){
+  restoring=true;
   ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","km","notas"]
     .forEach(function(id){ $(id).value=""; $(id).classList.remove("missing"); });
   $("jornadas").innerHTML=""; addJornada(todayISO(),"","");
   $("lineas").innerHTML=""; addLinea("",""); addLinea("","");
   photos.forEach(function(p){ URL.revokeObjectURL(p.url); }); photos=[];
-  setNuevo(true); renderPhotos(); update();
+  setNuevo(true); restoring=false; renderPhotos(); update();
 }
-$("btnNew").addEventListener("click",function(){
-  limpiar(); window.scrollTo({top:0,behavior:"smooth"});
-  aviso("Parte nuevo en blanco. Empieza por el nombre del cliente.",true);
-});
+function empezarDeNuevo(){
+  if(borradorTieneContenido(datosBorrador()) &&
+     !confirm("Se borrará el borrador guardado en este móvil, incluidas las fotos. ¿Seguir?")) return;
+  borrarBorradorCompleto().then(function(){
+    limpiar(); pasoActual="cliente";
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+    $("draftBar").classList.remove("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+    aviso("Borrador borrado. Parte nuevo en blanco.",true);
+  });
+}
+$("btnNew").addEventListener("click",empezarDeNuevo);
+$("btnClearDraft").addEventListener("click",empezarDeNuevo);
 $("btnExample").addEventListener("click",function(){
+  borrarFotosIDB();
   limpiar();
   $("numTrabajo").value="7071";
   $("clienteNombre").value="Tom Brown";
@@ -747,10 +907,24 @@ $("addLinea").addEventListener("click",function(){
   var div=addLinea("",""); div.querySelector(".l-conc").focus(); update();
 });
 
-/* Inicio */
-addJornada(todayISO(),"","");
-addLinea("",""); addLinea("","");
-renderPhotos(); update();
+/* Inicio: recuperar borrador si lo hay */
+var borradorGuardado=leerBorrador();
+if(borradorGuardado && borradorTieneContenido(borradorGuardado)){
+  aplicarBorrador(borradorGuardado);
+  $("draftBar").classList.add("show");
+  $("draftMsg").textContent="Borrador recuperado: lo que escribiste sigue aquí.";
+} else {
+  addJornada(todayISO(),"","");
+  addLinea("",""); addLinea("","");
+  renderPhotos(); update();
+}
+cargarFotosIDB().then(function(fotosGuardadas){
+  if(fotosGuardadas.length && !photos.length){
+    photos=fotosGuardadas; renderPhotos();
+    $("draftBar").classList.add("show");
+    $("draftMsg").textContent="Borrador recuperado: lo que escribiste y tus fotos siguen aquí.";
+  }
+});
 })();
 </script>
 </body>
