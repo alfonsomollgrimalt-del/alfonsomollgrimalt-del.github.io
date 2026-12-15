@@ -90,6 +90,20 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
   font-size:1.5rem;font-weight:850;line-height:1}
 .qty-btn:active{background:var(--amber)}
 .linea .l-del{width:auto;height:52px;padding:0 14px;font-size:.95rem;font-weight:800}
+/* Kilómetros automáticos */
+.km-box{border:2px solid var(--blue);border-radius:14px;padding:14px;margin:16px 0 0;background:var(--field)}
+.km-box h3{margin:0 0 4px;font-size:1.15rem}
+.km-ruta{margin:0 0 12px;line-height:1.5;font-size:.98rem}
+.km-ruta b{color:var(--navy)}
+.km-btn{width:100%;min-height:68px;border:none;border-radius:14px;background:var(--blue);
+  color:#fff;font-weight:850;font-size:1.12rem;padding:12px}
+.km-btn:disabled{opacity:.55}
+.km-resultado{display:none;margin-top:12px;padding:13px 14px;border-radius:12px;line-height:1.5;
+  background:var(--blue-bg);border:1.5px solid var(--blue);font-weight:750}
+.km-resultado.show{display:block}
+.km-resultado.error{background:#fdf3e0;color:#6b4e00;border-color:#f0d48a}
+@media (prefers-color-scheme: dark){.km-resultado.error{background:#3a2f10;color:#f3d98b}}
+.km-manual{margin-top:12px}
 /* Materiales frecuentes */
 .mat-box{border:2px solid var(--amber);border-radius:14px;padding:14px;margin:14px 0;background:var(--field)}
 .mat-box h3{margin:0 0 4px;font-size:1.12rem}
@@ -249,14 +263,26 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
         <input type="text" id="clienteNombre" placeholder="Ej.: Tom Brown" autocomplete="off"></label>
       <label class="f"><span>Teléfono</span>
         <input type="tel" id="telefono" placeholder="6xx xxx xxx" autocomplete="off"></label>
-      <label class="f"><span>Nº km</span>
-        <input type="number" id="km" inputmode="decimal" placeholder="0" min="0"></label>
       <label class="f full"><span>Domicilio</span>
         <input type="text" id="domicilio" placeholder="Calle y número" autocomplete="off"></label>
       <label class="f"><span>Población</span>
         <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
       <label class="f"><span>C.P.</span>
         <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
+    </div>
+
+    <div class="km-box" id="kilometros">
+      <h3>🚗 Kilómetros</h3>
+      <p class="km-ruta">Desde <b>Talleres Servera, Ronda Ponent 9, 07620 Llucmajor</b> hasta la dirección del cliente escrita arriba.</p>
+      <button type="button" class="km-btn" id="btnKm">Calcular km</button>
+      <div class="km-resultado" id="kmResultado" role="status" aria-live="polite"></div>
+      <div class="grid km-manual">
+        <label class="f"><span>Km de ida</span>
+          <input type="number" id="kmIda" inputmode="decimal" placeholder="0" min="0" step="0.1"></label>
+        <label class="f"><span>Km ida y vuelta (total)</span>
+          <input type="number" id="km" inputmode="decimal" placeholder="0" min="0" step="0.1"></label>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Es una estimación por carretera: no cuenta desvíos ni vueltas. Si no cuadra, corrige los km a mano y manda tu cifra.</p>
     </div>
 
     <div class="drive-box" aria-live="polite">
@@ -556,9 +582,21 @@ function getDatos(){
     num:$("numTrabajo").value.trim(), tecnico:$("tecnico").value.trim(),
     cliente:$("clienteNombre").value.trim(), telefono:$("telefono").value.trim(),
     domicilio:$("domicilio").value.trim(), poblacion:$("poblacion").value.trim(),
-    cp:$("cp").value.trim(), km:$("km").value.trim(), notas:$("notas").value.trim(),
+    cp:$("cp").value.trim(), km:$("km").value.trim(), kmIda:$("kmIda").value.trim(), kmEstimado:kmEstimado, notas:$("notas").value.trim(),
     jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos()
   };
+}
+var kmEstimado=false;
+function fmtKm(v){
+  var n=parseFloat(String(v||"").replace(",","."));
+  if(isNaN(n)) return "";
+  return (Math.round(n*10)/10).toString().replace(".",",");
+}
+function kmLinea(d){
+  if(d.kmIda && d.km) return "Km: "+fmtKm(d.kmIda)+" ida · "+fmtKm(d.km)+" ida y vuelta"+(d.kmEstimado?" (estimación por carretera)":"");
+  if(d.km) return "Km: "+fmtKm(d.km)+" ida y vuelta";
+  if(d.kmIda) return "Km: "+fmtKm(d.kmIda)+" ida";
+  return "";
 }
 function parteTexto(d){
   var L=[];
@@ -568,7 +606,7 @@ function parteTexto(d){
   if(d.telefono) L.push("Teléfono: "+d.telefono);
   var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
   if(dir) L.push("Dirección: "+dir);
-  if(d.km) L.push("Km: "+d.km);
+  if(kmLinea(d)) L.push("🚗 "+kmLinea(d));
   if(d.tecnico) L.push("Técnico: "+d.tecnico);
   L.push("");
   L.push("🕐 Horario:");
@@ -637,14 +675,14 @@ function datosBorrador(){
   return {
     num:$("numTrabajo").value, tecnico:$("tecnico").value, cliente:$("clienteNombre").value,
     telefono:$("telefono").value, domicilio:$("domicilio").value, poblacion:$("poblacion").value,
-    cp:$("cp").value, km:$("km").value, notas:$("notas").value,
+    cp:$("cp").value, km:$("km").value, kmIda:$("kmIda").value, kmEstimado:kmEstimado, notas:$("notas").value,
     jornadas:getJornadas(), lineas:lineas, clienteNuevo:clienteNuevo, paso:pasoActual,
     guardado:new Date().toISOString()
   };
 }
 function borradorTieneContenido(d){
   if(!d) return false;
-  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.notas].some(function(v){return String(v||"").trim();})) return true;
+  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.kmIda,d.notas].some(function(v){return String(v||"").trim();})) return true;
   if((d.jornadas||[]).some(function(j){return j.entrada||j.salida;})) return true;
   if((d.lineas||[]).some(function(l){return String(l.concepto||"").trim()||String(l.cantidad||"").trim();})) return true;
   return photos.length>0;
@@ -675,7 +713,8 @@ function aplicarBorrador(d){
   $("numTrabajo").value=d.num||""; $("tecnico").value=d.tecnico||"Alfonso";
   $("clienteNombre").value=d.cliente||""; $("telefono").value=d.telefono||"";
   $("domicilio").value=d.domicilio||""; $("poblacion").value=d.poblacion||"";
-  $("cp").value=d.cp||""; $("km").value=d.km||""; $("notas").value=d.notas||"";
+  $("cp").value=d.cp||""; $("km").value=d.km||""; $("kmIda").value=d.kmIda||""; kmEstimado=!!d.kmEstimado; $("notas").value=d.notas||"";
+  mostrarKmResultado();
   $("jornadas").innerHTML="";
   (d.jornadas&&d.jornadas.length?d.jornadas:[{fecha:todayISO(),entrada:"",salida:""}])
     .forEach(function(j){ addJornada(j.fecha||todayISO(), j.entrada||"", j.salida||""); });
@@ -757,6 +796,78 @@ if("IntersectionObserver" in window){
 window.addEventListener("pagehide",guardarBorrador);
 document.addEventListener("visibilitychange",function(){ if(document.hidden) guardarBorrador(); });
 
+/* ---------- Kilómetros automáticos con mapas (gratis, sin clave) ---------- */
+function geocodificar(params){
+  var qs=Object.keys(params).filter(function(k){return params[k];})
+    .map(function(k){return k+"="+encodeURIComponent(params[k]);}).join("&");
+  var url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es&accept-language=es&"+qs;
+  return fetch(url).then(function(res){
+    if(!res.ok) throw new Error("geocodificación");
+    return res.json();
+  }).then(function(data){
+    if(!data||!data.length) throw new Error("sin resultado");
+    return {lat:parseFloat(data[0].lat), lon:parseFloat(data[0].lon)};
+  });
+}
+function geocodificarConIntentos(intentos){
+  var i=0;
+  function probar(){
+    if(i>=intentos.length) return Promise.reject(new Error("sin resultado"));
+    return geocodificar(intentos[i++]).catch(probar);
+  }
+  return probar();
+}
+function calcularKm(){
+  var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
+  var destino=[domicilio,poblacion,cp].filter(Boolean).join(", ");
+  if(!destino){
+    mostrarKmResultado("Falta la dirección del cliente: escribe domicilio o población arriba, o pon los km a mano.",true);
+    $("domicilio").focus(); return;
+  }
+  var btn=$("btnKm");
+  btn.disabled=true; btn.textContent="Calculando km…";
+  mostrarKmResultado("Buscando la ruta desde Talleres Servera hasta "+destino+"…");
+  var intentosDestino=[];
+  if(domicilio) intentosDestino.push({street:domicilio,city:poblacion,postalcode:cp});
+  if(poblacion) intentosDestino.push({city:poblacion,postalcode:cp});
+  intentosDestino.push({q:destino+", Mallorca, España"});
+  geocodificar({street:"Ronda Ponent 9",city:"Llucmajor",postalcode:"07620"})
+  .then(function(origen){
+    return geocodificarConIntentos(intentosDestino).then(function(dest){ return [origen,dest]; });
+  }).then(function(puntos){
+    var o=puntos[0], d=puntos[1];
+    var url="https://router.project-osrm.org/route/v1/driving/"+
+      o.lon+","+o.lat+";"+d.lon+","+d.lat+"?overview=false";
+    return fetch(url).then(function(res){
+      if(!res.ok) throw new Error("ruta");
+      return res.json();
+    });
+  }).then(function(data){
+    if(!data||!data.routes||!data.routes.length) throw new Error("sin ruta");
+    var ida=Math.round(data.routes[0].distance/1000*10)/10;
+    $("kmIda").value=ida;
+    $("km").value=Math.round(ida*2*10)/10;
+    kmEstimado=true;
+    mostrarKmResultado();
+    update();
+  }).catch(function(){
+    mostrarKmResultado("No se han podido calcular los km con esa dirección. Revisa el domicilio y la población, o escribe los km a mano.",true);
+    $("kmIda").focus();
+  }).then(function(){
+    btn.disabled=false; btn.textContent="Calcular km";
+  });
+}
+$("btnKm").addEventListener("click",calcularKm);
+$("kmIda").addEventListener("input",function(){
+  kmEstimado=false;
+  var n=parseFloat(String(this.value||"").replace(",","."));
+  if(!isNaN(n)) $("km").value=Math.round(n*2*10)/10;
+  mostrarKmResultado(); update();
+});
+$("km").addEventListener("input",function(){
+  kmEstimado=false; mostrarKmResultado(); update();
+});
+
 /* ---------- Fotos ---------- */
 function renderPhotos(){
   var area=$("photoArea");
@@ -818,7 +929,7 @@ function parteImagen(d){
     if(d.telefono) cab.push("Teléfono: "+d.telefono);
     var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
     if(dir) cab.push("Dirección: "+dir);
-    if(d.km) cab.push("Km: "+d.km);
+    if(kmLinea(d)) cab.push(kmLinea(d));
     if(d.tecnico) cab.push("Técnico: "+d.tecnico);
     bloque(null,cab);
     var hor=d.jornadas.filter(function(j){return j.fecha||j.entrada||j.salida;})
@@ -993,11 +1104,12 @@ $("micNotas").addEventListener("click",function(){
 /* ---------- Ejemplo y parte nuevo ---------- */
 function limpiar(){
   restoring=true;
-  ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","km","notas"]
+  ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","km","kmIda","notas"]
     .forEach(function(id){ $(id).value=""; $(id).classList.remove("missing"); });
   $("jornadas").innerHTML=""; addJornada(todayISO(),"","");
   $("lineas").innerHTML=""; addLinea("",""); addLinea("","");
   photos.forEach(function(p){ URL.revokeObjectURL(p.url); }); photos=[];
+  kmEstimado=false; $("kmResultado").className="km-resultado"; $("kmResultado").textContent="";
   setNuevo(true); restoring=false; renderPhotos(); update();
 }
 function empezarDeNuevo(){
