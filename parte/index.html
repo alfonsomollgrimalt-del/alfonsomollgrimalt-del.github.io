@@ -43,7 +43,8 @@ button{cursor:pointer}
 
 /* Pasos */
 .steps{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px}
-.steps .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.steps .in{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:6px}
+@media(max-width:560px){.step{font-size:.8rem;gap:4px}.step b{width:20px;height:20px;font-size:.78rem}}
 .step{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 4px;
   border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);
   font-weight:700;font-size:.92rem;text-decoration:none;text-align:center}
@@ -264,8 +265,9 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
   <nav class="steps" aria-label="Pasos del parte">
     <div class="in">
       <a class="step" id="step1" href="#fotos"><b>1</b> Fotos</a>
-      <a class="step" id="step2" href="#cliente"><b>2</b> Cliente</a>
-      <a class="step" id="step3" href="#trabajo"><b>3</b> Trabajo y envío</a>
+      <a class="step" id="step2" href="#ubicacion"><b>2</b> Ubicación</a>
+      <a class="step" id="step3" href="#cliente"><b>3</b> Cliente</a>
+      <a class="step" id="step4" href="#trabajo"><b>4</b> Trabajo</a>
     </div>
   </nav>
 
@@ -284,26 +286,11 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 
   </section>
 
-  <!-- PASO 2 -->
-  <section class="card" id="cliente">
-    <h2>2 · Cliente</h2>
-    <p class="hint">Solo el nombre es obligatorio. Lo demás, si lo sabes.</p>
-    <div class="grid">
-      <label class="f"><span>Nº de trabajo</span>
-        <input type="text" id="numTrabajo" inputmode="numeric" placeholder="7071" autocomplete="off"></label>
-      <label class="f"><span>Técnico</span>
-        <input type="text" id="tecnico" value="Alfonso" autocomplete="off"></label>
-      <label class="f full"><span>Nombre del cliente *</span>
-        <input type="text" id="clienteNombre" placeholder="Ej.: Tom Brown" autocomplete="off"></label>
-      <label class="f"><span>Teléfono</span>
-        <input type="tel" id="telefono" placeholder="6xx xxx xxx" autocomplete="off"></label>
-      <label class="f full"><span>Domicilio</span>
-        <input type="text" id="domicilio" placeholder="Calle y número" autocomplete="off"></label>
-      <label class="f"><span>Población</span>
-        <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
-      <label class="f"><span>C.P.</span>
-        <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
-      <div class="f full">
+  <!-- PASO 2: UBICACIÓN GOOGLE MAPS, JUSTO DEBAJO DE LAS FOTOS -->
+  <section class="card" id="ubicacion" style="border:2.5px solid var(--blue)">
+    <h2>📍 2 · Ubicación del cliente</h2>
+    <p class="hint">Pega la ubicación de Google Maps que te pasan. Desde aquí calculas los km, abres la ruta y empiezas el viaje, sin bajar más.</p>
+      <div class="f">
         <label for="ubicacionMaps"><span style="display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:0 0 6px">📍 Ubicación del cliente (pega el enlace de Google Maps)</span></label>
         <div class="ubicacion-row">
           <input type="text" id="ubicacionMaps" placeholder="Pega aquí la ubicación que te pasan por WhatsApp" autocomplete="off">
@@ -311,8 +298,6 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
         </div>
         <div class="ubicacion-estado" id="ubicacionEstado" role="status" aria-live="polite"></div>
       </div>
-    </div>
-
     <div class="km-box" id="kilometros">
       <h3>🚗 Kilómetros</h3>
       <p class="km-ruta">Desde <b>Talleres Servera, Ronda Ponent 9, 07620 Llucmajor</b> hasta la <b>ubicación de Google Maps</b> del cliente. Si no tienes ubicación, usa la dirección escrita arriba.</p>
@@ -338,6 +323,29 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       <button type="button" class="gps-btn parar" id="btnGpsStop" style="display:none">⏹️ Terminar viaje</button>
     </div>
 
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="card" id="cliente">
+    <h2>3 · Cliente</h2>
+    <p class="hint">Solo el nombre es obligatorio. La dirección escrita es opcional si ya pegaste la ubicación arriba.</p>
+    <div class="grid">
+      <label class="f"><span>Nº de trabajo</span>
+        <input type="text" id="numTrabajo" inputmode="numeric" placeholder="7071" autocomplete="off"></label>
+      <label class="f"><span>Técnico</span>
+        <input type="text" id="tecnico" value="Alfonso" autocomplete="off"></label>
+      <label class="f full"><span>Nombre del cliente *</span>
+        <input type="text" id="clienteNombre" placeholder="Ej.: Tom Brown" autocomplete="off"></label>
+      <label class="f"><span>Teléfono</span>
+        <input type="tel" id="telefono" placeholder="6xx xxx xxx" autocomplete="off"></label>
+      <label class="f full"><span>Domicilio</span>
+        <input type="text" id="domicilio" placeholder="Calle y número" autocomplete="off"></label>
+      <label class="f"><span>Población</span>
+        <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
+      <label class="f"><span>C.P.</span>
+        <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
+    </div>
+
     <div class="drive-box" aria-live="polite">
       <div class="path" id="drivePath">📁 Drive empresa / Clientes / (nombre del cliente)</div>
       <p id="driveNote">Al guardar en Drive, las fotos van a la carpeta de este cliente. Si no existe, se crea una nueva con su nombre.</p>
@@ -350,7 +358,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 
   <!-- PASO 3 -->
   <section class="card" id="trabajo">
-    <h2>3 · Trabajo realizado</h2>
+    <h2>4 · Trabajo realizado</h2>
     <p class="hint">Fecha y horas de cada día que has ido. Pulsa «Ahora» al llegar y al salir.</p>
     <div id="jornadas"></div>
     <button type="button" class="add-btn" id="addJornada">＋ Añadir otro día</button>
@@ -718,8 +726,9 @@ function update(){
   var t=$("totalHoras");
   t.innerHTML = d.minutos ? "Tiempo total en el cliente: <span>"+fmtDuracion(d.minutos)+"</span>" : "";
   $("step1").classList.toggle("done", photos.length>0);
-  $("step2").classList.toggle("done", !!d.cliente);
-  $("step3").classList.toggle("done", d.lineas.length>0);
+  $("step2").classList.toggle("done", !!d.ubicacion);
+  $("step3").classList.toggle("done", !!d.cliente);
+  $("step4").classList.toggle("done", d.lineas.length>0);
   renderMateriales();
   refrescarUbicacion();
   guardarBorrador();
@@ -854,7 +863,7 @@ function borrarBorradorCompleto(){
   try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
   return borrarFotosIDB();
 }
-["step1","step2","step3"].forEach(function(id){
+["step1","step2","step3","step4"].forEach(function(id){
   $(id).addEventListener("click",function(){
     pasoActual=this.getAttribute("href").slice(1); guardarBorrador();
   });
@@ -865,7 +874,7 @@ if("IntersectionObserver" in window){
       if(en.isIntersecting && !restoring){ pasoActual=en.target.id; guardarBorrador(); }
     });
   },{rootMargin:"-35% 0px -55% 0px"});
-  ["fotos","cliente","trabajo","firma","envio"].forEach(function(id){ obs.observe($(id)); });
+  ["fotos","ubicacion","cliente","trabajo","firma","envio"].forEach(function(id){ obs.observe($(id)); });
 }
 window.addEventListener("pagehide",guardarBorrador);
 document.addEventListener("visibilitychange",function(){ if(document.hidden) guardarBorrador(); });
@@ -1440,7 +1449,7 @@ function validar(){
   var d=getDatos(), falta=[];
   $("clienteNombre").classList.toggle("missing",!d.cliente);
   if(!d.cliente) falta.push("el nombre del cliente");
-  if(!d.lineas.length) falta.push("qué trabajo has hecho (paso 3)");
+  if(!d.lineas.length) falta.push("qué trabajo has hecho (paso 4)");
   if(falta.length){
     aviso("Antes de enviar falta: "+falta.join(" y ")+".");
     if(!d.cliente){ $("cliente").scrollIntoView({behavior:"smooth"}); $("clienteNombre").focus(); }
