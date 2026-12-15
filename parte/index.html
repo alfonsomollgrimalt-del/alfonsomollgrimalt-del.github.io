@@ -117,7 +117,7 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
 .km-maps{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;
   border-radius:14px;background:var(--green);color:#fff;font-weight:850;font-size:1.05rem;
   text-decoration:none;padding:12px;text-align:center}
-.km-maps.sin-dir{opacity:.45;pointer-events:none}
+.km-maps.sin-dir{opacity:.45}
 .gps-btn{width:100%;min-height:68px;border:none;border-radius:14px;background:var(--navy);
   color:#fff;font-weight:850;font-size:1.12rem;padding:12px;margin-top:12px}
 .gps-btn.parar{background:#b3261e}
@@ -297,6 +297,11 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
           <button type="button" id="btnPegarUbicacion">Pegar</button>
         </div>
         <div class="ubicacion-estado" id="ubicacionEstado" role="status" aria-live="polite"></div>
+        <div class="ubicacion-estado" id="guiaEnlaceCorto" style="display:none">
+          <b>Para calcular los km con un enlace corto, en 2 toques:</b><br>
+          1️⃣ Pulsa «Abrir en Google Maps» de abajo y, ya en Maps, toca <b>Compartir → Copiar enlace</b> (o mantén pulsado el punto y copia las coordenadas).<br>
+          2️⃣ Vuelve aquí, pega ese enlace largo o las coordenadas en el campo de arriba y pulsa «Calcular km».
+        </div>
       </div>
     <div class="km-box" id="kilometros">
       <h3>🚗 Kilómetros</h3>
@@ -311,7 +316,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       </div>
       <p class="hint" style="margin:10px 0 0">Es una estimación por carretera: no cuenta desvíos ni vueltas. Si no cuadra, corrige los km a mano y manda tu cifra.</p>
       <hr class="km-sep">
-      <a class="km-maps sin-dir" id="btnGoogleMaps" href="#" target="_blank" rel="noopener">🧭 Abrir en Google Maps e ir al cliente</a>
+      <a class="km-maps sin-dir" id="btnGoogleMaps" href="#" aria-disabled="true">🧭 Abrir en Google Maps e ir al cliente</a>
       <h3 style="margin-top:16px">📍 Km por GPS del viaje</h3>
       <p class="gps-aviso">Pulsa <b>Empezar viaje</b> al salir y el móvil cuenta los km solo. Para solo al llegar cerca del cliente o si llevas unos minutos parado. Solo cuenta durante el viaje que tú empiezas, nada en segundo plano.</p>
       <p class="gps-aviso"><b>Importante:</b> la pantalla debe ir encendida y esta app abierta durante el trayecto. Si se apaga la pantalla o sales a Google Maps, el navegador pausa el GPS y el conteo puede quedarse corto. Gasta batería.</p>
@@ -898,6 +903,12 @@ function mostrarKmResultado(msg, esError){
 function esEnlaceCortoMaps(texto){
   return /(^|\/\/|\.)(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)\b/i.test(String(texto||""));
 }
+/* Saca la URL de Maps aunque venga con texto delante/detrás (compartir de WhatsApp). */
+function extraerUrlMaps(texto){
+  var m=String(texto||"").match(/https?:\/\/[^\s<>"']+/i);
+  if(!m) return "";
+  return m[0].replace(/[).,;:!?]+$/,"");
+}
 function coordenadasValidas(lat,lon){
   return isFinite(lat)&&isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0);
 }
@@ -975,17 +986,20 @@ function resolverDestinoMaps(texto){
   var consulta=d.plusCorto? d.plusCorto+", Mallorca, España" : d.texto+", Mallorca, España";
   return geocodificar({q:consulta});
 }
-var MSG_CORTO="Ese es un enlace corto de Google Maps y desde aquí no se puede abrir para sacar el punto exacto. Abre el enlace en Google Maps, mantén pulsado el punto o comparte la ubicación y pega aquí el enlace largo o las coordenadas. No pongo ningún destino inventado.";
+var MSG_CORTO="Enlace corto de Google Maps: pulsa «Abrir en Google Maps» y se abre el punto del cliente. Para calcular los km desde aquí necesito el enlace largo o las coordenadas: ábrelo en Google Maps, comparte la ubicación y pega aquí el enlace largo. No pongo ningún destino inventado.";
 function refrescarUbicacion(){
   var el=$("ubicacionEstado"), t=$("ubicacionMaps").value.trim();
+  var guia=$("guiaEnlaceCorto");
+  if(guia) guia.style.display=(t&&esEnlaceCortoMaps(t)&&extraerUrlMaps(t))?"block":"none";
+  if(guia&&guia.style.display==="block") guia.className="ubicacion-estado show";
   if(!t){ el.textContent=""; el.className="ubicacion-estado"; actualizarGoogleMaps(); return; }
   var d=extraerDestinoMaps(t);
   if(d&&d.lat!==undefined){
     el.textContent="📍 Ubicación reconocida ("+d.lat.toFixed(5)+", "+d.lon.toFixed(5)+"). Se usa para los km, para ir con Google Maps y para parar el viaje GPS al llegar.";
     el.className="ubicacion-estado show";
   } else if(d&&d.corto){
-    el.textContent="⚠️ "+MSG_CORTO;
-    el.className="ubicacion-estado show error";
+    el.textContent="📍 "+MSG_CORTO;
+    el.className="ubicacion-estado show";
   } else if(d&&(d.plusCorto||d.texto)){
     el.textContent="📍 Ubicación pegada. Al calcular los km la busco en el mapa.";
     el.className="ubicacion-estado show";
@@ -1113,30 +1127,50 @@ function actualizarGoogleMaps(){
   var ubicacion=$("ubicacionMaps").value.trim();
   var destinoDir=[$("domicilio").value.trim(),$("poblacion").value.trim(),$("cp").value.trim()].filter(Boolean).join(", ");
   var origen=encodeURIComponent("Talleres Servera, Ronda Ponent 9, 07620 Llucmajor");
+  function activar(href){ a.className="km-maps"; a.removeAttribute("aria-disabled"); a.href=href; }
+  function desactivar(){ a.className="km-maps sin-dir"; a.setAttribute("aria-disabled","true"); a.href="#"; }
   if(ubicacion){
     var d=extraerDestinoMaps(ubicacion);
-    a.className="km-maps";
+    var url=extraerUrlMaps(ubicacion);
     if(d&&d.lat!==undefined){
-      a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
-        "&destination="+d.lat+","+d.lon+"&travelmode=driving";
-    } else if(d&&d.corto&&/^https?:\/\//i.test(ubicacion)){
-      a.href=ubicacion; /* enlace corto: abre el punto; desde ahí, «Cómo llegar» */
+      activar("https://www.google.com/maps/dir/?api=1&origin="+origen+
+        "&destination="+d.lat+","+d.lon+"&travelmode=driving");
+    } else if(d&&d.corto&&url){
+      activar(url); /* enlace corto: abrir tal cual, aunque venga con texto de WhatsApp */
     } else if(d&&(d.plusCorto||d.texto)){
-      a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
-        "&destination="+encodeURIComponent(d.plusCorto||d.texto)+"&travelmode=driving";
-    } else if(/^https?:\/\//i.test(ubicacion)){
-      a.href=ubicacion;
+      activar("https://www.google.com/maps/dir/?api=1&origin="+origen+
+        "&destination="+encodeURIComponent(d.plusCorto||d.texto)+"&travelmode=driving");
+    } else if(url){
+      activar(url); /* cualquier enlace pegado se abre tal cual */
     } else {
-      a.className="km-maps sin-dir"; a.href="#";
+      desactivar();
     }
     return;
   }
-  if(!destinoDir){ a.className="km-maps sin-dir"; a.href="#"; return; }
-  a.className="km-maps";
-  a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
-    "&destination="+encodeURIComponent(destinoDir+", Mallorca")+"&travelmode=driving";
+  if(!destinoDir){ desactivar(); return; }
+  activar("https://www.google.com/maps/dir/?api=1&origin="+origen+
+    "&destination="+encodeURIComponent(destinoDir+", Mallorca")+"&travelmode=driving");
 }
-["domicilio","poblacion","cp","ubicacionMaps"].forEach(function(id){ $(id).addEventListener("input",actualizarGoogleMaps); });
+["domicilio","poblacion","cp","ubicacionMaps"].forEach(function(id){
+  $(id).addEventListener("input",actualizarGoogleMaps);
+  $(id).addEventListener("change",actualizarGoogleMaps);
+});
+$("ubicacionMaps").addEventListener("paste",function(){
+  setTimeout(function(){ refrescarUbicacion(); },0);
+});
+/* Sin destino válido el botón avisa en vez de quedarse muerto.
+   Con destino es un enlace real en la misma pestaña: Android abre la app de Maps. */
+$("btnGoogleMaps").addEventListener("click",function(ev){
+  actualizarGoogleMaps();
+  if(this.getAttribute("aria-disabled")==="true"||!this.href||this.href.slice(-1)==="#"){
+    ev.preventDefault();
+    var el=$("ubicacionEstado");
+    el.textContent="⚠️ Pega primero la ubicación de Google Maps del cliente (o escribe su dirección abajo) y luego pulsa este botón.";
+    el.className="ubicacion-estado show error";
+    $("ubicacionMaps").focus();
+    $("ubicacionMaps").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+});
 actualizarGoogleMaps();
 
 function gpsPintar(estado){
