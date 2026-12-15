@@ -104,6 +104,14 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
 .km-resultado.error{background:#fdf3e0;color:#6b4e00;border-color:#f0d48a}
 @media (prefers-color-scheme: dark){.km-resultado.error{background:#3a2f10;color:#f3d98b}}
 .km-manual{margin-top:12px}
+.ubicacion-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ubicacion-row button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);font-weight:850;padding:8px 16px}
+.ubicacion-estado{display:none;margin-top:8px;padding:11px 13px;border-radius:12px;line-height:1.5;
+  font-size:.95rem;font-weight:700;background:var(--blue-bg);border:1.5px solid var(--blue)}
+.ubicacion-estado.show{display:block}
+.ubicacion-estado.error{background:#fdf3e0;color:#6b4e00;border-color:#f0d48a}
+@media (prefers-color-scheme: dark){.ubicacion-estado.error{background:#3a2f10;color:#f3d98b}}
 .km-sep{border:none;border-top:1.5px dashed var(--line);margin:16px 0}
 .km-maps{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;
   border-radius:14px;background:var(--green);color:#fff;font-weight:850;font-size:1.05rem;
@@ -295,11 +303,19 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
         <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
       <label class="f"><span>C.P.</span>
         <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
+      <div class="f full">
+        <label for="ubicacionMaps"><span style="display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:0 0 6px">📍 Ubicación del cliente (pega el enlace de Google Maps)</span></label>
+        <div class="ubicacion-row">
+          <input type="text" id="ubicacionMaps" placeholder="Pega aquí la ubicación que te pasan por WhatsApp" autocomplete="off">
+          <button type="button" id="btnPegarUbicacion">Pegar</button>
+        </div>
+        <div class="ubicacion-estado" id="ubicacionEstado" role="status" aria-live="polite"></div>
+      </div>
     </div>
 
     <div class="km-box" id="kilometros">
       <h3>🚗 Kilómetros</h3>
-      <p class="km-ruta">Desde <b>Talleres Servera, Ronda Ponent 9, 07620 Llucmajor</b> hasta la dirección del cliente escrita arriba.</p>
+      <p class="km-ruta">Desde <b>Talleres Servera, Ronda Ponent 9, 07620 Llucmajor</b> hasta la <b>ubicación de Google Maps</b> del cliente. Si no tienes ubicación, usa la dirección escrita arriba.</p>
       <button type="button" class="km-btn" id="btnKm">Calcular km</button>
       <div class="km-resultado" id="kmResultado" role="status" aria-live="polite"></div>
       <div class="grid km-manual">
@@ -634,7 +650,9 @@ function getDatos(){
     num:$("numTrabajo").value.trim(), tecnico:$("tecnico").value.trim(),
     cliente:$("clienteNombre").value.trim(), telefono:$("telefono").value.trim(),
     domicilio:$("domicilio").value.trim(), poblacion:$("poblacion").value.trim(),
-    cp:$("cp").value.trim(), km:$("km").value.trim(), kmIda:$("kmIda").value.trim(), kmEstimado:kmEstimado, notas:$("notas").value.trim(),
+    cp:$("cp").value.trim(), ubicacion:$("ubicacionMaps").value.trim(),
+    ubicacionEnlace:enlaceUbicacion($("ubicacionMaps").value.trim()),
+    km:$("km").value.trim(), kmIda:$("kmIda").value.trim(), kmEstimado:kmEstimado, notas:$("notas").value.trim(),
     jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos(), firma:firmaDataUrl
   };
 }
@@ -658,6 +676,7 @@ function parteTexto(d){
   if(d.telefono) L.push("Teléfono: "+d.telefono);
   var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
   if(dir) L.push("Dirección: "+dir);
+  if(d.ubicacionEnlace) L.push("📍 Ubicación: "+d.ubicacionEnlace);
   if(kmLinea(d)) L.push("🚗 "+kmLinea(d));
   if(d.tecnico) L.push("Técnico: "+d.tecnico);
   L.push("");
@@ -702,6 +721,7 @@ function update(){
   $("step2").classList.toggle("done", !!d.cliente);
   $("step3").classList.toggle("done", d.lineas.length>0);
   renderMateriales();
+  refrescarUbicacion();
   guardarBorrador();
 }
 document.querySelectorAll("input,textarea").forEach(function(el){
@@ -728,14 +748,14 @@ function datosBorrador(){
   return {
     num:$("numTrabajo").value, tecnico:$("tecnico").value, cliente:$("clienteNombre").value,
     telefono:$("telefono").value, domicilio:$("domicilio").value, poblacion:$("poblacion").value,
-    cp:$("cp").value, km:$("km").value, kmIda:$("kmIda").value, kmEstimado:kmEstimado, notas:$("notas").value,
+    cp:$("cp").value, ubicacion:$("ubicacionMaps").value, km:$("km").value, kmIda:$("kmIda").value, kmEstimado:kmEstimado, notas:$("notas").value,
     jornadas:getJornadas(), lineas:lineas, clienteNuevo:clienteNuevo, paso:pasoActual, firma:firmaDataUrl,
     guardado:new Date().toISOString()
   };
 }
 function borradorTieneContenido(d){
   if(!d) return false;
-  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.kmIda,d.notas,d.firma].some(function(v){return String(v||"").trim();})) return true;
+  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.ubicacion,d.km,d.kmIda,d.notas,d.firma].some(function(v){return String(v||"").trim();})) return true;
   if((d.jornadas||[]).some(function(j){return j.entrada||j.salida;})) return true;
   if((d.lineas||[]).some(function(l){return String(l.concepto||"").trim()||String(l.cantidad||"").trim();})) return true;
   return photos.length>0;
@@ -766,7 +786,7 @@ function aplicarBorrador(d){
   $("numTrabajo").value=d.num||""; $("tecnico").value=d.tecnico||"Alfonso";
   $("clienteNombre").value=d.cliente||""; $("telefono").value=d.telefono||"";
   $("domicilio").value=d.domicilio||""; $("poblacion").value=d.poblacion||"";
-  $("cp").value=d.cp||""; $("km").value=d.km||""; $("kmIda").value=d.kmIda||""; kmEstimado=!!d.kmEstimado; $("notas").value=d.notas||"";
+  $("cp").value=d.cp||""; $("ubicacionMaps").value=d.ubicacion||""; $("km").value=d.km||""; $("kmIda").value=d.kmIda||""; kmEstimado=!!d.kmEstimado; $("notas").value=d.notas||"";
   mostrarKmResultado();
   $("jornadas").innerHTML="";
   (d.jornadas&&d.jornadas.length?d.jornadas:[{fecha:todayISO(),entrada:"",salida:""}])
@@ -866,6 +886,135 @@ function mostrarKmResultado(msg, esError){
   }
 }
 
+
+/* ---------- Ubicación de Google Maps del cliente (destino principal) ---------- */
+function esEnlaceCortoMaps(texto){
+  return /(^|\/\/|\.)(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)\b/i.test(String(texto||""));
+}
+function coordenadasValidas(lat,lon){
+  return isFinite(lat)&&isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0);
+}
+/* Decodifica un código plus completo (8+2 o más). Devuelve el centro de la celda. */
+function decodificarPlusCompleto(codigo){
+  var alfabeto="23456789CFGHJMPQRVWX";
+  var limpio=codigo.replace("+","").toUpperCase();
+  if(limpio.length<10) return null;
+  var lat=-90, lon=-180, latRes=20, lonRes=20, i, idx;
+  for(i=0;i<8;i+=2){
+    idx=alfabeto.indexOf(limpio[i]); if(idx<0) return null;
+    lat+=idx*latRes; latRes/=20;
+    idx=alfabeto.indexOf(limpio[i+1]); if(idx<0) return null;
+    lon+=idx*lonRes; lonRes/=20;
+  }
+  /* Rejilla fina 5x4 tras el + */
+  var filas=5, cols=4, latCelda=latRes, lonCelda=lonRes;
+  for(i=8;i<limpio.length;i++){
+    idx=alfabeto.indexOf(limpio[i]); if(idx<0) return null;
+    latCelda/=filas; lonCelda/=cols;
+    lat+=Math.floor(idx/cols)*latCelda;
+    lon+=(idx%cols)*lonCelda;
+  }
+  return {lat:lat+latCelda/2, lon:lon+lonCelda/2};
+}
+/* Extrae destino de un enlace/texto de Google Maps. Síncrono: coordenadas y plus completo.
+   Devuelve {lat,lon} | {plusCorto:"XXXX+XX, localidad"} | {corto:true} | {texto:"..."} | null */
+function extraerDestinoMaps(texto){
+  var t=String(texto||"").trim();
+  if(!t) return null;
+  var dec=t;
+  try{ dec=decodeURIComponent(t.replace(/\+/g," ")); }catch(e){}
+  var m;
+  /* !3dLAT!4dLON (datos del lugar en enlaces /place/) */
+  m=dec.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/);
+  if(m&&coordenadasValidas(+m[1],+m[2])) return {lat:+m[1],lon:+m[2]};
+  /* @LAT,LON (centro del mapa / lugar) */
+  m=dec.match(/@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/);
+  if(m&&coordenadasValidas(+m[1],+m[2])) return {lat:+m[1],lon:+m[2]};
+  /* q=, query=, ll=, center=, destination=, daddr= con coordenadas */
+  m=dec.match(/[?&](?:q|query|ll|center|destination|daddr)=(-?\d{1,3}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/i);
+  if(m&&coordenadasValidas(+m[1],+m[2])) return {lat:+m[1],lon:+m[2]};
+  /* /place/LAT,LON o /search/LAT,LON */
+  m=dec.match(/\/(?:place|search)\/(-?\d{1,3}\.\d+)[,\s]+(-?\d{1,3}\.\d+)/i);
+  if(m&&coordenadasValidas(+m[1],+m[2])) return {lat:+m[1],lon:+m[2]};
+  /* Código plus */
+  m=t.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
+  if(m){
+    var codigo=m[1], antes=codigo.split("+")[0];
+    if(antes.length>=8){
+      var p=decodificarPlusCompleto(codigo);
+      if(p&&coordenadasValidas(p.lat,p.lon)) return p;
+    }
+    /* Plus corto: necesita localidad; se resuelve geocodificando */
+    var resto=t.slice(t.toUpperCase().indexOf(codigo)+codigo.length).replace(/^[\s,]+/,"");
+    return {plusCorto:codigo+(resto?", "+resto:"")};
+  }
+  /* Coordenadas sueltas */
+  m=dec.match(/^\s*(-?\d{1,3}\.\d+)[,\s]+(-?\d{1,3}\.\d+)\s*$/);
+  if(m&&coordenadasValidas(+m[1],+m[2])) return {lat:+m[1],lon:+m[2]};
+  if(esEnlaceCortoMaps(t)) return {corto:true};
+  /* q=/query= con nombre de lugar, o /place/Nombre sin coordenadas */
+  m=dec.match(/[?&](?:q|query)=([^&#]+)/i);
+  if(m&&m[1].trim()) return {texto:m[1].trim()};
+  m=dec.match(/\/place\/([^\/@?#]+)/i);
+  if(m&&m[1].trim()) return {texto:m[1].replace(/\+/g," ").trim()};
+  return null;
+}
+/* Resuelve el destino a coordenadas (async: plus corto y nombres se geocodifican). */
+function resolverDestinoMaps(texto){
+  var d=extraerDestinoMaps(texto);
+  if(!d) return Promise.reject(new Error("no reconocido"));
+  if(d.lat!==undefined) return Promise.resolve(d);
+  if(d.corto) return Promise.reject(new Error("enlace corto"));
+  var consulta=d.plusCorto? d.plusCorto+", Mallorca, España" : d.texto+", Mallorca, España";
+  return geocodificar({q:consulta});
+}
+function enlaceUbicacion(texto){
+  var t=String(texto||"").trim();
+  if(!t) return "";
+  var d=extraerDestinoMaps(t);
+  if(d&&d.lat!==undefined)
+    return "https://www.google.com/maps/search/?api=1&query="+d.lat+","+d.lon;
+  if(/^https?:\/\//i.test(t)) return t;
+  if(d&&d.plusCorto)
+    return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.plusCorto);
+  return "";
+}
+var MSG_CORTO="Ese es un enlace corto de Google Maps y desde aquí no se puede abrir para sacar el punto exacto. Abre el enlace en Google Maps, mantén pulsado el punto o comparte la ubicación y pega aquí el enlace largo o las coordenadas. No pongo ningún destino inventado.";
+function refrescarUbicacion(){
+  var el=$("ubicacionEstado"), t=$("ubicacionMaps").value.trim();
+  if(!t){ el.textContent=""; el.className="ubicacion-estado"; actualizarGoogleMaps(); return; }
+  var d=extraerDestinoMaps(t);
+  if(d&&d.lat!==undefined){
+    el.textContent="📍 Ubicación reconocida ("+d.lat.toFixed(5)+", "+d.lon.toFixed(5)+"). Se usa para los km, para ir con Google Maps y para parar el viaje GPS al llegar.";
+    el.className="ubicacion-estado show";
+  } else if(d&&d.corto){
+    el.textContent="⚠️ "+MSG_CORTO;
+    el.className="ubicacion-estado show error";
+  } else if(d&&(d.plusCorto||d.texto)){
+    el.textContent="📍 Ubicación pegada. Al calcular los km la busco en el mapa.";
+    el.className="ubicacion-estado show";
+  } else {
+    el.textContent="⚠️ No reconozco esa ubicación. Pega el enlace de Google Maps, un código plus o las coordenadas (ej.: 39.5696, 2.6502).";
+    el.className="ubicacion-estado show error";
+  }
+  actualizarGoogleMaps();
+}
+$("btnPegarUbicacion").addEventListener("click",function(){
+  var inp=$("ubicacionMaps");
+  function fallo(){
+    inp.focus();
+    var el=$("ubicacionEstado");
+    el.textContent="Este navegador no me deja pegar solo. Mantén pulsado el campo y toca «Pegar».";
+    el.className="ubicacion-estado show error";
+  }
+  if(navigator.clipboard&&navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(texto){
+      if(texto&&texto.trim()){ inp.value=texto.trim(); update(); }
+      else fallo();
+    }).catch(fallo);
+  } else fallo();
+});
+
 /* ---------- Kilómetros automáticos con mapas (gratis, sin clave) ---------- */
 function geocodificar(params){
   var qs=Object.keys(params).filter(function(k){return params[k];})
@@ -887,42 +1036,58 @@ function geocodificarConIntentos(intentos){
   }
   return probar();
 }
-function calcularKm(){
-  var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
-  var destino=[domicilio,poblacion,cp].filter(Boolean).join(", ");
-  if(!destino){
-    mostrarKmResultado("Falta la dirección del cliente: escribe domicilio o población arriba, o pon los km a mano.",true);
-    $("domicilio").focus(); return;
-  }
-  var btn=$("btnKm");
-  btn.disabled=true; btn.textContent="Calculando km…";
-  mostrarKmResultado("Buscando la ruta desde Talleres Servera hasta "+destino+"…");
-  var intentosDestino=[];
-  if(domicilio) intentosDestino.push({street:domicilio,city:poblacion,postalcode:cp});
-  if(poblacion) intentosDestino.push({city:poblacion,postalcode:cp});
-  intentosDestino.push({q:destino+", Mallorca, España"});
-  geocodificar({street:"Ronda Ponent 9",city:"Llucmajor",postalcode:"07620"})
+function rutaKmDesdeTaller(destino){
+  return geocodificar({street:"Ronda Ponent 9",city:"Llucmajor",postalcode:"07620"})
   .then(function(origen){
-    return geocodificarConIntentos(intentosDestino).then(function(dest){ return [origen,dest]; });
-  }).then(function(puntos){
-    var o=puntos[0], d=puntos[1];
     var url="https://router.project-osrm.org/route/v1/driving/"+
-      o.lon+","+o.lat+";"+d.lon+","+d.lat+"?overview=false";
+      origen.lon+","+origen.lat+";"+destino.lon+","+destino.lat+"?overview=false";
     return fetch(url).then(function(res){
       if(!res.ok) throw new Error("ruta");
       return res.json();
     });
   }).then(function(data){
     if(!data||!data.routes||!data.routes.length) throw new Error("sin ruta");
-    var ida=Math.round(data.routes[0].distance/1000*10)/10;
+    return Math.round(data.routes[0].distance/1000*10)/10;
+  });
+}
+function calcularKm(){
+  var ubicacion=$("ubicacionMaps").value.trim();
+  var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
+  var destinoTexto=[domicilio,poblacion,cp].filter(Boolean).join(", ");
+  if(!ubicacion&&!destinoTexto){
+    mostrarKmResultado("Pega la ubicación de Google Maps del cliente arriba, o escribe su dirección, o pon los km a mano.",true);
+    $("ubicacionMaps").focus(); return;
+  }
+  var btn=$("btnKm");
+  btn.disabled=true; btn.textContent="Calculando km…";
+  mostrarKmResultado("Buscando la ruta desde Talleres Servera hasta "+(ubicacion?"la ubicación del cliente":destinoTexto)+"…");
+  var promesaDestino;
+  if(ubicacion){
+    promesaDestino=resolverDestinoMaps(ubicacion);
+  } else {
+    var intentosDestino=[];
+    if(domicilio) intentosDestino.push({street:domicilio,city:poblacion,postalcode:cp});
+    if(poblacion) intentosDestino.push({city:poblacion,postalcode:cp});
+    intentosDestino.push({q:destinoTexto+", Mallorca, España"});
+    promesaDestino=geocodificarConIntentos(intentosDestino);
+  }
+  promesaDestino.then(rutaKmDesdeTaller).then(function(ida){
     $("kmIda").value=ida;
     $("km").value=Math.round(ida*2*10)/10;
     kmEstimado=true;
     mostrarKmResultado();
     update();
-  }).catch(function(){
-    mostrarKmResultado("No se han podido calcular los km con esa dirección. Revisa el domicilio y la población, o escribe los km a mano.",true);
-    $("kmIda").focus();
+  }).catch(function(err){
+    if(err&&err.message==="enlace corto"){
+      mostrarKmResultado("⚠️ "+MSG_CORTO,true);
+      $("ubicacionMaps").focus();
+    } else if(ubicacion){
+      mostrarKmResultado("No he podido sacar el destino de esa ubicación. Revisa el enlace pegado, o bórralo y usa la dirección escrita, o escribe los km a mano.",true);
+      $("ubicacionMaps").focus();
+    } else {
+      mostrarKmResultado("No se han podido calcular los km con esa dirección. Revisa el domicilio y la población, o escribe los km a mano.",true);
+      $("kmIda").focus();
+    }
   }).then(function(){
     btn.disabled=false; btn.textContent="Calcular km";
   });
@@ -948,14 +1113,34 @@ function distanciaM(a,b){
 }
 function fmtGpsKm(m){ return (Math.round(m/100)/10).toFixed(1).replace(".",",")+" km"; }
 function actualizarGoogleMaps(){
-  var destino=[$("domicilio").value.trim(),$("poblacion").value.trim(),$("cp").value.trim()].filter(Boolean).join(", ");
   var a=$("btnGoogleMaps");
-  if(!destino){ a.className="km-maps sin-dir"; a.href="#"; return; }
+  var ubicacion=$("ubicacionMaps").value.trim();
+  var destinoDir=[$("domicilio").value.trim(),$("poblacion").value.trim(),$("cp").value.trim()].filter(Boolean).join(", ");
+  var origen=encodeURIComponent("Talleres Servera, Ronda Ponent 9, 07620 Llucmajor");
+  if(ubicacion){
+    var d=extraerDestinoMaps(ubicacion);
+    a.className="km-maps";
+    if(d&&d.lat!==undefined){
+      a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
+        "&destination="+d.lat+","+d.lon+"&travelmode=driving";
+    } else if(d&&d.corto&&/^https?:\/\//i.test(ubicacion)){
+      a.href=ubicacion; /* enlace corto: abre el punto; desde ahí, «Cómo llegar» */
+    } else if(d&&(d.plusCorto||d.texto)){
+      a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
+        "&destination="+encodeURIComponent(d.plusCorto||d.texto)+"&travelmode=driving";
+    } else if(/^https?:\/\//i.test(ubicacion)){
+      a.href=ubicacion;
+    } else {
+      a.className="km-maps sin-dir"; a.href="#";
+    }
+    return;
+  }
+  if(!destinoDir){ a.className="km-maps sin-dir"; a.href="#"; return; }
   a.className="km-maps";
-  a.href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("Talleres Servera, Ronda Ponent 9, 07620 Llucmajor")+
-    "&destination="+encodeURIComponent(destino+", Mallorca")+"&travelmode=driving";
+  a.href="https://www.google.com/maps/dir/?api=1&origin="+origen+
+    "&destination="+encodeURIComponent(destinoDir+", Mallorca")+"&travelmode=driving";
 }
-["domicilio","poblacion","cp"].forEach(function(id){ $(id).addEventListener("input",actualizarGoogleMaps); });
+["domicilio","poblacion","cp","ubicacionMaps"].forEach(function(id){ $(id).addEventListener("input",actualizarGoogleMaps); });
 actualizarGoogleMaps();
 
 function gpsPintar(estado){
@@ -1018,8 +1203,13 @@ function empezarViaje(){
   gpsWatch=navigator.geolocation.watchPosition(gpsPunto,function(err){
     gpsPintar("⚠️ Sin GPS: "+(err&&err.code===1?"permiso de ubicación denegado. Actívalo para esta web en los ajustes del navegador.":"no se pudo obtener la ubicación."));
   },{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  var ubicacion=$("ubicacionMaps").value.trim();
+  if(ubicacion){
+    try{ resolverDestinoMaps(ubicacion).then(function(d){ gpsDestino=d; }).catch(function(){ gpsDestino=null; }); }
+    catch(e){ gpsDestino=null; }
+  }
   var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
-  if(domicilio||poblacion){
+  if(!ubicacion&&(domicilio||poblacion)){
     var intentos=[];
     if(domicilio) intentos.push({street:domicilio,city:poblacion,postalcode:cp});
     if(poblacion) intentos.push({city:poblacion,postalcode:cp});
@@ -1172,6 +1362,7 @@ function parteImagen(d){
     if(d.telefono) cab.push("Teléfono: "+d.telefono);
     var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
     if(dir) cab.push("Dirección: "+dir);
+    if(d.ubicacionEnlace) cab.push("Ubicación: "+d.ubicacionEnlace);
     if(kmLinea(d)) cab.push(kmLinea(d));
     if(d.tecnico) cab.push("Técnico: "+d.tecnico);
     bloque(null,cab);
@@ -1357,7 +1548,7 @@ $("micNotas").addEventListener("click",function(){
 /* ---------- Ejemplo y parte nuevo ---------- */
 function limpiar(){
   restoring=true;
-  ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","km","kmIda","notas"]
+  ["numTrabajo","clienteNombre","telefono","domicilio","poblacion","cp","ubicacionMaps","km","kmIda","notas"]
     .forEach(function(id){ $(id).value=""; $(id).classList.remove("missing"); });
   $("jornadas").innerHTML=""; addJornada(todayISO(),"","");
   $("lineas").innerHTML=""; addLinea("",""); addLinea("","");
