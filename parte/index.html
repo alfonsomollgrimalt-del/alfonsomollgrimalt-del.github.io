@@ -151,6 +151,17 @@ section.card.fotos-top h2{font-size:1.45rem}
 .empty-photos{margin-top:14px;padding:18px;border:1.5px dashed var(--line);border-radius:12px;
   color:var(--muted);text-align:center;line-height:1.5}
 
+/* Firma del cliente (opcional) */
+.firma-wrap{position:relative;border:2px dashed var(--muted);border-radius:14px;background:#fff;overflow:hidden}
+.firma-wrap canvas{display:block;width:100%;height:230px;touch-action:none;cursor:crosshair}
+.firma-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#8a97a3;
+  font-size:1.05rem;font-weight:650;pointer-events:none;text-align:center;padding:16px}
+.firma-placeholder.oculto{display:none}
+.firma-estado{margin:10px 0 0;font-weight:750}
+.firma-btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.firma-btns button{min-height:56px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--field);font-weight:800;padding:10px}
+
 /* Envío */
 .dest{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.dest{grid-template-columns:1fr 1fr}}
@@ -325,6 +336,20 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
     </div>
   </section>
 
+  <!-- FIRMA DEL CLIENTE (OPCIONAL) -->
+  <section class="card" id="firma">
+    <h2>✍️ Firma del cliente (opcional)</h2>
+    <p class="hint">Si el cliente está presente, puede firmar aquí con el dedo. Si no firma, el parte se envía igual: la firma nunca bloquea el envío.</p>
+    <div class="firma-wrap">
+      <canvas id="firmaCanvas" width="1000" height="440" aria-label="Lienzo para la firma del cliente"></canvas>
+      <div class="firma-placeholder" id="firmaPlaceholder">Que firme aquí con el dedo</div>
+    </div>
+    <p class="firma-estado" id="firmaEstado">Sin firma (opcional).</p>
+    <div class="firma-btns">
+      <button type="button" id="btnBorrarFirma">Borrar firma</button>
+    </div>
+  </section>
+
   <!-- ENVÍO -->
   <section class="card" id="envio">
     <h2>Enviar el parte</h2>
@@ -368,7 +393,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       <div class="item"><div class="num">1</div><div>
         <span class="tag">Menos prioridad</span>
         <h4>Firma del cliente en pantalla</h4>
-        <p>Útil, pero no ahorra tiempo cada día. Se añade cuando lo básico ya funciona.</p></div></div>
+        <p>Ya en esta demo, como opción: el cliente firma con el dedo antes de enviar, y sin firma el parte se envía igual.</p></div></div>
       <div class="item"><div class="num">2</div><div>
         <span class="tag">Prioridad baja</span>
         <h4>Materiales frecuentes con un toque</h4>
@@ -402,6 +427,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 var $ = function(id){ return document.getElementById(id); };
 var photos = []; // {file, url}
 var clienteNuevo = true;
+var firmaDataUrl = "";
 var pasoActual = "fotos";
 var restoring = false;
 var DRAFT_KEY = "parte-servera-borrador-v1";
@@ -583,7 +609,7 @@ function getDatos(){
     cliente:$("clienteNombre").value.trim(), telefono:$("telefono").value.trim(),
     domicilio:$("domicilio").value.trim(), poblacion:$("poblacion").value.trim(),
     cp:$("cp").value.trim(), km:$("km").value.trim(), kmIda:$("kmIda").value.trim(), kmEstimado:kmEstimado, notas:$("notas").value.trim(),
-    jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos()
+    jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos(), firma:firmaDataUrl
   };
 }
 var kmEstimado=false;
@@ -624,6 +650,7 @@ function parteTexto(d){
   else L.push("· —");
   if(d.notas){ L.push(""); L.push("📝 Notas: "+d.notas); }
   if(photos.length){ L.push(""); L.push("📷 Fotos adjuntas: "+photos.length); }
+  if(d.firma){ L.push(""); L.push("✍️ Firma del cliente: sí"); }
   return L.join("\n");
 }
 function carpetaCliente(d){
@@ -676,13 +703,13 @@ function datosBorrador(){
     num:$("numTrabajo").value, tecnico:$("tecnico").value, cliente:$("clienteNombre").value,
     telefono:$("telefono").value, domicilio:$("domicilio").value, poblacion:$("poblacion").value,
     cp:$("cp").value, km:$("km").value, kmIda:$("kmIda").value, kmEstimado:kmEstimado, notas:$("notas").value,
-    jornadas:getJornadas(), lineas:lineas, clienteNuevo:clienteNuevo, paso:pasoActual,
+    jornadas:getJornadas(), lineas:lineas, clienteNuevo:clienteNuevo, paso:pasoActual, firma:firmaDataUrl,
     guardado:new Date().toISOString()
   };
 }
 function borradorTieneContenido(d){
   if(!d) return false;
-  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.kmIda,d.notas].some(function(v){return String(v||"").trim();})) return true;
+  if([d.num,d.cliente,d.telefono,d.domicilio,d.poblacion,d.cp,d.km,d.kmIda,d.notas,d.firma].some(function(v){return String(v||"").trim();})) return true;
   if((d.jornadas||[]).some(function(j){return j.entrada||j.salida;})) return true;
   if((d.lineas||[]).some(function(l){return String(l.concepto||"").trim()||String(l.cantidad||"").trim();})) return true;
   return photos.length>0;
@@ -721,6 +748,7 @@ function aplicarBorrador(d){
   $("lineas").innerHTML="";
   (d.lineas&&d.lineas.length?d.lineas:[{cantidad:"",concepto:""},{cantidad:"",concepto:""}])
     .forEach(function(l){ addLinea(l.cantidad||"", l.concepto||""); });
+  firmaDataUrl=d.firma||""; dibujarFirmaGuardada();
   pasoActual=d.paso||"fotos";
   setNuevo(d.clienteNuevo!==false);
   restoring=false;
@@ -791,10 +819,26 @@ if("IntersectionObserver" in window){
       if(en.isIntersecting && !restoring){ pasoActual=en.target.id; guardarBorrador(); }
     });
   },{rootMargin:"-35% 0px -55% 0px"});
-  ["fotos","cliente","trabajo","envio"].forEach(function(id){ obs.observe($(id)); });
+  ["fotos","cliente","trabajo","firma","envio"].forEach(function(id){ obs.observe($(id)); });
 }
 window.addEventListener("pagehide",guardarBorrador);
 document.addEventListener("visibilitychange",function(){ if(document.hidden) guardarBorrador(); });
+
+function mostrarKmResultado(msg, esError){
+  var el=$("kmResultado");
+  if(msg){
+    el.textContent=msg;
+    el.className="km-resultado show"+(esError?" error":"");
+    return;
+  }
+  var ida=$("kmIda").value.trim(), total=$("km").value.trim();
+  if(ida||total){
+    el.textContent="🚗 "+kmLinea({kmIda:ida,km:total,kmEstimado:kmEstimado});
+    el.className="km-resultado show";
+  } else {
+    el.textContent=""; el.className="km-resultado";
+  }
+}
 
 /* ---------- Kilómetros automáticos con mapas (gratis, sin clave) ---------- */
 function geocodificar(params){
@@ -868,6 +912,69 @@ $("km").addEventListener("input",function(){
   kmEstimado=false; mostrarKmResultado(); update();
 });
 
+/* ---------- Firma del cliente (opcional) ---------- */
+function firmaCtx(){
+  var cv=$("firmaCanvas"), ctx=cv.getContext("2d");
+  ctx.lineWidth=5; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#14202b";
+  return ctx;
+}
+function limpiarLienzoFirma(){
+  var cv=$("firmaCanvas"), ctx=cv.getContext("2d");
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
+  $("firmaPlaceholder").classList.remove("oculto");
+  $("firmaEstado").textContent="Sin firma (opcional).";
+}
+function marcarFirmado(){
+  $("firmaPlaceholder").classList.add("oculto");
+  $("firmaEstado").textContent="✍️ Cliente firmado. La firma saldrá en la imagen del parte.";
+}
+function dibujarFirmaGuardada(){
+  limpiarLienzoFirma();
+  if(!firmaDataUrl) return;
+  var img=new Image();
+  img.onload=function(){
+    var cv=$("firmaCanvas");
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    marcarFirmado();
+  };
+  img.src=firmaDataUrl;
+}
+(function(){
+  var cv=$("firmaCanvas"), dibujando=false, ultimo=null;
+  limpiarLienzoFirma();
+  function punto(e){
+    var r=cv.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height };
+  }
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    dibujando=true; ultimo=punto(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    var ctx=firmaCtx();
+    ctx.beginPath(); ctx.moveTo(ultimo.x,ultimo.y); ctx.lineTo(ultimo.x+0.1,ultimo.y+0.1); ctx.stroke();
+    $("firmaPlaceholder").classList.add("oculto");
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!dibujando) return;
+    e.preventDefault();
+    var p=punto(e), ctx=firmaCtx();
+    ctx.beginPath(); ctx.moveTo(ultimo.x,ultimo.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    ultimo=p;
+  });
+  function terminar(e){
+    if(!dibujando) return;
+    dibujando=false;
+    firmaDataUrl=cv.toDataURL("image/png");
+    marcarFirmado();
+    update();
+  }
+  cv.addEventListener("pointerup",terminar);
+  cv.addEventListener("pointercancel",terminar);
+  $("btnBorrarFirma").addEventListener("click",function(){
+    firmaDataUrl=""; limpiarLienzoFirma(); update();
+  });
+})();
+
 /* ---------- Fotos ---------- */
 function renderPhotos(){
   var area=$("photoArea");
@@ -916,6 +1023,13 @@ function wrapText(ctx,text,maxW){
   return lines.length? lines : [""];
 }
 function parteImagen(d){
+  var cargarFirma = d.firma ? new Promise(function(res){
+    var img=new Image();
+    img.onload=function(){ res(img); };
+    img.onerror=function(){ res(null); };
+    img.src=d.firma;
+  }) : Promise.resolve(null);
+  return cargarFirma.then(function(firmaImg){
   return new Promise(function(resolve){
     var W=1080, padX=64, y=0;
     var cv=document.createElement("canvas"); cv.width=W;
@@ -948,6 +1062,7 @@ function parteImagen(d){
       b.lineas.forEach(function(l){ alto+=wrapText(ctx,l,W-padX*2).length*56+8; });
       alto+=26;
     });
+    if(firmaImg) alto+=64+250+26;
     alto+=70;
     cv.height=alto;
     ctx=cv.getContext("2d");
@@ -972,7 +1087,16 @@ function parteImagen(d){
       y+=26;
       ctx.strokeStyle="#d7dee5"; ctx.beginPath(); ctx.moveTo(padX,y-14); ctx.lineTo(W-padX,y-14); ctx.stroke();
     });
+    if(firmaImg){
+      ctx.fillStyle="#5b6b78"; ctx.font="800 30px system-ui, sans-serif";
+      ctx.fillText("FIRMA DEL CLIENTE",padX,y); y+=24;
+      var fw=560, fh=Math.round(fw*firmaImg.height/firmaImg.width);
+      ctx.strokeStyle="#d7dee5"; ctx.strokeRect(padX,y,fw,fh);
+      ctx.drawImage(firmaImg,padX,y,fw,fh);
+      y+=fh+26;
+    }
     cv.toBlob(function(blob){ resolve(blob); },"image/png");
+  });
   });
 }
 function nombreBase(d){
@@ -1110,6 +1234,7 @@ function limpiar(){
   $("lineas").innerHTML=""; addLinea("",""); addLinea("","");
   photos.forEach(function(p){ URL.revokeObjectURL(p.url); }); photos=[];
   kmEstimado=false; $("kmResultado").className="km-resultado"; $("kmResultado").textContent="";
+  firmaDataUrl=""; limpiarLienzoFirma();
   setNuevo(true); restoring=false; renderPhotos(); update();
 }
 function empezarDeNuevo(){
