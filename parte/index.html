@@ -659,7 +659,6 @@ function getDatos(){
     cliente:$("clienteNombre").value.trim(), telefono:$("telefono").value.trim(),
     domicilio:$("domicilio").value.trim(), poblacion:$("poblacion").value.trim(),
     cp:$("cp").value.trim(), ubicacion:$("ubicacionMaps").value.trim(),
-    ubicacionEnlace:enlaceUbicacion($("ubicacionMaps").value.trim()),
     km:$("km").value.trim(), kmIda:$("kmIda").value.trim(), kmEstimado:kmEstimado, notas:$("notas").value.trim(),
     jornadas:getJornadas(), lineas:getLineas(), minutos:totalMinutos(), firma:firmaDataUrl
   };
@@ -684,7 +683,6 @@ function parteTexto(d){
   if(d.telefono) L.push("Teléfono: "+d.telefono);
   var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
   if(dir) L.push("Dirección: "+dir);
-  if(d.ubicacionEnlace) L.push("📍 Ubicación: "+d.ubicacionEnlace);
   if(kmLinea(d)) L.push("🚗 "+kmLinea(d));
   if(d.tecnico) L.push("Técnico: "+d.tecnico);
   L.push("");
@@ -976,17 +974,6 @@ function resolverDestinoMaps(texto){
   if(d.corto) return Promise.reject(new Error("enlace corto"));
   var consulta=d.plusCorto? d.plusCorto+", Mallorca, España" : d.texto+", Mallorca, España";
   return geocodificar({q:consulta});
-}
-function enlaceUbicacion(texto){
-  var t=String(texto||"").trim();
-  if(!t) return "";
-  var d=extraerDestinoMaps(t);
-  if(d&&d.lat!==undefined)
-    return "https://www.google.com/maps/search/?api=1&query="+d.lat+","+d.lon;
-  if(/^https?:\/\//i.test(t)) return t;
-  if(d&&d.plusCorto)
-    return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.plusCorto);
-  return "";
 }
 var MSG_CORTO="Ese es un enlace corto de Google Maps y desde aquí no se puede abrir para sacar el punto exacto. Abre el enlace en Google Maps, mantén pulsado el punto o comparte la ubicación y pega aquí el enlace largo o las coordenadas. No pongo ningún destino inventado.";
 function refrescarUbicacion(){
@@ -1371,7 +1358,6 @@ function parteImagen(d){
     if(d.telefono) cab.push("Teléfono: "+d.telefono);
     var dir=[d.domicilio,d.poblacion,d.cp].filter(Boolean).join(", ");
     if(dir) cab.push("Dirección: "+dir);
-    if(d.ubicacionEnlace) cab.push("Ubicación: "+d.ubicacionEnlace);
     if(kmLinea(d)) cab.push(kmLinea(d));
     if(d.tecnico) cab.push("Técnico: "+d.tecnico);
     bloque(null,cab);
