@@ -104,6 +104,21 @@ input.missing,textarea.missing{border-color:var(--danger);box-shadow:0 0 0 3px r
 .km-resultado.error{background:#fdf3e0;color:#6b4e00;border-color:#f0d48a}
 @media (prefers-color-scheme: dark){.km-resultado.error{background:#3a2f10;color:#f3d98b}}
 .km-manual{margin-top:12px}
+.km-sep{border:none;border-top:1.5px dashed var(--line);margin:16px 0}
+.km-maps{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;
+  border-radius:14px;background:var(--green);color:#fff;font-weight:850;font-size:1.05rem;
+  text-decoration:none;padding:12px;text-align:center}
+.km-maps.sin-dir{opacity:.45;pointer-events:none}
+.gps-btn{width:100%;min-height:68px;border:none;border-radius:14px;background:var(--navy);
+  color:#fff;font-weight:850;font-size:1.12rem;padding:12px;margin-top:12px}
+.gps-btn.parar{background:#b3261e}
+.gps-btn:disabled{opacity:.55}
+.gps-vivo{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--card);
+  border:1.5px solid var(--line);text-align:center}
+.gps-vivo.show{display:block}
+.gps-km{font-size:2.2rem;font-weight:900;line-height:1.1}
+.gps-estado{font-weight:800;margin-top:4px}
+.gps-aviso{margin:10px 0 0;line-height:1.5;font-size:.95rem}
 /* Materiales frecuentes */
 .mat-box{border:2px solid var(--amber);border-radius:14px;padding:14px;margin:14px 0;background:var(--field)}
 .mat-box h3{margin:0 0 4px;font-size:1.12rem}
@@ -294,6 +309,17 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
           <input type="number" id="km" inputmode="decimal" placeholder="0" min="0" step="0.1"></label>
       </div>
       <p class="hint" style="margin:10px 0 0">Es una estimación por carretera: no cuenta desvíos ni vueltas. Si no cuadra, corrige los km a mano y manda tu cifra.</p>
+      <hr class="km-sep">
+      <a class="km-maps sin-dir" id="btnGoogleMaps" href="#" target="_blank" rel="noopener">🧭 Abrir en Google Maps e ir al cliente</a>
+      <h3 style="margin-top:16px">📍 Km por GPS del viaje</h3>
+      <p class="gps-aviso">Pulsa <b>Empezar viaje</b> al salir y el móvil cuenta los km solo. Para solo al llegar cerca del cliente o si llevas unos minutos parado. Solo cuenta durante el viaje que tú empiezas, nada en segundo plano.</p>
+      <p class="gps-aviso"><b>Importante:</b> la pantalla debe ir encendida y esta app abierta durante el trayecto. Si se apaga la pantalla o sales a Google Maps, el navegador pausa el GPS y el conteo puede quedarse corto. Gasta batería.</p>
+      <button type="button" class="gps-btn" id="btnGpsStart">▶️ Empezar viaje</button>
+      <div class="gps-vivo" id="gpsVivo" aria-live="polite">
+        <div class="gps-km" id="gpsKm">0,0 km</div>
+        <div class="gps-estado" id="gpsEstado">Buscando GPS…</div>
+      </div>
+      <button type="button" class="gps-btn parar" id="btnGpsStop" style="display:none">⏹️ Terminar viaje</button>
     </div>
 
     <div class="drive-box" aria-live="polite">
@@ -911,6 +937,109 @@ $("kmIda").addEventListener("input",function(){
 $("km").addEventListener("input",function(){
   kmEstimado=false; mostrarKmResultado(); update();
 });
+/* ---------- Km por GPS del viaje (opción, junto al cálculo con mapas) ---------- */
+var gpsWatch=null, gpsUltimo=null, gpsMetros=0, gpsUltimoMovimiento=0, gpsInicio=0,
+    gpsDestino=null, gpsWakeLock=null, gpsTimer=null;
+function distanciaM(a,b){
+  var R=6371000, dLat=(b.lat-a.lat)*Math.PI/180, dLon=(b.lon-a.lon)*Math.PI/180;
+  var la1=a.lat*Math.PI/180, la2=b.lat*Math.PI/180;
+  var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function fmtGpsKm(m){ return (Math.round(m/100)/10).toFixed(1).replace(".",",")+" km"; }
+function actualizarGoogleMaps(){
+  var destino=[$("domicilio").value.trim(),$("poblacion").value.trim(),$("cp").value.trim()].filter(Boolean).join(", ");
+  var a=$("btnGoogleMaps");
+  if(!destino){ a.className="km-maps sin-dir"; a.href="#"; return; }
+  a.className="km-maps";
+  a.href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent("Talleres Servera, Ronda Ponent 9, 07620 Llucmajor")+
+    "&destination="+encodeURIComponent(destino+", Mallorca")+"&travelmode=driving";
+}
+["domicilio","poblacion","cp"].forEach(function(id){ $(id).addEventListener("input",actualizarGoogleMaps); });
+actualizarGoogleMaps();
+
+function gpsPintar(estado){
+  $("gpsKm").textContent=fmtGpsKm(gpsMetros);
+  if(estado) $("gpsEstado").textContent=estado;
+}
+function terminarViaje(motivo){
+  if(gpsWatch!==null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatch);
+  gpsWatch=null;
+  if(gpsTimer){ clearInterval(gpsTimer); gpsTimer=null; }
+  if(gpsWakeLock){ try{ gpsWakeLock.release(); }catch(e){} gpsWakeLock=null; }
+  $("btnGpsStart").style.display="";
+  $("btnGpsStart").disabled=false;
+  $("btnGpsStop").style.display="none";
+  var ida=Math.round(gpsMetros/100)/10;
+  if(ida>0){
+    $("kmIda").value=ida;
+    $("km").value=Math.round(ida*2*10)/10;
+    kmEstimado=false;
+    mostrarKmResultado("📍 Viaje GPS terminado ("+motivo+"): "+fmtGpsKm(gpsMetros)+" de ida. Total ida y vuelta editable arriba.");
+    gpsPintar("Viaje terminado: "+fmtGpsKm(gpsMetros)+" pasados al parte.");
+    update();
+  } else {
+    gpsPintar("Viaje terminado sin km contados.");
+  }
+}
+function gpsPunto(pos){
+  var c=pos.coords, t=pos.timestamp||Date.now();
+  var punto={lat:c.latitude, lon:c.longitude, t:t};
+  if(c.accuracy && c.accuracy>50){ gpsPintar("GPS con mala precisión ("+Math.round(c.accuracy)+" m), esperando mejor señal…"); return; }
+  if(!gpsUltimo){ gpsUltimo=punto; gpsUltimoMovimiento=t; gpsPintar("📍 GPS listo. En movimiento o parado, contando…"); return; }
+  var d=distanciaM(gpsUltimo,punto), dt=(t-gpsUltimo.t)/1000;
+  if(dt>0 && d/dt>55){ return; } /* salto GPS imposible: se ignora */
+  if(d<5){ /* ruido parado: no suma */
+    if(t-gpsUltimoMovimiento>180000 && gpsMetros>200) terminarViaje("parado unos minutos");
+    else gpsPintar("⏸️ Parado · "+fmtGpsKm(gpsMetros));
+    return;
+  }
+  gpsMetros+=d;
+  var vel=dt>0 ? d/dt*3.6 : 0;
+  if(vel>5) gpsUltimoMovimiento=t;
+  gpsUltimo=punto;
+  gpsPintar((vel>5?"🚗 En movimiento":"🐢 Despacio")+" · "+Math.round(vel)+" km/h");
+  if(gpsDestino && gpsMetros>300 && distanciaM(punto,gpsDestino)<200){
+    terminarViaje("llegada cerca del cliente");
+  }
+}
+function empezarViaje(){
+  if(!navigator.geolocation){
+    mostrarKmResultado("Este móvil no da ubicación a la app. Usa Calcular km o pon los km a mano.",true); return;
+  }
+  gpsMetros=0; gpsUltimo=null; gpsDestino=null; gpsInicio=Date.now(); gpsUltimoMovimiento=Date.now();
+  $("btnGpsStart").style.display="none";
+  $("btnGpsStop").style.display="";
+  $("gpsVivo").className="gps-vivo show";
+  gpsPintar("Buscando GPS… acepta el permiso de ubicación.");
+  if(navigator.wakeLock && navigator.wakeLock.request){
+    navigator.wakeLock.request("screen").then(function(w){ gpsWakeLock=w; }).catch(function(){});
+  }
+  gpsWatch=navigator.geolocation.watchPosition(gpsPunto,function(err){
+    gpsPintar("⚠️ Sin GPS: "+(err&&err.code===1?"permiso de ubicación denegado. Actívalo para esta web en los ajustes del navegador.":"no se pudo obtener la ubicación."));
+  },{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
+  if(domicilio||poblacion){
+    var intentos=[];
+    if(domicilio) intentos.push({street:domicilio,city:poblacion,postalcode:cp});
+    if(poblacion) intentos.push({city:poblacion,postalcode:cp});
+    try{ geocodificarConIntentos(intentos).then(function(d){ gpsDestino=d; }).catch(function(){ gpsDestino=null; }); }
+    catch(e){ gpsDestino=null; }
+  }
+  gpsTimer=setInterval(function(){
+    if(gpsWatch!==null && gpsMetros>200 && Date.now()-gpsUltimoMovimiento>180000){
+      terminarViaje("parado unos minutos");
+    }
+  },15000);
+}
+$("btnGpsStart").addEventListener("click",empezarViaje);
+$("btnGpsStop").addEventListener("click",function(){ terminarViaje("terminado a mano"); });
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden && gpsWatch!==null){
+    gpsPintar("⚠️ App en segundo plano: el navegador pausa el GPS y el conteo puede quedarse corto.");
+  }
+});
+
 
 /* ---------- Firma del cliente (opcional) ---------- */
 function firmaCtx(){
