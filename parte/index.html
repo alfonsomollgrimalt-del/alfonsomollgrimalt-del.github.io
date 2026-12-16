@@ -422,6 +422,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       </div>
     </div>
     <div class="secondary">
+      <button type="button" id="btnFotos">📷 Enviar solo las fotos</button>
       <button type="button" id="btnDownload">⬇ Descargar imagen del parte</button>
       <button type="button" id="btnCopy2">Copiar texto del parte</button>
     </div>
@@ -1493,32 +1494,93 @@ function validar(){
 }
 
 /* ---------- Compartir / enviar ---------- */
+function fotoJPEG(p,i,d){
+  return new Promise(function(resolve){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1920, esc=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+        var cv=document.createElement("canvas");
+        cv.width=Math.max(1,Math.round(img.naturalWidth*esc));
+        cv.height=Math.max(1,Math.round(img.naturalHeight*esc));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        cv.toBlob(function(blob){
+          resolve(blob ? new File([blob], nombreBase(d)+"-foto-"+(i+1)+".jpg", {type:"image/jpeg"})
+                       : fotoRenombrada(p,i,d));
+        },"image/jpeg",0.85);
+      }catch(e){ resolve(fotoRenombrada(p,i,d)); }
+    };
+    img.onerror=function(){ resolve(fotoRenombrada(p,i,d)); };
+    img.src=p.url;
+  });
+}
+function fotosJPEG(d){
+  return Promise.all(photos.map(function(p,i){ return fotoJPEG(p,i,d); }));
+}
 function compartir(d, destino){
-  parteImagen(d).then(function(blob){
-    var files=[new File([blob], nombreBase(d)+".png", {type:"image/png"})];
-    photos.forEach(function(p,i){ files.push(fotoRenombrada(p,i,d)); });
+  Promise.all([parteImagen(d), fotosJPEG(d)]).then(function(res){
+    var blob=res[0], fotos=res[1];
+    var files=[new File([blob], nombreBase(d)+".png", {type:"image/png"})].concat(fotos);
     var texto=parteTexto(d);
-    if(navigator.canShare && navigator.canShare({files:files})){
-      navigator.share({files:files, title:"Parte de trabajo "+(d.num||""), text:texto})
-        .then(function(){
-          aviso(destino==="drive"
-            ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
-            : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
-          setTimeout(function(){
-            if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
-              borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
-            }
-          },400);
-        })
-        .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
-    } else if(navigator.share){
+    function ok(){
+      aviso(destino==="drive"
+        ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
+        : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
+      setTimeout(function(){
+        if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
+          borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
+        }
+      },400);
+    }
+    // Si el móvil no acepta todo junto, se prueba sin texto y luego solo las fotos,
+    // para que las fotos nunca se queden en la app sin avisar.
+    var intentos=[
+      {files:files, title:"Parte de trabajo "+(d.num||""), text:texto},
+      {files:files, title:"Parte de trabajo "+(d.num||"")},
+      {files:fotos, title:"Fotos parte "+(d.num||"")}
+    ];
+    for(var k=0;k<intentos.length;k++){
+      if(intentos[k].files.length && navigator.canShare && navigator.canShare(intentos[k])){
+        var soloFotos = (k===2);
+        navigator.share(intentos[k]).then(function(){
+          if(soloFotos) aviso("Fotos enviadas. Ahora envía el parte con «Enviar parte al grupo».", true);
+          else ok();
+        }).catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
+        return;
+      }
+    }
+    if(navigator.share){
       navigator.share({title:"Parte de trabajo", text:texto})
         .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
-      aviso("Tu móvil no deja adjuntar las fotos desde aquí: se comparte el texto. Descarga la imagen del parte y adjunta las fotos a mano.");
+      aviso("Ojo: este móvil no deja adjuntar las fotos desde aquí, solo va el texto. Usa «Enviar solo las fotos» o adjúntalas a mano.");
     } else {
       fallback(d,texto,destino);
     }
   });
+}
+function compartirSoloFotos(){
+  var d=getDatos();
+  if(!photos.length){ aviso("Todavía no hay fotos en el parte."); return; }
+  fotosJPEG(d).then(function(fotos){
+    if(navigator.canShare && navigator.canShare({files:fotos})){
+      navigator.share({files:fotos, title:"Fotos parte "+(d.num||"")})
+        .then(function(){ aviso("Fotos enviadas. Elige WhatsApp y el grupo si aún no lo has hecho.", true); })
+        .catch(function(e){ if(e && e.name!=="AbortError") descargarFotos(fotos); });
+    } else {
+      descargarFotos(fotos);
+    }
+  });
+}
+function descargarFotos(fotos){
+  fotos.forEach(function(f,i){
+    setTimeout(function(){
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(f); a.download=f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    }, i*600);
+  });
+  aviso("Fotos descargadas en tu móvil: adjúntalas en WhatsApp desde la galería.");
 }
 function fallback(d,texto,destino){
   if(destino==="drive"){
@@ -1555,6 +1617,7 @@ function copiaManual(texto,ok){
 $("btnWhatsApp").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
 $("btnShare").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
 $("btnDrive").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"drive"); });
+$("btnFotos").addEventListener("click",compartirSoloFotos);
 $("btnDownload").addEventListener("click",function(){ var d=validar(); if(d){ descargarImagen(d); aviso("Imagen del parte descargada.",true); } });
 $("btnCopy").addEventListener("click",copiarTexto);
 $("btnCopy2").addEventListener("click",copiarTexto);
