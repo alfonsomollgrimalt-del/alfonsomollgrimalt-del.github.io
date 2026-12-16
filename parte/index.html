@@ -298,7 +298,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
         </div>
         <div class="ubicacion-estado" id="ubicacionEstado" role="status" aria-live="polite"></div>
         <div class="ubicacion-estado" id="guiaEnlaceCorto" style="display:none">
-          <b>Para calcular los km con un enlace corto, en 2 toques:</b><br>
+          <b>Si el cálculo automático falla, en 2 toques:</b><br>
           1️⃣ Pulsa «Abrir en Google Maps» de abajo y, ya en Maps, toca <b>Compartir → Copiar enlace</b> (o mantén pulsado el punto y copia las coordenadas).<br>
           2️⃣ Vuelve aquí, pega ese enlace largo o las coordenadas en el campo de arriba y pulsa «Calcular km».
         </div>
@@ -1006,12 +1006,13 @@ function resolverDestinoMaps(texto){
   var consulta=d.plusCorto? d.plusCorto+", Mallorca, España" : d.texto+", Mallorca, España";
   return geocodificar({q:consulta});
 }
-var MSG_CORTO="Enlace corto de Google Maps: pulsa «Abrir en Google Maps» y se abre el punto del cliente. Para calcular los km desde aquí necesito el enlace largo o las coordenadas: ábrelo en Google Maps, comparte la ubicación y pega aquí el enlace largo. No pongo ningún destino inventado.";
+var MSG_CORTO="Enlace corto de Google Maps: pulsa «Calcular km» y la rutina de km saca el punto y calcula ida e ida y vuelta. Si falla, usa la guía de 2 toques de arriba.";
+var RUTINA_KM_URL="https://alfonsomollgrimalt-del-github-io.netlify.app/api/km";
 function refrescarUbicacion(){
   var el=$("ubicacionEstado"), t=$("ubicacionMaps").value.trim();
   var guia=$("guiaEnlaceCorto");
   var destinoPrevio=t?extraerDestinoMaps(t):null;
-  if(guia) guia.style.display=(t&&esEnlaceCortoMaps(t)&&extraerUrlMaps(t)&&!(destinoPrevio&&destinoPrevio.lat!==undefined))?"block":"none";
+  if(guia&&!guia.dataset.fallo) guia.style.display="none";
   if(guia&&guia.style.display==="block") guia.className="ubicacion-estado show";
   if(!t){ el.textContent=""; el.className="ubicacion-estado"; actualizarGoogleMaps(); return; }
   var d=extraerDestinoMaps(t);
@@ -1081,6 +1082,18 @@ function rutaKmDesdeTaller(destino){
     return Math.round(data.routes[0].distance/1000*10)/10;
   });
 }
+function calcularKmRutina(urlCorta){
+  return fetch(RUTINA_KM_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:urlCorta})})
+  .then(function(res){
+    return res.json().catch(function(){return null;}).then(function(data){
+      if(!res.ok||!data||data.ok!==true) throw new Error("rutina km");
+      var ida=parseFloat(data.kmIda), total=parseFloat(data.kmIdaVuelta);
+      if(!isFinite(ida)||ida<=0) throw new Error("rutina km");
+      if(!isFinite(total)||total<=0) total=Math.round(ida*2*10)/10;
+      return {ida:ida,total:total};
+    });
+  });
+}
 function calcularKm(){
   var ubicacion=$("ubicacionMaps").value.trim();
   var domicilio=$("domicilio").value.trim(), poblacion=$("poblacion").value.trim(), cp=$("cp").value.trim();
@@ -1092,24 +1105,38 @@ function calcularKm(){
   var btn=$("btnKm");
   btn.disabled=true; btn.textContent="Calculando km…";
   mostrarKmResultado("Buscando la ruta desde Talleres Servera hasta "+(ubicacion?"la ubicación del cliente":destinoTexto)+"…");
-  var promesaDestino;
-  if(ubicacion){
-    promesaDestino=resolverDestinoMaps(ubicacion);
+  var promesaKm;
+  var destinoPegado=ubicacion?extraerDestinoMaps(ubicacion):null;
+  var urlPegada=ubicacion?extraerUrlMaps(ubicacion):"";
+  if(ubicacion&&destinoPegado&&destinoPegado.corto&&urlPegada){
+    /* Enlace corto: la rutina en Netlify lo abre en servidor y devuelve solo los km. */
+    promesaKm=calcularKmRutina(urlPegada);
+  } else if(ubicacion){
+    promesaKm=resolverDestinoMaps(ubicacion).then(rutaKmDesdeTaller).then(function(ida){
+      return {ida:ida,total:Math.round(ida*2*10)/10};
+    });
   } else {
     var intentosDestino=[];
     if(domicilio) intentosDestino.push({street:domicilio,city:poblacion,postalcode:cp});
     if(poblacion) intentosDestino.push({city:poblacion,postalcode:cp});
     intentosDestino.push({q:destinoTexto+", Mallorca, España"});
-    promesaDestino=geocodificarConIntentos(intentosDestino);
+    promesaKm=geocodificarConIntentos(intentosDestino).then(rutaKmDesdeTaller).then(function(ida){
+      return {ida:ida,total:Math.round(ida*2*10)/10};
+    });
   }
-  promesaDestino.then(rutaKmDesdeTaller).then(function(ida){
-    $("kmIda").value=ida;
-    $("km").value=Math.round(ida*2*10)/10;
+  promesaKm.then(function(km){
+    $("kmIda").value=km.ida;
+    $("km").value=km.total;
     kmEstimado=true;
     mostrarKmResultado();
     update();
   }).catch(function(err){
-    if(err&&err.message==="enlace corto"){
+    if(err&&err.message==="rutina km"){
+      var guia=$("guiaEnlaceCorto");
+      if(guia){ guia.dataset.fallo="1"; guia.style.display="block"; guia.className="ubicacion-estado show"; }
+      mostrarKmResultado("⚠️ No he podido calcular los km con el enlace corto. Usa la guía de 2 toques de arriba, o escribe los km a mano.",true);
+      $("ubicacionMaps").focus();
+    } else if(err&&err.message==="enlace corto"){
       mostrarKmResultado("⚠️ "+MSG_CORTO,true);
       $("ubicacionMaps").focus();
     } else if(ubicacion){

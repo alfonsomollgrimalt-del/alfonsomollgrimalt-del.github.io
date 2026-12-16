@@ -1,0 +1,6 @@
+# Rutina de km del parte de Talleres Servera.
+# Netlify despliega solo la carpeta rutina-km; el resto del repo es la web.
+[build]
+  base = "rutina-km"
+  publish = "."
+  functions = "netlify/functions"
