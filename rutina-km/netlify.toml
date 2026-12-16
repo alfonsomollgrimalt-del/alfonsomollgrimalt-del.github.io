@@ -1,0 +1,5 @@
+# Rutina de km del parte de Talleres Servera (alternativa a Vercel).
+# Al importar el repositorio en Netlify, Base directory: rutina-km
+[build]
+  publish = "."
+  functions = "netlify/functions"
