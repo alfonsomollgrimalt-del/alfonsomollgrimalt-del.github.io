@@ -426,6 +426,7 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
       <button type="button" id="btnDownload">⬇ Descargar imagen del parte</button>
       <button type="button" id="btnCopy2">Copiar texto del parte</button>
     </div>
+    <p class="hint" id="envioEstado" role="status">Preparando imagen y fotos para compartir…</p>
     <div class="aviso" id="aviso" role="status"></div>
 
     <h2 style="margin-top:26px">Así quedará el parte</h2>
@@ -482,6 +483,11 @@ pre.resumen{white-space:pre-wrap;word-break:break-word;background:var(--field);b
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
 var photos = []; // {file, url}
+var envioListo = null;      // {clave, files, fotos, texto, datos} ya preparado para compartir al toque
+var envioPreparando = null; // promesa en curso
+var envioTimer = null;
+var fotosCache = {clave:"", files:null, promesa:null};
+var parteCache = {clave:"", file:null, promesa:null};
 var clienteNuevo = true;
 var firmaDataUrl = "";
 var pasoActual = "fotos";
@@ -736,6 +742,7 @@ function update(){
   renderMateriales();
   refrescarUbicacion();
   guardarBorrador();
+  programarPreparacionEnvio();
 }
 document.querySelectorAll("input,textarea").forEach(function(el){
   el.addEventListener("input",update);
@@ -1458,7 +1465,7 @@ function parteImagen(d){
       ctx.drawImage(firmaImg,padX,y,fw,fh);
       y+=fh+26;
     }
-    cv.toBlob(function(blob){ resolve(blob); },"image/png");
+    cv.toBlob(function(blob){ resolve(blob); },"image/jpeg",0.9);
   });
   });
 }
@@ -1467,10 +1474,10 @@ function nombreBase(d){
     .replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-+|-+$/g,"");
   return "parte-"+(d.num? d.num+"-":"")+s;
 }
-function fotoRenombrada(p,i,d){
+function fotoRenombrada(p,i){
   var ext=(p.file.name.split(".").pop()||"jpg").toLowerCase();
   if(ext.length>5) ext="jpg";
-  return new File([p.file], nombreBase(d)+"-foto-"+(i+1)+"."+ext, {type:p.file.type||"image/jpeg"});
+  return new File([p.file], "foto-parte-"+(i+1)+"."+ext, {type:p.file.type||"image/jpeg"});
 }
 
 /* ---------- Avisos y validación ---------- */
@@ -1494,82 +1501,141 @@ function validar(){
 }
 
 /* ---------- Compartir / enviar ---------- */
-function fotoJPEG(p,i,d){
+/* Clave: compartir con archivos exige el toque del usuario. Si al tocar aún
+   estamos convirtiendo 13 fotos, el móvil pierde el gesto y antes se caía a
+   un enlace de WhatsApp en el navegador que solo lleva texto. Por eso la
+   imagen del parte y las fotos JPG se preparan en segundo plano al escribir
+   y al llegar a la zona de envío, y al tocar se comparte al instante. */
+function fotoJPEG(p,i){
   return new Promise(function(resolve){
     var img=new Image();
     img.onload=function(){
       try{
-        var max=1920, esc=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+        var max=1600, esc=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
         var cv=document.createElement("canvas");
         cv.width=Math.max(1,Math.round(img.naturalWidth*esc));
         cv.height=Math.max(1,Math.round(img.naturalHeight*esc));
         cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
         cv.toBlob(function(blob){
-          resolve(blob ? new File([blob], nombreBase(d)+"-foto-"+(i+1)+".jpg", {type:"image/jpeg"})
-                       : fotoRenombrada(p,i,d));
-        },"image/jpeg",0.85);
-      }catch(e){ resolve(fotoRenombrada(p,i,d)); }
+          resolve(blob ? new File([blob], "foto-parte-"+(i+1)+".jpg", {type:"image/jpeg"})
+                       : fotoRenombrada(p,i));
+        },"image/jpeg",0.82);
+      }catch(e){ resolve(fotoRenombrada(p,i)); }
     };
-    img.onerror=function(){ resolve(fotoRenombrada(p,i,d)); };
+    img.onerror=function(){ resolve(fotoRenombrada(p,i)); };
     img.src=p.url;
   });
 }
-function fotosJPEG(d){
-  return Promise.all(photos.map(function(p,i){ return fotoJPEG(p,i,d); }));
+function hashTexto(t){
+  var h=5381;
+  for(var i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))>>>0;
+  return h.toString(36);
+}
+function claveEnvio(d){
+  return hashTexto(parteTexto(d)+"|"+(d.firma? hashTexto(d.firma):"")+"|"+
+    photos.map(function(p){ return p.file.name+":"+p.file.size+":"+p.file.lastModified; }).join(","));
+}
+function estadoEnvio(msg){
+  var e=$("envioEstado"); if(e) e.textContent=msg;
+}
+function prepararEnvio(){
+  var d=getDatos(), clave=claveEnvio(d);
+  if(envioListo && envioListo.clave===clave) return Promise.resolve(envioListo);
+  if(envioPreparando && envioPreparando.clave===clave) return envioPreparando.promesa;
+  estadoEnvio("Preparando imagen y fotos para compartir…");
+  var claveFotos=photos.map(function(p){ return p.file.name+":"+p.file.size+":"+p.file.lastModified; }).join(",");
+  if(!fotosCache.files || fotosCache.clave!==claveFotos){
+    if(!fotosCache.promesa || fotosCache.clave!==claveFotos){
+      fotosCache={clave:claveFotos, files:null,
+        promesa:Promise.all(photos.map(function(p,i){ return fotoJPEG(p,i); }))};
+      fotosCache.promesa.then(function(f){ if(fotosCache.clave===claveFotos) fotosCache.files=f; });
+    }
+  }
+  var claveParte=hashTexto(parteTexto(d)+"|"+(d.firma? hashTexto(d.firma):""));
+  if(!parteCache.file || parteCache.clave!==claveParte){
+    if(!parteCache.promesa || parteCache.clave!==claveParte){
+      parteCache={clave:claveParte, file:null, promesa:parteImagen(d).then(function(blob){
+        return new File([blob], nombreBase(d)+".jpg", {type:"image/jpeg"});
+      })};
+      parteCache.promesa.then(function(f){ if(parteCache.clave===claveParte) parteCache.file=f; });
+    }
+  }
+  var promesa=Promise.all([parteCache.promesa, fotosCache.promesa]).then(function(res){
+      var listo={
+        clave:clave, datos:d, texto:parteTexto(d), fotos:res[1],
+        files:[res[0]].concat(res[1])
+      };
+      if(claveEnvio(getDatos())===clave){
+        envioListo=listo;
+        estadoEnvio("✅ Listo para enviar: imagen del parte"+(listo.fotos.length? " + "+listo.fotos.length+" foto(s)":"")+" + texto. Toca «Enviar parte al grupo» y elige WhatsApp.");
+      }
+      return listo;
+    }).catch(function(){
+      estadoEnvio("No se han podido preparar las fotos. Tus fotos siguen en el borrador: prueba «Enviar solo las fotos».");
+      return null;
+    });
+  envioPreparando={clave:clave, promesa:promesa};
+  promesa.then(function(){ if(envioPreparando && envioPreparando.clave===clave) envioPreparando=null; });
+  return promesa;
+}
+function programarPreparacionEnvio(){
+  if(envioTimer) clearTimeout(envioTimer);
+  envioTimer=setTimeout(function(){ prepararEnvio(); },700);
 }
 function compartir(d, destino){
-  Promise.all([parteImagen(d), fotosJPEG(d)]).then(function(res){
-    var blob=res[0], fotos=res[1];
-    var files=[new File([blob], nombreBase(d)+".png", {type:"image/png"})].concat(fotos);
-    var texto=parteTexto(d);
-    function ok(){
-      aviso(destino==="drive"
-        ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
-        : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
-      setTimeout(function(){
-        if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
-          borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
-        }
-      },400);
-    }
-    // Si el móvil no acepta todo junto, se prueba sin texto y luego solo las fotos,
-    // para que las fotos nunca se queden en la app sin avisar.
-    var intentos=[
-      {files:files, title:"Parte de trabajo "+(d.num||""), text:texto},
-      {files:files, title:"Parte de trabajo "+(d.num||"")},
-      {files:fotos, title:"Fotos parte "+(d.num||"")}
-    ];
-    for(var k=0;k<intentos.length;k++){
-      if(intentos[k].files.length && navigator.canShare && navigator.canShare(intentos[k])){
-        var soloFotos = (k===2);
-        navigator.share(intentos[k]).then(function(){
-          if(soloFotos) aviso("Fotos enviadas. Ahora envía el parte con «Enviar parte al grupo».", true);
-          else ok();
-        }).catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
-        return;
+  var clave=claveEnvio(d);
+  if(!envioListo || envioListo.clave!==clave){
+    prepararEnvio();
+    aviso("Preparando la imagen del parte y las fotos… Cuando ponga «Listo para enviar», toca otra vez «Enviar parte al grupo». No se abre WhatsApp en el navegador.");
+    return;
+  }
+  var listo=envioListo, texto=listo.texto;
+  function ok(){
+    aviso(destino==="drive"
+      ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
+      : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
+    setTimeout(function(){
+      if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
+        borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
       }
+    },400);
+  }
+  function noSePudo(){
+    aviso("Este móvil no ha dejado compartir la imagen y las fotos juntas. Nada se ha perdido: el borrador sigue guardado. Prueba «📷 Enviar solo las fotos» y después «Copiar texto del parte».");
+  }
+  // Compartir del móvil con archivos, en el mismo toque: Android abre la
+  // app de WhatsApp. Nunca enlace web de WhatsApp (solo texto).
+  var intentos=[
+    {files:listo.files, title:"Parte de trabajo "+(d.num||""), text:texto},
+    {files:listo.files, title:"Parte de trabajo "+(d.num||"")}
+  ];
+  for(var k=0;k<intentos.length;k++){
+    if(navigator.canShare && navigator.canShare(intentos[k])){
+      navigator.share(intentos[k]).then(ok).catch(function(e){
+        if(e && e.name!=="AbortError") noSePudo();
+      });
+      return;
     }
-    if(navigator.share){
-      navigator.share({title:"Parte de trabajo", text:texto})
-        .catch(function(e){ if(e && e.name!=="AbortError") fallback(d,texto,destino); });
-      aviso("Ojo: este móvil no deja adjuntar las fotos desde aquí, solo va el texto. Usa «Enviar solo las fotos» o adjúntalas a mano.");
-    } else {
-      fallback(d,texto,destino);
-    }
-  });
+  }
+  noSePudo();
 }
 function compartirSoloFotos(){
   var d=getDatos();
   if(!photos.length){ aviso("Todavía no hay fotos en el parte."); return; }
-  fotosJPEG(d).then(function(fotos){
-    if(navigator.canShare && navigator.canShare({files:fotos})){
-      navigator.share({files:fotos, title:"Fotos parte "+(d.num||"")})
-        .then(function(){ aviso("Fotos enviadas. Elige WhatsApp y el grupo si aún no lo has hecho.", true); })
-        .catch(function(e){ if(e && e.name!=="AbortError") descargarFotos(fotos); });
-    } else {
-      descargarFotos(fotos);
-    }
-  });
+  var clave=claveEnvio(d);
+  if(!envioListo || envioListo.clave!==clave){
+    prepararEnvio();
+    aviso("Preparando las fotos… Cuando ponga «Listo para enviar», toca otra vez «Enviar solo las fotos».");
+    return;
+  }
+  var fotos=envioListo.fotos;
+  if(navigator.canShare && navigator.canShare({files:fotos})){
+    navigator.share({files:fotos, title:"Fotos parte "+(d.num||"")})
+      .then(function(){ aviso("Fotos enviadas. Elige WhatsApp y el grupo si aún no lo has hecho.", true); })
+      .catch(function(e){ if(e && e.name!=="AbortError") descargarFotos(fotos); });
+  } else {
+    descargarFotos(fotos);
+  }
 }
 function descargarFotos(fotos){
   fotos.forEach(function(f,i){
@@ -1582,19 +1648,10 @@ function descargarFotos(fotos){
   });
   aviso("Fotos descargadas en tu móvil: adjúntalas en WhatsApp desde la galería.");
 }
-function fallback(d,texto,destino){
-  if(destino==="drive"){
-    descargarImagen(d);
-    aviso("Aquí no se puede abrir Drive directamente: se ha descargado la imagen del parte. Súbela con las fotos a la carpeta «"+d.cliente+"» de Drive.");
-  } else {
-    window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
-    aviso("Se abre WhatsApp con el texto del parte: elige el grupo de empresa y adjunta las fotos.");
-  }
-}
 function descargarImagen(d){
   parteImagen(d).then(function(blob){
     var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob); a.download=nombreBase(d)+".png";
+    a.href=URL.createObjectURL(blob); a.download=nombreBase(d)+".jpg";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
   });
@@ -1613,6 +1670,11 @@ function copiaManual(texto,ok){
   try{ document.execCommand("copy"); ok(); }
   catch(e){ aviso("No se ha podido copiar. Mantén pulsado el resumen de abajo para copiarlo."); }
   ta.remove();
+}
+if(window.IntersectionObserver){
+  new IntersectionObserver(function(entradas){
+    if(entradas.some(function(e){ return e.isIntersecting; })) prepararEnvio();
+  },{rootMargin:"400px"}).observe($("envio"));
 }
 $("btnWhatsApp").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
 $("btnShare").addEventListener("click",function(){ var d=validar(); if(d) compartir(d,"whatsapp"); });
