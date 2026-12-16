@@ -488,6 +488,10 @@ var envioPreparando = null; // promesa en curso
 var envioTimer = null;
 var fotosCache = {clave:"", files:null, promesa:null};
 var parteCache = {clave:"", file:null, promesa:null};
+var envioPorPasos = null; // {clave, paso} paso 0=imagen+texto, luego lotes de fotos
+var fotosPorLotes = null; // {clave, indice}
+var TAM_LOTE_FOTOS = 5;
+var UMBRAL_TODO_JUNTO = 6; // mas fotos: por pasos, el movil rechaza muchos archivos juntos
 var clienteNuevo = true;
 var firmaDataUrl = "";
 var pasoActual = "fotos";
@@ -1538,20 +1542,34 @@ function fotoJPEG(p,i){
     var img=new Image();
     img.onload=function(){
       try{
-        var max=1600, esc=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+        // Ligera para compartir: 1280px y calidad adaptativa hasta ~450KB.
+        // Con 13 fotos a 1600px el movil rechazaba el conjunto entero.
+        var max=1280, esc=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
         var cv=document.createElement("canvas");
         cv.width=Math.max(1,Math.round(img.naturalWidth*esc));
         cv.height=Math.max(1,Math.round(img.naturalHeight*esc));
         cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-        cv.toBlob(function(blob){
-          resolve(blob ? new File([blob], "foto-parte-"+(i+1)+".jpg", {type:"image/jpeg"})
-                       : fotoRenombrada(p,i));
-        },"image/jpeg",0.82);
+        var calidades=[0.78,0.65,0.52];
+        (function intentar(k){
+          cv.toBlob(function(blob){
+            if(blob && blob.size>450000 && k<calidades.length-1){ intentar(k+1); return; }
+            resolve(blob ? new File([blob], "foto-parte-"+(i+1)+".jpg", {type:"image/jpeg"})
+                         : fotoRenombrada(p,i));
+          },"image/jpeg",calidades[k]);
+        })(0);
       }catch(e){ resolve(fotoRenombrada(p,i)); }
     };
     img.onerror=function(){ resolve(fotoRenombrada(p,i)); };
     img.src=p.url;
   });
+}
+function fotosJPEGSecuencial(){
+  // Una a una: convertir 13 a la vez agota la memoria del movil.
+  var salida=[];
+  return photos.reduce(function(cadena,p,i){
+    return cadena.then(function(){ return fotoJPEG(p,i); })
+      .then(function(f){ salida.push(f); });
+  }, Promise.resolve()).then(function(){ return salida; });
 }
 function hashTexto(t){
   var h=5381;
@@ -1570,11 +1588,11 @@ function prepararEnvio(){
   if(envioListo && envioListo.clave===clave) return Promise.resolve(envioListo);
   if(envioPreparando && envioPreparando.clave===clave) return envioPreparando.promesa;
   estadoEnvio("Preparando imagen y fotos para compartir…");
-  var claveFotos=photos.map(function(p){ return p.file.name+":"+p.file.size+":"+p.file.lastModified; }).join(",");
+  var claveFotos="ligeras1280|"+photos.map(function(p){ return p.file.name+":"+p.file.size+":"+p.file.lastModified; }).join(",");
   if(!fotosCache.files || fotosCache.clave!==claveFotos){
     if(!fotosCache.promesa || fotosCache.clave!==claveFotos){
       fotosCache={clave:claveFotos, files:null,
-        promesa:Promise.all(photos.map(function(p,i){ return fotoJPEG(p,i); }))};
+        promesa:fotosJPEGSecuencial()};
       fotosCache.promesa.then(function(f){ if(fotosCache.clave===claveFotos) fotosCache.files=f; });
     }
   }
@@ -1594,7 +1612,11 @@ function prepararEnvio(){
       };
       if(claveEnvio(getDatos())===clave){
         envioListo=listo;
-        estadoEnvio("✅ Listo para enviar: imagen del parte"+(listo.fotos.length? " + "+listo.fotos.length+" foto(s)":"")+" + texto. Toca «Enviar parte al grupo» y elige WhatsApp.");
+        if(listo.fotos.length>UMBRAL_TODO_JUNTO){
+          estadoEnvio("✅ Listo por pasos: 1º imagen del parte + texto, luego las "+listo.fotos.length+" fotos en lotes de "+TAM_LOTE_FOTOS+". Toca «Enviar parte al grupo» y elige WhatsApp en cada paso. El borrador no se borra hasta terminar.");
+        } else {
+          estadoEnvio("✅ Listo para enviar: imagen del parte"+(listo.fotos.length? " + "+listo.fotos.length+" foto(s)":"")+" + texto. Toca «Enviar parte al grupo» y elige WhatsApp.");
+        }
       }
       return listo;
     }).catch(function(){
@@ -1609,42 +1631,113 @@ function programarPreparacionEnvio(){
   if(envioTimer) clearTimeout(envioTimer);
   envioTimer=setTimeout(function(){ prepararEnvio(); },700);
 }
+function lotesDeFotos(fotos){
+  var lotes=[];
+  for(var i=0;i<fotos.length;i+=TAM_LOTE_FOTOS) lotes.push(fotos.slice(i,i+TAM_LOTE_FOTOS));
+  return lotes;
+}
+function etiquetaLote(lotes,idx,total){
+  var desde=idx*TAM_LOTE_FOTOS+1, hasta=Math.min(total,(idx+1)*TAM_LOTE_FOTOS);
+  return "fotos "+desde+"-"+hasta+" de "+total;
+}
+function actualizarBotonesEnvio(){
+  var bw=$("btnWhatsApp"), bs=$("btnShare"), bf=$("btnFotos");
+  if(envioPorPasos && envioListo && envioPorPasos.clave===envioListo.clave){
+    var lotes=lotesDeFotos(envioListo.fotos);
+    var txt = envioPorPasos.paso===0 ? "Enviar imagen + texto (paso 1)"
+      : "Enviar "+etiquetaLote(lotes,envioPorPasos.paso-1,envioListo.fotos.length);
+    if(bw) bw.textContent=txt;
+    if(bs) bs.textContent="💬 "+txt;
+  } else {
+    if(bw) bw.textContent="Enviar parte al grupo";
+    if(bs) bs.textContent="💬 Enviar parte + fotos";
+  }
+  if(fotosPorLotes && envioListo && fotosPorLotes.clave===envioListo.clave && fotosPorLotes.indice>0){
+    var lotes2=lotesDeFotos(envioListo.fotos);
+    if(bf) bf.textContent="📷 Enviar "+etiquetaLote(lotes2,fotosPorLotes.indice,envioListo.fotos.length);
+  } else if(bf) bf.textContent="📷 Enviar solo las fotos";
+}
+function intentarCompartir(datos){
+  // Devuelve promesa si el movil acepta; null si canShare dice que no.
+  if(!navigator.canShare || !navigator.share) return null;
+  var variantes=[datos];
+  if(datos.text) variantes.push({files:datos.files, title:datos.title});
+  for(var k=0;k<variantes.length;k++){
+    try{ if(navigator.canShare(variantes[k])) return navigator.share(variantes[k]); }
+    catch(e){}
+  }
+  return null;
+}
 function compartir(d, destino){
   var clave=claveEnvio(d);
   if(!envioListo || envioListo.clave!==clave){
     prepararEnvio();
-    aviso("Preparando la imagen del parte y las fotos… Cuando ponga «Listo para enviar», toca otra vez «Enviar parte al grupo». No se abre WhatsApp en el navegador.");
+    aviso("Preparando la imagen del parte y las fotos… Cuando ponga «Listo», toca otra vez «Enviar parte al grupo». No se abre WhatsApp en el navegador.");
     return;
   }
-  var listo=envioListo, texto=listo.texto;
-  function ok(){
+  var listo=envioListo, texto=listo.texto, lotes=lotesDeFotos(listo.fotos);
+  function terminado(){
+    envioPorPasos=null; actualizarBotonesEnvio();
     aviso(destino==="drive"
       ? "Listo. Si has elegido Drive, el parte y las fotos quedan en la carpeta de "+d.cliente+"."
-      : "Listo. Si has elegido WhatsApp, el parte ya está en el grupo.", true);
+      : "Listo. Parte y fotos enviados. Revisa el grupo de WhatsApp.", true);
     setTimeout(function(){
       if(confirm("Parte enviado. ¿Borrar el borrador y empezar uno nuevo?")){
         borrarBorradorCompleto().then(function(){ limpiar(); aviso("Borrador borrado. Parte nuevo en blanco.",true); });
       }
     },400);
   }
-  function noSePudo(){
-    aviso("Este móvil no ha dejado compartir la imagen y las fotos juntas. Nada se ha perdido: el borrador sigue guardado. Prueba «📷 Enviar solo las fotos» y después «Copiar texto del parte».");
+  function pasoSiguiente(){
+    envioPorPasos.paso++;
+    actualizarBotonesEnvio();
+    if(envioPorPasos.paso>lotes.length){ terminado(); return; }
+    aviso("✅ Paso hecho. Ahora toca otra vez el botón verde para enviar las "+
+      etiquetaLote(lotes,envioPorPasos.paso-1,listo.fotos.length)+
+      " y elige el mismo chat. El borrador sigue guardado.", true);
+    estadoEnvio("Quedan las "+etiquetaLote(lotes,envioPorPasos.paso-1,listo.fotos.length)+
+      " y los lotes siguientes si los hay. Toca el botón verde otra vez.");
   }
-  // Compartir del móvil con archivos, en el mismo toque: Android abre la
-  // app de WhatsApp. Nunca enlace web de WhatsApp (solo texto).
-  var intentos=[
-    {files:listo.files, title:"Parte de trabajo "+(d.num||""), text:texto},
-    {files:listo.files, title:"Parte de trabajo "+(d.num||"")}
-  ];
-  for(var k=0;k<intentos.length;k++){
-    if(navigator.canShare && navigator.canShare(intentos[k])){
-      navigator.share(intentos[k]).then(ok).catch(function(e){
-        if(e && e.name!=="AbortError") noSePudo();
+  // Pocas fotos: todo junto como el dia que salio bien.
+  if(listo.fotos.length<=UMBRAL_TODO_JUNTO && !envioPorPasos){
+    var promesa=intentarCompartir({files:listo.files, title:"Parte de trabajo "+(d.num||""), text:texto});
+    if(promesa){
+      promesa.then(terminado).catch(function(e){
+        if(e && e.name==="AbortError") return;
+        envioPorPasos={clave:clave,paso:0}; actualizarBotonesEnvio();
+        aviso("Este móvil no ha dejado compartir todo junto. Nada se ha perdido: toca otra vez el botón verde y va por pasos, primero imagen + texto y luego las fotos en lotes de "+TAM_LOTE_FOTOS+".");
       });
       return;
     }
+    envioPorPasos={clave:clave,paso:0}; actualizarBotonesEnvio();
+    aviso("Este móvil no deja compartir todo junto. Toca otra vez el botón verde: primero imagen + texto, luego las fotos en lotes de "+TAM_LOTE_FOTOS+". El borrador sigue guardado.");
+    return;
   }
-  noSePudo();
+  // Muchas fotos o reintento: por pasos, un toque por paso.
+  if(!envioPorPasos || envioPorPasos.clave!==clave) envioPorPasos={clave:clave,paso:0};
+  actualizarBotonesEnvio();
+  var datos, promesa2;
+  if(envioPorPasos.paso===0){
+    datos={files:[listo.files[0]], title:"Parte de trabajo "+(d.num||""), text:texto};
+  } else {
+    var lote=lotes[envioPorPasos.paso-1];
+    datos={files:lote, title:"Fotos parte "+(d.num||"")+" ("+etiquetaLote(lotes,envioPorPasos.paso-1,listo.fotos.length)+")"};
+  }
+  promesa2=intentarCompartir(datos);
+  if(!promesa2){
+    // Ni el lote cabe: partir a la mitad hasta que quepa.
+    if(envioPorPasos.paso>0 && datos.files.length>1){
+      TAM_LOTE_FOTOS=Math.max(1,Math.floor(datos.files.length/2));
+      aviso("Ese lote tampoco cabe en este móvil. Lo he hecho más pequeño, de "+TAM_LOTE_FOTOS+" en "+TAM_LOTE_FOTOS+": toca otra vez el botón verde. El borrador sigue guardado.");
+      actualizarBotonesEnvio();
+    } else {
+      aviso("Este móvil no deja compartir archivos desde la web. Nada se ha perdido: usa «Descargar imagen del parte» y «Copiar texto del parte», y adjunta las fotos desde la galería.");
+    }
+    return;
+  }
+  promesa2.then(pasoSiguiente).catch(function(e){
+    if(e && e.name==="AbortError") return;
+    aviso("No ha salido este paso. Nada se ha perdido: el borrador sigue guardado. Toca otra vez el botón verde para reintentarlo.");
+  });
 }
 function compartirSoloFotos(){
   var d=getDatos();
@@ -1652,17 +1745,37 @@ function compartirSoloFotos(){
   var clave=claveEnvio(d);
   if(!envioListo || envioListo.clave!==clave){
     prepararEnvio();
-    aviso("Preparando las fotos… Cuando ponga «Listo para enviar», toca otra vez «Enviar solo las fotos».");
+    aviso("Preparando las fotos… Cuando ponga «Listo», toca otra vez «Enviar solo las fotos».");
     return;
   }
-  var fotos=envioListo.fotos;
-  if(navigator.canShare && navigator.canShare({files:fotos})){
-    navigator.share({files:fotos, title:"Fotos parte "+(d.num||"")})
-      .then(function(){ aviso("Fotos enviadas. Elige WhatsApp y el grupo si aún no lo has hecho.", true); })
-      .catch(function(e){ if(e && e.name!=="AbortError") descargarFotos(fotos); });
-  } else {
-    descargarFotos(fotos);
+  var fotos=envioListo.fotos, lotes=lotesDeFotos(fotos);
+  if(!fotosPorLotes || fotosPorLotes.clave!==clave) fotosPorLotes={clave:clave,indice:0};
+  if(fotosPorLotes.indice>=lotes.length) fotosPorLotes.indice=0;
+  var idx=fotosPorLotes.indice;
+  var promesa=intentarCompartir({files:lotes[idx],
+    title:"Fotos parte "+(d.num||"")+" ("+etiquetaLote(lotes,idx,fotos.length)+")"});
+  if(!promesa){
+    if(lotes[idx].length>1){
+      TAM_LOTE_FOTOS=Math.max(1,Math.floor(lotes[idx].length/2));
+      aviso("Ese lote no cabe en este móvil. Lotes más pequeños, de "+TAM_LOTE_FOTOS+" en "+TAM_LOTE_FOTOS+": toca otra vez «Enviar solo las fotos». El borrador sigue guardado.");
+      actualizarBotonesEnvio();
+    } else descargarFotos(fotos);
+    return;
   }
+  promesa.then(function(){
+    fotosPorLotes.indice++;
+    actualizarBotonesEnvio();
+    if(fotosPorLotes.indice>=lotes.length){
+      fotosPorLotes=null; actualizarBotonesEnvio();
+      aviso("✅ Todas las fotos enviadas ("+fotos.length+"). El borrador sigue guardado por si acaso.", true);
+    } else {
+      aviso("✅ Lote enviado. Toca otra vez «Enviar solo las fotos» para las "+
+        etiquetaLote(lotes,fotosPorLotes.indice,fotos.length)+" y elige el mismo chat.", true);
+    }
+  }).catch(function(e){
+    if(e && e.name==="AbortError") return;
+    aviso("No ha salido este lote. Nada se ha perdido: toca otra vez «Enviar solo las fotos» para reintentarlo.");
+  });
 }
 function descargarFotos(fotos){
   fotos.forEach(function(f,i){
