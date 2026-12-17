@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>CREATOR · Fábrica de apps FONSISNET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f6; --surface:#ffffff; --surface2:#f4f8fa; --ink:#0c2233; --muted:#5b7183;
+  --line:#d9e5ec; --cyan:#0284c7; --cyan-soft:#e0f2fe; --lime:#65a30d; --lime-soft:#ecfccb;
+  --navy:#082f49; --amber:#b45309; --amber-soft:#fef3c7; --red:#b91c1c; --red-soft:#fee2e2;
+  --radius:18px; --shadow:0 10px 30px rgba(8,47,73,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#07141f; --surface:#0d2233; --surface2:#102a3f; --ink:#eef7fc; --muted:#a7bfd0;
+    --line:#1e3d55; --cyan:#38bdf8; --cyan-soft:#0c2f47; --lime:#a3e635; --lime-soft:#22360d;
+    --navy:#e0f2fe; --amber:#fbbf24; --amber-soft:#3a2b08; --red:#fca5a5; --red-soft:#3d1414;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.45;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 8px}
+.page{display:none}
+.page.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- Hero / headings ---------- */
+.hero{
+  background:linear-gradient(135deg,#082f49 0%,#075985 58%,#0284c7 100%);
+  color:#fff;border-radius:24px;padding:26px 22px 22px;box-shadow:var(--shadow);overflow:hidden;position:relative;
+}
+.hero::after{content:"";position:absolute;right:-46px;top:-46px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(163,230,53,.55),rgba(163,230,53,0) 68%)}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bae6fd;margin:0 0 8px;position:relative;z-index:1}
+.logo-lockup{display:flex;align-items:center;gap:16px;position:relative;z-index:1;margin-bottom:18px}
+.logo-lockup img{width:84px;height:84px;flex:0 0 auto;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.logo-word{font-size:clamp(38px,10vw,62px);line-height:.95;font-weight:900;letter-spacing:.045em;margin:0}
+.logo-word .or{color:#a3e635}
+.logo-tag{margin:6px 0 0;color:#bae6fd;font-weight:700;font-size:14.5px}
+@media(max-width:430px){.logo-lockup{gap:12px}.logo-lockup img{width:66px;height:66px;border-radius:18px}}
+.hero h2.claim{font-size:clamp(24px,5.6vw,34px);line-height:1.12;margin:0 0 10px;font-weight:900;position:relative;z-index:1}
+a.badge{text-decoration:none}
+.hero p{margin:0;color:#e0f2fe;max-width:56ch;position:relative;z-index:1}
+.hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.badge.lime{background:rgba(163,230,53,.22);border-color:rgba(163,230,53,.6)}
+h2.page-title{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:6px 0 6px;font-weight:900}
+.lead{color:var(--muted);margin:0 0 18px;max-width:62ch}
+h3.sec{font-size:20px;margin:28px 0 6px;font-weight:800}
+.sec-sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+
+/* ---------- Cards & buttons ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:680px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.big-actions{display:grid;gap:12px;margin-top:16px}
+@media(min-width:680px){.big-actions{grid-template-columns:1fr 1fr}}
+.big-action{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:0;border-radius:var(--radius);
+  padding:18px;min-height:76px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.big-action .ic{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan)}
+.big-action.lime .ic{background:var(--lime-soft);color:var(--lime)}
+.big-action strong{display:block;font-size:18px;color:var(--ink)}
+.big-action span{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);
+  background:var(--surface);border-radius:14px;padding:12px 16px;min-height:48px;font-weight:800;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#06283d}}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#fff}
+@media (prefers-color-scheme:dark){.btn.lime{color:#1a2e05}}
+.btn.danger{color:var(--red);border-color:var(--red-soft);background:var(--red-soft)}
+.btn.small{min-height:42px;padding:8px 12px;font-size:14px;border-radius:12px}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1 1 auto}
+.note{border-radius:14px;padding:13px 15px;font-size:14.5px;margin:14px 0}
+.note.info{background:var(--cyan-soft)}
+.note.warn{background:var(--amber-soft)}
+.note.ok{background:var(--lime-soft)}
+.note strong{display:block;margin-bottom:2px}
+
+/* ---------- Flow ---------- */
+.flow{display:grid;gap:0;margin-top:6px}
+.step{display:flex;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--bg);
+  display:grid;place-items:center;font-weight:900}
+@media (prefers-color-scheme:dark){.step .n{background:var(--cyan);color:#06283d}}
+.step strong{display:block}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.step .gate{color:var(--amber);font-weight:800;font-size:13px}
+
+/* ---------- Agents ---------- */
+.agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.agent .role{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.agent .avatar{width:54px;height:54px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0284c7,#65a30d);color:#fff;font-weight:900;font-size:22px;
+  border:3px solid var(--cyan-soft)}
+.agent h4{margin:0;font-size:21px;line-height:1.1}
+.agent .rol{margin:2px 0 0;color:var(--cyan);font-weight:800;font-size:13.5px;line-height:1.3}
+.agent .cientifico{margin:8px 0 0;color:var(--muted);font-size:13px;font-style:italic}
+.agent p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.perm{display:grid;gap:6px;font-size:13.5px}
+.perm div{display:flex;gap:8px;align-items:flex-start}
+.perm .yes{color:var(--lime);font-weight:900}
+.perm .no{color:var(--red);font-weight:900}
+.agent .nivel{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:4px 10px;margin-bottom:10px;background:var(--cyan-soft);color:var(--cyan)}
+.agent.especialista .nivel{background:var(--lime-soft);color:var(--lime)}
+.agents-head{grid-column:1/-1;margin:8px 0 -2px}
+.agents-head strong{font-size:17px}
+.agents-head span{display:block;color:var(--muted);font-size:13.5px;font-weight:500;margin-top:2px}
+
+/* ---------- Estructura de empresa ---------- */
+.org{display:grid;gap:10px}
+.org-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;box-shadow:var(--shadow)}
+.org-row .lvl{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 5px}
+.org-row h4{margin:0;font-size:19px;line-height:1.2}
+.org-row p{margin:5px 0 0;color:var(--muted);font-size:14.5px}
+.org-ceo{background:linear-gradient(135deg,#082f49,#075985);border:0;color:#fff}
+.org-ceo .lvl{color:#a3e635}
+.org-ceo p{color:#e0f2fe}
+.org-vigilante{border:1.5px dashed var(--amber);background:var(--amber-soft);box-shadow:none}
+.org-vigilante .lvl{color:var(--amber)}
+.org-creador{border:1.5px dashed var(--lime);background:var(--lime-soft);box-shadow:none}
+.org-creador .lvl{color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;font-weight:800;border-radius:999px;padding:5px 11px;background:var(--surface2);border:1px solid var(--line)}
+.org-ceo .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.filter-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+.filter-flow .fstep{font-weight:900;font-size:13.5px;border-radius:999px;padding:7px 12px;background:var(--cyan-soft);color:var(--cyan)}
+.filter-flow .fstep.last{background:var(--lime-soft);color:var(--lime)}
+.filter-flow .arr{color:var(--muted);font-weight:900}
+.dossier-out{width:100%;min-height:118px;margin-top:14px;background:#0a2436;color:#e0f2fe;border:0;border-radius:16px;
+  padding:15px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.6;resize:vertical;display:none}
+.dossier-out.show{display:block}
+
+/* ---------- Forms ---------- */
+form .fields{display:grid;gap:14px}
+@media(min-width:680px){form .fields{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+label.f{display:block;font-weight:800;font-size:14.5px}
+label.f .hint{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+label.f input,label.f select,label.f textarea{
+  width:100%;margin-top:7px;background:var(--surface2);border:1.5px solid var(--line);border-radius:13px;
+  padding:12px 13px;min-height:50px;font-weight:500}
+label.f textarea{min-height:92px;resize:vertical;line-height:1.45}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:3px solid var(--cyan-soft);border-color:var(--cyan)}
+.error{display:none;background:var(--red-soft);color:var(--red);border-radius:13px;padding:12px 14px;font-weight:700;margin-top:14px}
+.error.show{display:block}
+.output{margin-top:18px;display:none}
+.output.show{display:block}
+.output textarea{width:100%;min-height:340px;background:#0a2436;color:#e0f2fe;border:0;border-radius:16px;
+  padding:16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;resize:vertical}
+.output h3{margin:0 0 4px;font-size:19px}
+.output .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+
+/* ---------- Projects ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:700}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.proj h4{margin:0 0 2px;font-size:18px;overflow-wrap:anywhere}
+.proj .meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.proj .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.tag{font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--surface2);border:1px solid var(--line)}
+.tag.estado{background:var(--cyan-soft);border-color:transparent;color:var(--cyan)}
+.tag.ok{background:var(--lime-soft);border-color:transparent;color:var(--lime)}
+.empty{text-align:center;padding:34px 20px;color:var(--muted)}
+.empty .big{font-size:44px;line-height:1;margin-bottom:10px}
+.empty strong{color:var(--ink);display:block;font-size:18px;margin-bottom:4px}
+.search{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;min-height:52px;margin-bottom:14px}
+details.card summary{font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
+details.card textarea{width:100%;min-height:110px;margin-top:12px;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:13px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+
+/* ---------- Checklist ---------- */
+.progress{height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .3s ease}
+.progress-label{font-weight:800;margin:0 0 8px}
+.check-group{margin-top:22px}
+.check-group h3{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:9px}
+.check-group .g-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.check-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
+.check-item .txt{flex:1;min-width:0}
+.check-item strong{display:block;font-size:15.5px}
+.check-item p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.state-btn{flex:0 0 auto;min-height:44px;min-width:96px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface2);font-weight:800;font-size:13.5px;padding:8px 10px}
+.state-btn.hecho{background:var(--lime-soft);border-color:var(--lime);color:var(--lime)}
+.state-btn.noaplica{background:var(--surface2);color:var(--muted);text-decoration:line-through}
+
+/* ---------- Prueba piloto ---------- */
+.pilot{border:2px solid var(--lime);background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-top:16px}
+.pilot .pilot-kicker{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:0 0 6px}
+.pilot h3{font-size:clamp(22px,5.4vw,30px);line-height:1.12;margin:0 0 8px;font-weight:900}
+.pilot p{color:var(--muted);margin:0 0 12px}
+.pilot .badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pilot .badge{background:var(--lime-soft);border-color:var(--lime);color:var(--ink)}
+.pilot .badge.warnb{background:var(--amber-soft);border-color:var(--amber)}
+.pilot-checks{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+@media(min-width:680px){.pilot-checks{grid-template-columns:1fr 1fr}}
+.pilot-checks li{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:14px;font-weight:700}
+.pilot-checks .ok{color:var(--lime);font-weight:900;flex:0 0 auto}
+.pilot-team{display:grid;gap:8px;margin:14px 0}
+@media(min-width:680px){.pilot-team{grid-template-columns:1fr 1fr}}
+.pilot-team div{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px}
+.pilot-team strong{display:block}
+.pilot-team span{color:var(--muted)}
+.pilot-status{font-weight:800;background:var(--cyan-soft);border-radius:13px;padding:12px 14px;margin:14px 0 0}
+
+/* ---------- Guía y plantilla maestra ---------- */
+.learn-grid{display:grid;gap:10px;margin-top:14px}
+@media(min-width:680px){.learn-grid{grid-template-columns:1fr 1fr}.learn-grid .learn-btn:last-child{grid-column:span 2}}
+.learn-btn{display:flex;gap:13px;align-items:center;text-align:left;width:100%;border-radius:var(--radius);
+  padding:15px 16px;min-height:72px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.learn-btn .ic{flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan)}
+.learn-btn.lime .ic{background:var(--lime-soft);color:var(--lime)}
+.learn-btn strong{display:block;font-size:16.5px;color:var(--ink)}
+.learn-btn span{color:var(--muted);font-size:13.5px}
+.guide{margin:0 0 18px}
+.guide h3{margin:0 0 4px;font-size:19px}
+.guide .step{padding:10px 2px}
+.tpl-out{width:100%;min-height:320px;margin-top:14px;background:#0a2436;color:#e0f2fe;border:0;border-radius:16px;
+  padding:16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;resize:vertical}
+.tpl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+
+/* ---------- Bottom nav ---------- */
+nav.bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  box-shadow:0 -8px 24px rgba(8,47,73,.10);
+}
+nav.bottom .inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{
+  background:none;border:0;min-height:68px;padding:8px 2px 7px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;font-weight:800;line-height:1.15;
+}
+nav.bottom button svg{width:26px;height:26px;flex:0 0 auto}
+nav.bottom button.active{color:var(--cyan)}
+nav.bottom button.active svg{transform:translateY(-1px)}
+nav.bottom button .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+nav.bottom button.active .dot{background:var(--lime)}
+.toast{
+  position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--navy);color:var(--bg);font-weight:800;font-size:14.5px;
+  padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s ease;z-index:60;
+  max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.toast{background:var(--cyan);color:#06283d}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#082f49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CREATOR">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= INICIO ================= -->
+<section class="page active" id="page-inicio" aria-label="Inicio">
+  <div class="hero">
+    <div class="logo-lockup">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1IiPgogIDx0aXRsZT5DUkVBVE9SPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYnJhbmQiIHgxPSI3MCIgeTE9IjYwIiB4Mj0iNDUwIiB5Mj0iNDYwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyZDNlZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjNkNWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiMwODJmNDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUxZTMwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiByeD0iMTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iNCIvPgogIDwhLS0gUmVkIGRlIG5vZG9zLCBjb21vIGVsIGxvZ28gZGUgbGEgb2ZpY2luYSAtLT4KICA8ZyBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTExMiA0MDIgTDE3NiAzMzgiLz4KICAgIDxwYXRoIGQ9Ik00MDIgMTEyIEwzNDQgMTcwIi8+CiAgICA8cGF0aCBkPSJNNDAyIDQwMiBMMzQ0IDM0NCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjYmFlNmZkIj4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjQxMCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjEwNCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjQxMCIgcj0iMTMiIGZpbGw9IiNhM2U2MzUiLz4KICA8L2c+CiAgPCEtLSBDIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM1NiAxNTYgQTE0MiAxNDIgMCAxIDAgMzU2IDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JyYW5kKSIgc3Ryb2tlLXdpZHRoPSI2MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBTaWdubyBkZSBjcmVhciAtLT4KICA8cGF0aCBkPSJNMjQ2IDE5OHYxMTZNMTg4IDI1NmgxMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzU2IiBjeT0iMTU2IiByPSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjM1NiIgY3k9IjM1NiIgcj0iMTciIGZpbGw9IiNkOWY5OWQiLz4KPC9zdmc+Cg==" alt="Logo de CREATOR: una C en cian y lima con un signo de crear" width="84" height="84">
+      <div>
+        <h1 class="logo-word">CREAT<span class="or">OR</span></h1>
+        <p class="logo-tag">Fábrica de apps web de FONSISNET</p>
+      </div>
+    </div>
+    <h2 class="claim">Crea y actualiza apps web sin romper producción</h2>
+    <p>GitHub es la fuente de verdad. Aquí preparas el PRD, la orden de cambio y el paquete para GitHub. Separada de tu oficina y del parte de trabajo.</p>
+    <div class="badges">
+      <span class="badge lime">Alfonso CEO · 7 agentes · ADA diseña · VIRGILIO vigila · ARNAU crea agentes</span>
+      <span class="badge">Guía paso a paso dentro · Plantilla maestra v0.1</span>
+      <span class="badge">Nada irreversible sin tu sí</span>
+      <span class="badge">Máximo 5 hilos contigo</span>
+      <a class="badge" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1IiPgogIDx0aXRsZT5DUkVBVE9SPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYnJhbmQiIHgxPSI3MCIgeTE9IjYwIiB4Mj0iNDUwIiB5Mj0iNDYwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyZDNlZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjNkNWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiMwODJmNDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUxZTMwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiByeD0iMTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iNCIvPgogIDwhLS0gUmVkIGRlIG5vZG9zLCBjb21vIGVsIGxvZ28gZGUgbGEgb2ZpY2luYSAtLT4KICA8ZyBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTExMiA0MDIgTDE3NiAzMzgiLz4KICAgIDxwYXRoIGQ9Ik00MDIgMTEyIEwzNDQgMTcwIi8+CiAgICA8cGF0aCBkPSJNNDAyIDQwMiBMMzQ0IDM0NCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjYmFlNmZkIj4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjQxMCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjEwNCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjQxMCIgcj0iMTMiIGZpbGw9IiNhM2U2MzUiLz4KICA8L2c+CiAgPCEtLSBDIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM1NiAxNTYgQTE0MiAxNDIgMCAxIDAgMzU2IDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JyYW5kKSIgc3Ryb2tlLXdpZHRoPSI2MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBTaWdubyBkZSBjcmVhciAtLT4KICA8cGF0aCBkPSJNMjQ2IDE5OHYxMTZNMTg4IDI1NmgxMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzU2IiBjeT0iMTU2IiByPSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjM1NiIgY3k9IjM1NiIgcj0iMTciIGZpbGw9IiNkOWY5OWQiLz4KPC9zdmc+Cg==" download="creator-logo.svg">Descargar el logo</a>
+    </div>
+  </div>
+
+  <div class="big-actions">
+    <button class="big-action" data-go="prd" type="button">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg></span>
+      <span><strong>Crear un PRD nuevo</strong><span>De la idea al documento listo para GitHub</span></span>
+    </button>
+    <button class="big-action lime" data-go="actualizaciones" type="button">
+      <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
+      <span><strong>Actualizar una app</strong><span>Orden de cambio acotada, sin regenerar todo</span></span>
+    </button>
+  </div>
+
+  <h3 class="sec">Aprende CREATOR en 5 paradas</h3>
+  <p class="sec-sub">El recorrido completo, en orden. Toca cada parada: dentro de cada página tienes su guía paso a paso. El ejemplo para practicar es el parte de Toni, justo debajo.</p>
+  <div class="learn-grid">
+    <button class="learn-btn" data-go="inicio" type="button">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+      <span><strong>1 · Inicio — el equipo</strong><span>Tú CEO, directores, especialistas (ADA en diseño), VIRGILIO vigila y ARNAU crea agentes</span></span>
+    </button>
+    <button class="learn-btn" data-go="prd" type="button">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg></span>
+      <span><strong>2 · Crear PRD</strong><span>De la idea al documento que manda, listo para GitHub</span></span>
+    </button>
+    <button class="learn-btn" data-go="proyectos" type="button">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span><strong>3 · Proyectos</strong><span>Registrar cada app: repo, estado y cumplimiento</span></span>
+    </button>
+    <button class="learn-btn lime" data-go="actualizaciones" type="button">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
+      <span><strong>4 · Actualizar</strong><span>Un cambio acotado por orden, sin regenerar la app</span></span>
+    </button>
+    <button class="learn-btn lime" data-go="cumplimiento" type="button">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span><strong>5 · Cumplimiento</strong><span>España/UE antes de publicar: si falta algo aplicable, no sale</span></span>
+    </button>
+  </div>
+  <div class="note info">
+    <strong>Cómo practicar sin riesgo</strong>
+    Todo lo que generes aquí es un borrador copiable o descargable: nada se publica solo, nada se envía y GitHub solo cambia cuando tú subes el paquete. Practica con el ejemplo del parte de Toni y luego repite con una idea tuya.
+  </div>
+
+  <section class="pilot" aria-label="Prueba piloto con la app de partes de trabajo de Toni Servera">
+    <p class="pilot-kicker">Prueba piloto · Antes de publicar CREATOR</p>
+    <h3>Parte de trabajo de Toni Servera</h3>
+    <p>PRD real y orden de actualización ya generados abajo con los datos conocidos del parte. Es un borrador de prueba dentro de CREATOR: no se publica nada, no se toca la app real del parte, no se toca Synology y no se envía nada a Toni.</p>
+    <div class="badges">
+      <span class="badge warnb">Borrador piloto · No publicar</span>
+      <span class="badge">App real intacta</span>
+      <span class="badge">Synology intacto</span>
+      <span class="badge">Nada enviado a Toni</span>
+    </div>
+    <ul class="pilot-checks" id="piloto-checks" aria-label="Verificación del piloto"></ul>
+    <h4 style="margin:18px 0 4px;font-size:18px">Equipo asignado al piloto</h4>
+    <div class="pilot-team">
+      <div><strong>CEO · Alfonso</strong><span>Aprueba el piloto. Nada irreversible sin su sí.</span></div>
+      <div><strong>Director · Leonardo</strong><span>Coordina y reparte; no ejecuta. Dueño del PRD.</span></div>
+      <div><strong>Directora · Curie</strong><span>Revisa privacidad y permisos, solo lectura.</span></div>
+      <div><strong>Director · Gutenberg</strong><span>Registro, changelog y lecciones; no publica sin tu sí.</span></div>
+      <div><strong>Especialista · Turing</strong><span>Datos y permisos: usuario partes-trabajo mínimo, sin tocar Synology.</span></div>
+      <div><strong>Especialista · Hopper</strong><span>Interfaz: fotos primero, Maps debajo, materiales y firma.</span></div>
+      <div><strong>Especialista · Edison</strong><span>Pruebas: solo km, WhatsApp por pasos y carpeta ambigua.</span></div>
+      <div><strong>Especialista · ADA</strong><span>Diseño de apps y webs en CREATOR: propone y revisa diseño y usabilidad; no toca datos ni publica sin tu sí.</span></div>
+      <div><strong>VIRGILIO · Vigilante externo</strong><span>Solo lee y propone; audita que la ubicación nunca se comparta.</span></div>
+      <div><strong>ARNAU · Creador de agentes</strong><span>Aplica su filtro; en este piloto no crea agente nuevo sin dossier y tu sí.</span></div>
+    </div>
+    <p class="pilot-status" id="piloto-estado">Generando PRD y orden del piloto…</p>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="piloto-ver-prd">Ver PRD piloto</button>
+      <button class="btn lime" type="button" id="piloto-ver-orden">Ver orden de actualización</button>
+      <button class="btn" type="button" id="piloto-regenerar">Regenerar piloto</button>
+    </div>
+  </section>
+
+  <h3 class="sec">Plantilla maestra inicial v0.1</h3>
+  <p class="sec-sub">La primera plantilla de la fábrica, reutilizable para apps web nuevas y para actualizaciones. Cópiala o descárgala y úsala como base de cada proyecto: así ninguna app empieza de cero ni cada una va por su lado.</p>
+  <div class="card">
+    <div class="tpl-chips">
+      <span class="chip">Sin Lovable</span>
+      <span class="chip">GitHub, fuente de verdad</span>
+      <span class="chip">Arquitectura de Arnau</span>
+      <span class="chip">Cumplimiento España/UE de fábrica</span>
+      <span class="chip">Nada se publica solo</span>
+    </div>
+    <ul class="pilot-checks" id="plantilla-checks" aria-label="Verificación de la plantilla maestra"></ul>
+    <textarea class="tpl-out" id="plantilla-texto" readonly aria-label="Plantilla maestra CREATOR v0.1 en Markdown"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="plantilla-copiar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copiar plantilla</button>
+      <button class="btn" type="button" id="plantilla-descargar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Descargar .md</button>
+      <button class="btn lime" type="button" id="plantilla-usar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg>
+        Usarla en un PRD nuevo</button>
+    </div>
+    <p style="color:var(--muted);margin:12px 0 0;font-size:13.5px">«Usarla en un PRD nuevo» rellena la página Crear PRD con un ejemplo guiado para que lo adaptes. El ejemplo del parte de Toni se recupera cuando quieras con «Regenerar piloto».</p>
+  </div>
+
+  <div class="stats" aria-label="Estado en esta sesión">
+    <div class="stat"><b id="stat-proyectos">0</b><span>Proyectos</span></div>
+    <div class="stat"><b id="stat-prd">0</b><span>PRD generados</span></div>
+    <div class="stat"><b id="stat-cumple">0%</b><span>Cumplimiento</span></div>
+  </div>
+
+  <h3 class="sec">El flujo, siempre el mismo</h3>
+  <p class="sec-sub">Un solo camino, de la idea a producción. Sin atajos que rompan lo que ya funciona.</p>
+  <div class="card">
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Idea en lenguaje normal</strong><p>Qué necesita el cliente, sin tecnicismos.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>PRD versionado</strong><p>Objetivo, usuarios, datos, funciones y criterios de aceptación verificables. Ninguna app se toca sin PRD.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>Paquete para GitHub</strong><p>PRD.md + resumen JSON + reglas del repo. Esta fábrica no se conecta a GitHub: prepara el paquete y tú lo subes.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Rama <span style="font-family:'IBM Plex Mono',monospace">feat/…</span> aislada</strong><p>Los agentes trabajan en su rama. La rama principal queda protegida y nadie edita producción a mano.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Revisión y pruebas</strong><p>Tipos, lint, tests y, si hay base de datos, pruebas de permisos RLS. Si algo falla, vuelve al constructor con el error exacto.</p></div></div>
+      <div class="step"><span class="n">6</span><div><strong>Tu aprobación y publicación</strong><p class="gate">Puerta humana: sin tu sí no hay merge, ni migración, ni publicación.</p></div></div>
+    </div>
+  </div>
+
+  <h3 class="sec">Estructura de empresa</h3>
+  <p class="sec-sub">Como una empresa de verdad: tú mandas, los directores coordinan y revisan, los especialistas ejecutan. Fuera de la cadena vigila <strong>VIRGILIO</strong>, y <strong>ARNAU</strong> es el creador de agentes cuando hace falta uno nuevo.</p>
+  <div class="org">
+    <div class="org-row org-ceo">
+      <p class="lvl">Nivel 0 · CEO</p>
+      <h4>Alfonso</h4>
+      <p>Decides prioridades y das el sí. Nada irreversible —publicar, fusionar, migrar datos, enviar, borrar o gastar— se hace sin tu sí expreso.</p>
+      <div class="chips"><span class="chip">Máximo 5 hilos contigo</span><span class="chip">Tu sí manda</span></div>
+    </div>
+    <div class="org-row">
+      <p class="lvl">Nivel 1 · Directores</p>
+      <h4>Leonardo · Curie · Gutenberg</h4>
+      <p>Coordinan, revisan y preparan. <strong>El coordinador no ejecuta:</strong> Leonardo reparte el trabajo, sigue el avance y te trae el resultado; no escribe código ni toca producción.</p>
+    </div>
+    <div class="org-row">
+      <p class="lvl">Nivel 2 · Especialistas</p>
+      <h4>Turing · Hopper · ADA · Edison</h4>
+      <p>Ejecutan su oficio con permisos mínimos, siempre en rama de trabajo y con revisión antes de entregar. <strong>ADA es de CREATOR</strong>: experta en diseño de apps y webs; solo propone y revisa diseño y usabilidad, no toca datos de clientes y no publica ni envía nada sin tu sí.</p>
+    </div>
+    <div class="org-row org-vigilante">
+      <p class="lvl">Fuera de la cadena · Vigilante externo</p>
+      <h4>VIRGILIO</h4>
+      <p>No es uno de los 7 ni depende de los directores. <strong>Solo lee y propone:</strong> audita la estructura, detecta duplicidades y riesgos, y te lo cuenta a ti. No edita, no ordena y no aprueba su propia propuesta.</p>
+    </div>
+    <div class="org-row org-creador">
+      <p class="lvl">Creador de agentes</p>
+      <h4>ARNAU</h4>
+      <p>Cuando hace falta un agente nuevo, lo crea ARNAU: aplica su filtro, prepara el dossier de 4 líneas y lo deja en borrador, registrado antes de trabajar. Se activa solo con tu sí.</p>
+    </div>
+  </div>
+
+  <h3 class="sec">Reglas de la casa (arquitectura de Arnau)</h3>
+  <p class="sec-sub">Las que evitan que la fábrica se convierta en un lío de chats.</p>
+  <div class="card">
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Un asunto, un dueño</strong><p>Cada proyecto y cada tarea tienen un único responsable con nombre. Si dos mandan, nadie manda.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>Máximo 5 hilos contigo</strong><p>Hablas con la dirección, no con todo el equipo. Por dentro se organizan; a ti te llegan resultados y decisiones, no ruido.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>El coordinador no ejecuta</strong><p>Quien reparte y sigue el trabajo no lo hace también. Así nadie se revisa a sí mismo.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Nada irreversible sin tu sí</strong><p class="gate">Publicar, fusionar, migrar, enviar, borrar o gastar: primero tu sí, después la acción.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Registro antes de trabajar</strong><p>Ningún agente nuevo trabaja sin estar registrado: nombre, dueño, permisos y límites escritos antes de su primera tarea.</p></div></div>
+    </div>
+  </div>
+
+  <h3 class="sec">ARNAU, creador de agentes — solo si hace falta</h3>
+  <p class="sec-sub">La fábrica puede crecer, pero un agente nuevo es la última opción. ARNAU aplica antes su filtro, de lo más simple a lo más complejo:</p>
+  <div class="card">
+    <div class="filter-flow" aria-label="Filtro antes de crear un agente">
+      <span class="fstep">1 · Memoria</span><span class="arr">→</span>
+      <span class="fstep">2 · Script</span><span class="arr">→</span>
+      <span class="fstep">3 · Rutina</span><span class="arr">→</span>
+      <span class="fstep">4 · Skill</span><span class="arr">→</span>
+      <span class="fstep">5 · Bot</span><span class="arr">→</span>
+      <span class="fstep last">6 · Agente</span>
+    </div>
+    <p style="color:var(--muted);margin:10px 0 0;font-size:14.5px">¿Ya está en memoria? ¿Lo hace un script determinista? ¿Una rutina programada? ¿Una skill reutilizable? ¿Un bot acotado? Solo si todo eso falla, ARNAU propone un agente — con un <strong>dossier de 4 líneas</strong>, nace en <strong>borrador</strong>, se <strong>registra antes de trabajar</strong> y se activa solo con tu sí.</p>
+
+    <form id="ag-form" novalidate style="margin-top:18px">
+      <div class="fields">
+        <label class="f">Nombre propuesto *
+          <input id="ag-nombre" type="text" placeholder="Ej.: Kepler" autocomplete="off">
+        </label>
+        <label class="f">Dueño del asunto *
+          <input id="ag-dueno" type="text" placeholder="Ej.: Leonardo" autocomplete="off">
+        </label>
+        <label class="f span2">Problema que resuelve *
+          <input id="ag-problema" type="text" placeholder="Ej.: Revisar cada semana precios de la competencia" autocomplete="off">
+        </label>
+        <label class="f span2">Por qué no basta lo simple *
+          <span class="hint">Memoria, script, rutina, skill y bot: qué falla en cada uno que aplique.</span>
+          <input id="ag-porque" type="text" placeholder="Ej.: Las webs cambian de formato y hay que interpretar, no solo copiar" autocomplete="off">
+        </label>
+        <label class="f span2">Permisos mínimos y límites *
+          <input id="ag-permisos" type="text" placeholder="Ej.: Solo leer webs públicas; nunca enviar ni publicar" autocomplete="off">
+        </label>
+        <label class="f span2">Cómo se mide y cuándo se retira *
+          <input id="ag-medida" type="text" placeholder="Ej.: Informe semanal útil 4 semanas seguidas; si no, se retira" autocomplete="off">
+        </label>
+      </div>
+      <div class="error" id="ag-error" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Generar dossier (4 líneas)</button>
+        <button class="btn" type="button" id="ag-copiar" disabled>Copiar dossier</button>
+      </div>
+      <textarea class="dossier-out" id="ag-salida" readonly aria-label="Dossier del agente propuesto, en 4 líneas"></textarea>
+      <p style="color:var(--muted);margin:12px 0 0;font-size:13.5px">Esto no crea el agente todavía: ARNAU deja su dossier en borrador para registrarlo y que lo apruebes tú.</p>
+    </form>
+  </div>
+
+  <h3 class="sec">El equipo: 7 científicos</h3>
+  <p class="sec-sub">Cada uno lleva el nombre de un científico famoso del pasado, un nivel claro y un único trabajo, con permisos mínimos. ADA (Ada Lovelace) es la especialista de CREATOR en diseño de apps y webs.</p>
+  <div class="grid two" id="agents"></div>
+
+  <div class="note warn" style="margin-top:22px">
+    <strong>Lo que esta fábrica no hace</strong>
+    No se conecta a GitHub ni a ninguna base de datos, no envía mensajes y no publica nada. Prepara documentos copiables y descargables; el último paso siempre lo das tú.
+  </div>
+</section>
+
+<!-- ================= CREAR PRD ================= -->
+<section class="page" id="page-prd" aria-label="Crear PRD">
+  <h2 class="page-title">Crear PRD</h2>
+  <p class="lead">Rellena lo justo y genera el documento que manda en el proyecto. Sale en Markdown para GitHub, con su resumen JSON para los agentes.</p>
+
+  <div class="card guide" aria-label="Guía paso a paso para crear un PRD">
+    <h3>Guía paso a paso: crear un PRD</h3>
+    <p class="sec-sub">Un PRD es el documento que manda: si no está en el PRD, no se construye. Leonardo es su dueño y lo coordina; ADA revisa el diseño y la usabilidad en CREATOR; tú lo apruebas.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Nombre y dueño</strong><p>Cómo se llama la app y quién aprueba. Un asunto, un dueño: si dos mandan, nadie manda.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>Objetivo y usuario tipo</strong><p>Qué problema resuelve, para quién y en qué momento lo usa. En lenguaje normal, sin tecnicismos.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>Funciones imprescindibles, una por línea</strong><p>Solo la primera versión. Lo demás va a «Fuera de alcance» para que el proyecto no crezca solo.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Datos, cuentas, pagos e IA</strong><p>Estas respuestas activan solas el cumplimiento España/UE que toca: privacidad, accesibilidad, aviso de IA o facturación.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Diseño con ADA y criterios comprobables</strong><p>ADA propone y revisa diseño y usabilidad (páginas, botones con dibujos, orden en el móvil). Cómo sabrás que está bien: «se ve sin desborde en 360 px», «el parte solo muestra km».</p></div></div>
+      <div class="step"><span class="n">6</span><div><strong>Generar, revisar y subir tú a GitHub</strong><p class="gate">Nada se envía solo: copias o descargas PRD.md y lo subes tú al repositorio, que es la fuente de verdad.</p></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="guia-prd-ejemplo">Ver ejemplo: parte de Toni</button>
+      <button class="btn lime" type="button" id="guia-prd-plantilla">Empezar desde la plantilla</button>
+    </div>
+  </div>
+
+  <form id="prd-form" novalidate>
+    <div class="card">
+      <div class="fields">
+        <label class="f">Nombre de la app *
+          <input id="prd-nombre" type="text" placeholder="Ej.: Reservas Taller Martínez" autocomplete="off">
+        </label>
+        <label class="f">Cliente y dueño
+          <span class="hint">Un asunto, un dueño: quién aprueba.</span>
+          <input id="prd-dueno" type="text" placeholder="Ej.: Toni — aprueba Alfonso" autocomplete="off">
+        </label>
+        <label class="f">Tipo de app
+          <select id="prd-perfil">
+            <option value="Web corporativa">Web corporativa</option>
+            <option value="Landing / lista de espera">Landing / lista de espera</option>
+            <option value="Directorio">Directorio</option>
+            <option value="App interna de empresa">App interna de empresa</option>
+            <option value="App personal / finanzas">App personal / finanzas</option>
+            <option value="SaaS multi-empresa">SaaS multi-empresa</option>
+          </select>
+        </label>
+        <label class="f">Stack propuesto
+          <select id="prd-stack">
+            <option value="HTML/CSS/JS estático (una página, móvil primero)">HTML/CSS/JS estático, móvil primero</option>
+            <option value="React + Vite">React + Vite</option>
+            <option value="Next.js / TanStack Start">Next.js / TanStack Start</option>
+          </select>
+        </label>
+        <label class="f span2">Objetivo *
+          <span class="hint">Qué problema resuelve y para quién, en dos o tres frases.</span>
+          <textarea id="prd-objetivo" placeholder="Ej.: Que los clientes reserven cita desde el móvil sin llamar, y el taller vea el día de un vistazo."></textarea>
+        </label>
+        <label class="f">Usuario tipo
+          <input id="prd-usuario" type="text" placeholder="Ej.: Cliente del taller, 40-60 años, móvil" autocomplete="off">
+        </label>
+        <label class="f">¿Necesita cuentas?
+          <select id="prd-cuentas">
+            <option value="Sin cuentas">Sin cuentas</option>
+            <option value="Cuentas de usuario">Cuentas de usuario</option>
+            <option value="Multi-empresa (org_id + RLS)">Multi-empresa (org_id + RLS)</option>
+          </select>
+        </label>
+        <label class="f span2">Funciones imprescindibles
+          <span class="hint">Una por línea. Solo lo imprescindible de la primera versión.</span>
+          <textarea id="prd-funciones" placeholder="Ver huecos libres&#10;Reservar con nombre y teléfono&#10;Aviso por WhatsApp al taller"></textarea>
+        </label>
+        <label class="f span2">Datos que guarda
+          <span class="hint">Una entidad por línea: clientes, reservas, productos…</span>
+          <textarea id="prd-datos" placeholder="Clientes: nombre, teléfono&#10;Reservas: día, hora, servicio, estado"></textarea>
+        </label>
+        <label class="f">Pagos y facturación
+          <select id="prd-pagos">
+            <option value="Sin pagos">Sin pagos</option>
+            <option value="Pagos online (Stripe)">Pagos online (Stripe)</option>
+            <option value="Facturación fiscal (proveedor certificado)">Facturación fiscal (proveedor certificado)</option>
+            <option value="Pagos + facturación fiscal">Pagos + facturación fiscal</option>
+          </select>
+        </label>
+        <label class="f">¿Usa IA?
+          <select id="prd-ia">
+            <option value="Sin IA">Sin IA</option>
+            <option value="Asistente / chat con IA">Asistente / chat con IA</option>
+            <option value="Contenido generado con IA">Contenido generado con IA</option>
+          </select>
+        </label>
+        <label class="f">Backend y datos
+          <span class="hint">Queda escrito en el PRD. Aquí no se conecta nada.</span>
+          <select id="prd-backend">
+            <option value="Sin backend">Sin backend</option>
+            <option value="Supabase propio (a conectar fuera de esta fábrica)">Supabase propio (a conectar fuera)</option>
+            <option value="Otro backend (a definir)">Otro backend (a definir)</option>
+          </select>
+        </label>
+        <label class="f">Repositorio GitHub previsto
+          <input id="prd-repo" type="text" placeholder="usuario/nombre-repo" autocomplete="off">
+        </label>
+        <label class="f span2">Criterios de aceptación
+          <span class="hint">Cómo sabrás que está bien. Uno por línea, comprobable.</span>
+          <textarea id="prd-criterios" placeholder="Una reserva hecha en el móvil aparece al instante en el panel&#10;Funciona sin desborde en pantalla de 360 px"></textarea>
+        </label>
+        <label class="f span2">Fuera de alcance
+          <span class="hint">Lo que esta versión NO hace. Evita que el proyecto crezca solo.</span>
+          <textarea id="prd-fuera" placeholder="Sin app nativa. Sin pagos en la primera versión."></textarea>
+        </label>
+      </div>
+      <div class="error" id="prd-error" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Generar PRD</button>
+        <button class="btn" type="button" id="prd-limpiar">Limpiar</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="output" id="prd-output">
+    <h3>PRD listo para GitHub</h3>
+    <p class="sub">Cópialo o descárgalo como <strong>PRD.md</strong> y súbelo tú al repositorio. Nada se ha enviado.</p>
+    <textarea id="prd-texto" readonly aria-label="PRD generado en Markdown"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="prd-copiar">Copiar PRD</button>
+      <button class="btn" type="button" id="prd-descargar">Descargar PRD.md</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" id="prd-copiar-json">Copiar resumen JSON</button>
+      <button class="btn lime" type="button" id="prd-a-proyectos">Añadir a Proyectos</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section class="page" id="page-proyectos" aria-label="Proyectos">
+  <h2 class="page-title">Proyectos</h2>
+  <p class="lead">Tu registro de apps: repo, estado y cumplimiento de un vistazo. El registro vive en esta sesión; descarga una copia para guardarlo y vuelve a importarla cuando quieras.</p>
+
+  <div class="card guide" aria-label="Guía paso a paso para registrar un proyecto">
+    <h3>Guía paso a paso: registrar un proyecto</h3>
+    <p class="sec-sub">Cada app de la fábrica, registrada una sola vez. Gutenberg lleva el registro y la memoria; VIRGILIO lo audita desde fuera.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Desde el PRD o a mano</strong><p>Al generar un PRD, pulsa «Añadir a Proyectos». Para una app que ya existe, rellena el formulario de abajo.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>Nombre, dueño y repositorio</strong><p>El repo de GitHub es la fuente de verdad de esa app y la rama principal (main) queda protegida.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>Stack, backend, estado y cumplimiento</strong><p>De un vistazo sabes en qué punto está cada app y qué le falta antes de publicar.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Descarga la copia del registro</strong><p class="gate">El registro vive en esta sesión: descarga el JSON y guárdalo; al volver, impórtalo y lo recuperas entero.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Desde aquí, a actualizar</strong><p>«Preparar actualización» lleva el proyecto a la página Actualizar con sus datos ya puestos.</p></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="guia-proj-registro">Ver el registro (piloto Toni)</button>
+    </div>
+  </div>
+
+  <input class="search" id="proj-buscar" type="search" placeholder="Buscar proyecto, cliente o repo…" aria-label="Buscar proyectos">
+  <div class="grid" id="proj-lista"></div>
+
+  <h3 class="sec">Añadir proyecto</h3>
+  <form id="proj-form" novalidate>
+    <div class="card">
+      <div class="fields">
+        <label class="f">Nombre *
+          <input id="proj-nombre" type="text" placeholder="Ej.: Web Talleres Servera" autocomplete="off">
+        </label>
+        <label class="f">Cliente / dueño
+          <input id="proj-dueno" type="text" placeholder="Quién aprueba" autocomplete="off">
+        </label>
+        <label class="f">Repositorio GitHub
+          <input id="proj-repo" type="text" placeholder="usuario/nombre-repo" autocomplete="off">
+        </label>
+        <label class="f">Rama principal
+          <input id="proj-rama" type="text" value="main" autocomplete="off">
+        </label>
+        <label class="f">Stack
+          <select id="proj-stack">
+            <option>HTML/CSS/JS estático</option>
+            <option>React + Vite</option>
+            <option>Next.js / TanStack Start</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="f">Backend
+          <select id="proj-backend">
+            <option>Sin backend</option>
+            <option>Supabase propio</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="f">Estado
+          <select id="proj-estado">
+            <option>Idea</option>
+            <option>PRD listo</option>
+            <option>En construcción</option>
+            <option>En revisión</option>
+            <option>Producción</option>
+            <option>Pausado</option>
+          </select>
+        </label>
+        <label class="f">Cumplimiento
+          <select id="proj-cumple">
+            <option>Sin revisar</option>
+            <option>En revisión</option>
+            <option>Listo</option>
+          </select>
+        </label>
+      </div>
+      <div class="error" id="proj-error" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Añadir al registro</button>
+      </div>
+    </div>
+  </form>
+
+  <h3 class="sec">Copia de seguridad del registro</h3>
+  <p class="sec-sub">Descarga el registro como JSON o pega uno guardado para recuperarlo.</p>
+  <div class="btn-row" style="margin-top:0">
+    <button class="btn" type="button" id="proj-exportar">Descargar registro (JSON)</button>
+    <button class="btn" type="button" id="proj-copiar">Copiar registro</button>
+  </div>
+  <details class="card" style="margin-top:14px">
+    <summary>Importar un registro guardado</summary>
+    <textarea id="proj-import-texto" placeholder="Pega aquí el JSON de tu registro…" aria-label="JSON del registro a importar"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="proj-importar">Importar</button>
+    </div>
+    <div class="error" id="proj-import-error" role="alert"></div>
+  </details>
+</section>
+
+<!-- ================= ACTUALIZACIONES ================= -->
+<section class="page" id="page-actualizaciones" aria-label="Actualizaciones">
+  <h2 class="page-title">Actualizaciones</h2>
+  <p class="lead">Para una app que ya existe: una orden de cambio acotada, en su rama, con criterios comprobables. Nunca regenerar el proyecto entero.</p>
+
+  <div class="card guide" aria-label="Guía paso a paso para actualizar una app">
+    <h3>Guía paso a paso: actualizar una app</h3>
+    <p class="sec-sub">Actualizar es tocar poco y bien: un cambio por orden, en su rama, y producción intacta hasta tu sí.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Elige el proyecto del registro</strong><p>Se rellenan nombre, repo y rama base. Si no está registrado, escríbelo a mano y regístralo después.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>Un solo cambio, concreto</strong><p>«Añadir botón de WhatsApp en contacto», no «mejorar la web». Si hay dos cambios, dos órdenes.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>Escribe qué NO tocar</strong><p>Lo que ya funciona y no debe romperse. Es la mitad de la seguridad de la orden.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Criterios y base de datos</strong><p>Cómo se comprueba en el móvil. Si toca la base de datos, la orden exige migración con reversión y pruebas de permisos.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Generar y pegar donde toque</strong><p>La orden sale con su rama feat/… y el equipo asignado. La pegas tú en un issue de GitHub o en el hilo del agente.</p></div></div>
+      <div class="step"><span class="n">6</span><div><strong>Revisión, pruebas y tu sí</strong><p class="gate">ADA revisa el diseño si el cambio lo toca, Curie revisa, Edison prueba y Gutenberg documenta. Sin tu sí no hay merge ni publicación.</p></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="guia-upd-ejemplo">Ver orden ejemplo: parte de Toni</button>
+    </div>
+  </div>
+
+  <form id="upd-form" novalidate>
+    <div class="card">
+      <div class="fields">
+        <label class="f">Proyecto del registro
+          <select id="upd-proyecto"><option value="">— Escribirlo a mano —</option></select>
+        </label>
+        <label class="f">Nombre del proyecto *
+          <input id="upd-nombre" type="text" placeholder="Ej.: Web Talleres Servera" autocomplete="off">
+        </label>
+        <label class="f">Repositorio GitHub
+          <input id="upd-repo" type="text" placeholder="usuario/nombre-repo" autocomplete="off">
+        </label>
+        <label class="f">Rama base
+          <input id="upd-rama" type="text" value="main" autocomplete="off">
+        </label>
+        <label class="f">Tipo de cambio
+          <select id="upd-tipo">
+            <option value="feat">Nueva función</option>
+            <option value="fix">Corrección</option>
+            <option value="feat">Mejora</option>
+            <option value="style">Diseño</option>
+            <option value="feat">Datos / migración</option>
+            <option value="chore">Cumplimiento</option>
+          </select>
+        </label>
+        <label class="f">Riesgo
+          <select id="upd-riesgo">
+            <option>Bajo</option>
+            <option>Medio</option>
+            <option>Alto</option>
+          </select>
+        </label>
+        <label class="f span2">Qué hay que cambiar *
+          <span class="hint">Concreto y acotado: una mejora por orden.</span>
+          <textarea id="upd-cambio" placeholder="Ej.: Añadir botón de WhatsApp fijo en la página de contacto, con el número del taller."></textarea>
+        </label>
+        <label class="f span2">Qué NO tocar
+          <textarea id="upd-notocar" placeholder="Ej.: No tocar el formulario de estudio solar ni los precios."></textarea>
+        </label>
+        <label class="f span2">Criterios de aceptación
+          <span class="hint">Uno por línea, comprobable en el móvil.</span>
+          <textarea id="upd-criterios" placeholder="El botón se ve sin tapar contenido en 360 px&#10;Al tocarlo abre WhatsApp con el texto preparado"></textarea>
+        </label>
+        <label class="f">¿Toca la base de datos?
+          <select id="upd-bd">
+            <option value="no">No</option>
+            <option value="si">Sí, hay migración</option>
+          </select>
+        </label>
+        <label class="f">Quién aprueba
+          <input id="upd-aprueba" type="text" placeholder="Ej.: Alfonso" autocomplete="off">
+        </label>
+      </div>
+      <div class="error" id="upd-error" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Generar orden de cambio</button>
+        <button class="btn" type="button" id="upd-limpiar">Limpiar</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="output" id="upd-output">
+    <h3>Orden de cambio lista</h3>
+    <p class="sub">Pégala en el hilo del agente o en un issue de GitHub. Nada se ha enviado ni publicado.</p>
+    <textarea id="upd-texto" readonly aria-label="Orden de cambio generada"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="upd-copiar">Copiar orden</button>
+      <button class="btn" type="button" id="upd-descargar">Descargar .md</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUMPLIMIENTO ================= -->
+<section class="page" id="page-cumplimiento" aria-label="Cumplimiento">
+  <h2 class="page-title">Cumplimiento España / UE</h2>
+  <p class="lead">La puerta antes de producción: si algo aplicable falta, no se publica. Toca cada punto para marcarlo hecho o no aplicable.</p>
+
+  <div class="card guide" aria-label="Guía paso a paso de cumplimiento">
+    <h3>Guía paso a paso: pasar la puerta de cumplimiento</h3>
+    <p class="sec-sub">Curie revisa dentro de la casa y VIRGILIO, el vigilante externo, audita sin tocar nada. La plantilla ya trae estos puntos de fábrica.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><strong>Cuándo: antes de publicar, siempre</strong><p>Al crear la app y en cada actualización que toque datos, pagos, IA o interfaz.</p></div></div>
+      <div class="step"><span class="n">2</span><div><strong>Toca cada punto para marcarlo</strong><p>Pendiente → Hecho → No aplica. «No aplica» solo cuando de verdad no toca: sin IA, sin facturas, sin cookies.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>Recorre los cinco grupos</strong><p>RGPD/LSSI-CE, accesibilidad EAA, transparencia de IA, facturación VERI*FACTU y seguridad del repositorio.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Copia lo que falta</strong><p>«Copiar lo que falta» te da la lista de pendientes para pegarla en la orden de cambio o en el PRD.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>La puerta manda</strong><p class="gate">Si queda algo aplicable pendiente, no se publica. Y antes de entregar a un cliente, confirma la norma vigente en la fuente oficial.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="progress-label" id="cumple-label">0 de 0 puntos resueltos</p>
+    <div class="progress" role="progressbar" aria-label="Progreso de cumplimiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cumple-bar-wrap"><i id="cumple-bar"></i></div>
+    <div class="btn-row">
+      <button class="btn" type="button" id="cumple-copiar">Copiar lo que falta</button>
+      <button class="btn" type="button" id="cumple-reset">Reiniciar lista</button>
+    </div>
+  </div>
+
+  <div id="checklist"></div>
+
+  <div class="note info" style="margin-top:22px">
+    <strong>Antes de publicar, verifica la norma vigente</strong>
+    Esta lista recoge lo que tu plantilla debe traer de fábrica (RGPD/LSSI-CE, accesibilidad, transparencia de IA y facturación). Las fechas y sanciones cambian: confírmalas en la fuente oficial antes de entregar a un cliente.
+  </div>
+</section>
+
+<footer>CREATOR · Fábrica de apps FONSISNET · GitHub manda, tú apruebas</footer>
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom" aria-label="Páginas">
+  <div class="inner">
+    <button type="button" data-go="inicio" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      Inicio<span class="dot"></span>
+    </button>
+    <button type="button" data-go="prd">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg>
+      Crear PRD<span class="dot"></span>
+    </button>
+    <button type="button" data-go="proyectos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Proyectos<span class="dot"></span>
+    </button>
+    <button type="button" data-go="actualizaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      Actualizar<span class="dot"></span>
+    </button>
+    <button type="button" data-go="cumplimiento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      Cumplimiento<span class="dot"></span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lines(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function slug(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"cambio"}
+function hoy(){var d=new Date();return d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}
+
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+function copiar(texto,okMsg){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=texto;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast(okMsg||"Copiado")}catch(e){toast("No se pudo copiar: selecciónalo a mano")}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){toast(okMsg||"Copiado")},fallback);
+  }else fallback();
+}
+function descargar(nombre,texto){
+  var blob=new Blob([texto],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nombre;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+  toast("Descargado: "+nombre);
+}
+
+/* ---------- Navegación 5 páginas ---------- */
+var pages=["inicio","prd","proyectos","actualizaciones","cumplimiento"];
+function go(name){
+  pages.forEach(function(p){$("page-"+p).classList.toggle("active",p===name)});
+  document.querySelectorAll("nav.bottom button").forEach(function(b){
+    var on=b.getAttribute("data-go")===name;
+    b.classList.toggle("active",on);
+    if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){go(b.getAttribute("data-go"))});
+});
+
+/* ---------- Equipo de agentes ---------- */
+var AGENTS=[
+ {n:"Leonardo",nivel:"Nivel 1 · Director",grupo:"directores",cientifico:"Leonardo da Vinci (1452–1519)",rol:"Director de producto y coordinador",
+  d:"Imagina la app antes de construirla y coordina al equipo: convierte tu idea en PRD, reparte cada asunto a un único dueño y te trae el resultado. Si hace falta un agente nuevo, lo deriva a ARNAU, el creador de agentes.",
+  si:"Coordinar, escribir y versionar el PRD",no:"No ejecuta: no escribe código ni toca producción"},
+ {n:"Curie",nivel:"Nivel 1 · Directora",grupo:"directores",cientifico:"Marie Curie (1867–1934)",rol:"Directora de cumplimiento y revisión",
+  d:"Mide y comprueba con rigor dentro de la casa: audita cada PR en seguridad, accesibilidad y cumplimiento España/UE. Solo lee y señala; VIRGILIO, el vigilante externo, audita además la estructura entera.",
+  si:"Revisar y bloquear con motivos",no:"No edita archivos en silencio"},
+ {n:"Gutenberg",nivel:"Nivel 1 · Director",grupo:"directores",cientifico:"Johannes Gutenberg (c. 1400–1468)",rol:"Director de publicación y memoria",
+  d:"El de la imprenta: prepara el resumen del PR, las novedades para el cliente, el registro de agentes y las lecciones aprendidas para no repetir fallos.",
+  si:"Documentar, registrar y preparar la publicación",no:"No publica sin tu sí"},
+ {n:"Turing",nivel:"Nivel 2 · Especialista",grupo:"especialistas",cientifico:"Alan Turing (1912–1954)",rol:"Especialista de datos y permisos",
+  d:"Pone la lógica: pasa el modelo de datos a migraciones con marca de tiempo, permisos por empresa/usuario (RLS) e índices.",
+  si:"Migraciones con plan de reversión",no:"No toca producción sin tu sí"},
+ {n:"Hopper",nivel:"Nivel 2 · Especialista",grupo:"especialistas",cientifico:"Grace Hopper (1906–1992)",rol:"Especialista de interfaz",
+  d:"Traduce la máquina a lenguaje humano: construye la interfaz móvil primero, con componentes de la plantilla maestra y coherencia visual.",
+  si:"Trabajar en ramas feat/…",no:"No edita la rama principal"},
+ {n:"ADA",nivel:"Nivel 2 · Especialista",grupo:"especialistas",cientifico:"Ada Lovelace (1815–1852)",rol:"Especialista en diseño de apps y webs",
+  d:"La experta en diseño de CREATOR: propone cómo se ve y se usa cada app y web —páginas, botones con dibujos, orden, tamaños y textos claros— y revisa la usabilidad en el móvil antes de construir. Hopper construye la interfaz siguiendo su propuesta aprobada.",
+  si:"Proponer y revisar diseño y usabilidad",no:"No toca datos de clientes; no publica ni envía nada sin el sí de Alfonso"},
+ {n:"Edison",nivel:"Nivel 2 · Especialista",grupo:"especialistas",cientifico:"Thomas Edison (1847–1931)",rol:"Especialista de pruebas",
+  d:"Probar, fallar y volver a probar: tipos, lint, tests y pruebas de permisos RLS en CI. Devuelve el error exacto, no el registro entero.",
+  si:"Ejecutar pruebas y previews",no:"No aprueba su propio trabajo"}
+];
+function tarjetaAgente(a){
+  return '<article class="agent'+(a.grupo==="especialistas"?" especialista":"")+'">'+
+  '<span class="nivel">'+esc(a.nivel)+'</span>'+
+  '<div class="role"><span class="avatar" aria-hidden="true">'+esc(a.n.charAt(0))+'</span>'+
+  '<div><h4>'+esc(a.n)+'</h4><p class="rol">'+esc(a.rol)+'</p></div></div>'+
+  '<p>'+esc(a.d)+'</p><div class="perm">'+
+  '<div><span class="yes">✓</span><span>'+esc(a.si)+'</span></div>'+
+  '<div><span class="no">✕</span><span>'+esc(a.no)+'</span></div></div>'+
+  '<p class="cientifico">En honor a '+esc(a.cientifico)+'.</p></article>';
+}
+$("agents").innerHTML=
+  '<div class="agents-head"><strong>Nivel 1 · Directores</strong><span>Coordinan, revisan y preparan. El coordinador no ejecuta.</span></div>'+
+  AGENTS.filter(function(a){return a.grupo==="directores"}).map(tarjetaAgente).join("")+
+  '<div class="agents-head"><strong>Nivel 2 · Especialistas</strong><span>Ejecutan su oficio con permisos mínimos.</span></div>'+
+  AGENTS.filter(function(a){return a.grupo==="especialistas"}).map(tarjetaAgente).join("");
+
+/* ---------- Creador de agentes: dossier de 4 líneas ---------- */
+$("ag-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nombre=$("ag-nombre").value.trim(),dueno=$("ag-dueno").value.trim(),
+      problema=$("ag-problema").value.trim(),porque=$("ag-porque").value.trim(),
+      permisos=$("ag-permisos").value.trim(),medida=$("ag-medida").value.trim(),
+      err=$("ag-error");
+  if(!nombre||!dueno||!problema||!porque||!permisos||!medida){
+    err.textContent="El dossier necesita las 4 líneas completas: nombre, dueño, problema, filtro, permisos y medida.";
+    err.classList.add("show");return;
+  }
+  err.classList.remove("show");
+  var salida=$("ag-salida");
+  salida.value=[
+    "1. BORRADOR de ARNAU (creador de agentes) — "+nombre+": "+problema+" (dueño único: "+dueno+").",
+    "2. Filtro de ARNAU (memoria/script/rutina/skill/bot): no basta porque "+porque+".",
+    "3. Permisos mínimos y límites: "+permisos+". Nada irreversible sin el sí de Alfonso.",
+    "4. Medida y retiro: "+medida+". Registro antes de trabajar; se activa solo con el sí de Alfonso."
+  ].join("\n");
+  salida.classList.add("show");
+  $("ag-copiar").disabled=false;
+  toast("Dossier de ARNAU en borrador: 4 líneas listas para registrar");
+});
+$("ag-copiar").addEventListener("click",function(){copiar($("ag-salida").value,"Dossier copiado")});
+
+/* ---------- Estado de la sesión ---------- */
+var proyectos=[{
+  nombre:"Parte de trabajo · Talleres Servera (piloto CREATOR)",
+  dueno:"Alfonso (CEO) · Cliente: Toni Servera · Synology solo con permiso de Toni",
+  repo:"",rama:"main",stack:"HTML/CSS/JS estático",
+  backend:"Sin backend",estado:"En revisión",cumple:"En revisión"
+}];
+var prdGenerados=0;
+var ultimoPRD=null;
+
+function actualizarStats(){
+  $("stat-proyectos").textContent=proyectos.length;
+  $("stat-prd").textContent=prdGenerados;
+}
+
+/* ---------- Cumplimiento aplicable según PRD ---------- */
+function cumplimientoPRD(cuentas,pagos,ia){
+  var lista=[
+    "Aviso legal, política de privacidad y cookies en dos capas (RGPD / LSSI-CE)",
+    "Accesibilidad WCAG 2.1 AA mínimo, objetivo 2.2 AA (EAA): teclado, contraste, textos alternativos",
+    "Declaración pública de accesibilidad",
+    "Secretos fuera del repositorio (.env nunca en GitHub) y rama principal protegida"
+  ];
+  if(cuentas!=="Sin cuentas")lista.push("Cuentas con permisos mínimos y borrado/exportación de datos del usuario");
+  if(cuentas.indexOf("Multi-empresa")===0)lista.push("RLS en todas las tablas con org_id indexado y pruebas automáticas de aislamiento en CI");
+  if(ia!=="Sin IA")lista.push("Transparencia IA (art. 50): aviso claro de que se interactúa con IA y marcado del contenido generado");
+  if(pagos.indexOf("facturación")>-1||pagos.indexOf("Facturación")===0)lista.push("Facturación fiscal delegada en proveedor/adaptador certificado (VERI*FACTU); no emitir facturas fiscales directamente desde la pasarela de pago");
+  if(pagos.indexOf("Stripe")>-1)lista.push("Pagos con Stripe en modo prueba primero; claves solo en variables de entorno");
+  return lista;
+}
+
+/* ---------- Equipo asignado (piloto y documentos) ---------- */
+function equipoAsignadoMarkdown(){
+  return [
+    "","## Equipo asignado (estructura de empresa)","",
+    "- **CEO: Alfonso.** Aprueba prioridades y el resultado. Nada irreversible (publicar, fusionar, migrar, enviar, borrar, gastar) sin su sí expreso. Máximo 5 hilos con él.",
+    "- **Director Leonardo (coordinador):** dueño del PRD y del reparto; coordina y sigue el avance. No ejecuta: no escribe código ni toca producción.",
+    "- **Directora Curie (cumplimiento y revisión):** revisa en solo lectura privacidad, ubicación, permisos y cumplimiento España/UE; bloquea con motivos si algo no cuadra.",
+    "- **Director Gutenberg (publicación y memoria):** registro del proyecto, changelog y lecciones aprendidas. No publica nada sin el sí de Alfonso.",
+    "- **Especialista Turing (datos y permisos):** modelo de datos y permisos mínimos; en el piloto, diseño del usuario limitado partes-trabajo sin tocar Synology.",
+    "- **Especialista Hopper (interfaz):** construye la interfaz móvil primero en rama de trabajo siguiendo el diseño revisado por ADA; fotos primero, ubicación Maps debajo, materiales frecuentes y firma opcional.",
+    "- **Especialista ADA (diseño de apps y webs, en CREATOR):** propone y revisa diseño y usabilidad —páginas, botones con dibujos y orden en el móvil—; no toca datos de clientes y no publica ni envía nada sin el sí de Alfonso.",
+    "- **Especialista Edison (pruebas):** verifica solo km en el parte, WhatsApp por pasos, borrador único y que una carpeta ambigua no guarde y avise.",
+    "- **VIRGILIO (vigilante externo, fuera de la cadena):** solo lee y propone; audita la estructura y que la ubicación nunca se comparta. No edita, no ordena, no aprueba su propuesta.",
+    "- **ARNAU (creador de agentes):** aplica su filtro (memoria → script → rutina → skill → bot → agente). En este piloto no crea ningún agente nuevo; si hiciera falta, dossier de 4 líneas, borrador, registro antes de trabajar y activación solo con el sí de Alfonso."
+  ];
+}
+
+/* ---------- Crear PRD ---------- */
+function leerPRD(){
+  return {
+    nombre:$("prd-nombre").value.trim(), dueno:$("prd-dueno").value.trim(),
+    perfil:$("prd-perfil").value, stack:$("prd-stack").value,
+    objetivo:$("prd-objetivo").value.trim(), usuario:$("prd-usuario").value.trim(),
+    cuentas:$("prd-cuentas").value, funciones:lines($("prd-funciones").value),
+    datos:lines($("prd-datos").value), pagos:$("prd-pagos").value, ia:$("prd-ia").value,
+    backend:$("prd-backend").value, repo:$("prd-repo").value.trim(),
+    criterios:lines($("prd-criterios").value), fuera:$("prd-fuera").value.trim()
+  };
+}
+function prdMarkdown(p){
+  var L=[];
+  L.push("# PRD — "+p.nombre,"");
+  L.push("- Fecha: "+hoy());
+  L.push("- Dueño (aprueba): "+(p.dueno||"Alfonso"));
+  L.push("- Tipo de app: "+p.perfil);
+  L.push("- Stack propuesto: "+p.stack);
+  L.push("- Backend y datos: "+p.backend);
+  L.push("- Cuentas: "+p.cuentas);
+  L.push("- Pagos / facturación: "+p.pagos);
+  L.push("- IA: "+p.ia);
+  if(p.repo)L.push("- Repositorio GitHub (fuente de verdad): "+p.repo);
+  L.push("","## Objetivo","",p.objetivo,"");
+  if(p.usuario)L.push("## Usuario tipo","",p.usuario,"");
+  L.push("## Funciones imprescindibles (v1)","");
+  (p.funciones.length?p.funciones:["(definir antes de construir)"]).forEach(function(f){L.push("- "+f)});
+  L.push("","## Datos que guarda","");
+  (p.datos.length?p.datos:["(definir entidades y campos)"]).forEach(function(d){L.push("- "+d)});
+  L.push("","## Cumplimiento España / UE de fábrica","");
+  cumplimientoPRD(p.cuentas,p.pagos,p.ia).forEach(function(c){L.push("- [ ] "+c)});
+  L.push("","## Estructura de empresa y permisos mínimos","");
+  L.push("- **Nivel 0 · CEO: Alfonso.** Decide prioridades. Nada irreversible (publicar, fusionar, migrar, enviar, borrar, gastar) sin su sí expreso. Máximo 5 hilos con él.");
+  L.push("- **VIRGILIO, vigilante externo (fuera de la cadena):** independiente de los directores; solo lee y propone. No edita, no ordena, no aprueba su propia propuesta.");
+  L.push("- **Reglas:** un asunto, un dueño · el coordinador no ejecuta · registro antes de trabajar · todo agente nuevo nace en borrador.");
+  L.push("- **ARNAU, creador de agentes (filtro de Arnau):** memoria → script → rutina → skill → bot → solo si nada de eso basta, agente nuevo con dossier de 4 líneas, registrado antes de su primera tarea y activado solo con el sí de Alfonso.","");
+  AGENTS.forEach(function(a){L.push("- **"+a.n+"** ("+a.nivel+" · "+a.rol+", en honor a "+a.cientifico+") — "+a.si+". "+a.no+".")});
+  equipoAsignadoMarkdown().forEach(function(x){L.push(x)});
+  L.push("","## Flujo de trabajo (GitHub manda)","",
+    "1. Este PRD se versiona en el repositorio (PRD.md + prd.schema.json).",
+    "2. Reglas del repo breves en AGENTS.md (1-2 pantallas): comandos, mapa de carpetas y reglas duras.",
+    "3. Todo el trabajo en ramas feat/…; la rama principal está protegida.",
+    "4. Cada cambio entra por Pull Request con revisión, tipos, lint y tests en verde.",
+    "5. Aprobación humana obligatoria antes de mergear, migrar datos o publicar.",
+    "6. Nada se envía ni se publica solo: el último paso lo da el dueño.","");
+  L.push("## Criterios de aceptación","");
+  (p.criterios.length?p.criterios:["Funciona en móvil (360 px) sin desborde horizontal","Botones táctiles de al menos 44 px"]).forEach(function(c){L.push("- [ ] "+c)});
+  if(p.fuera)L.push("","## Fuera de alcance","",p.fuera);
+  L.push("","## Paquete para GitHub","",
+    "- PRD.md (este documento)",
+    "- prd.schema.json (resumen para los agentes)",
+    "- AGENTS.md (reglas breves del repo)",
+    "- tasks/todo.md y tasks/lessons.md (tareas y lecciones)","",
+    "> Preparado en CREATOR, la fábrica de apps de FONSISNET. Sin conexión automática: se sube a GitHub a mano, tras aprobación.");
+  return L.join("\n");
+}
+function generarPRD(conScroll){
+  var p=leerPRD(),err=$("prd-error");
+  if(!p.nombre||!p.objetivo){
+    err.textContent="Falta lo mínimo: nombre de la app y objetivo.";
+    err.classList.add("show");return false;
+  }
+  err.classList.remove("show");
+  ultimoPRD=p;prdGenerados++;actualizarStats();
+  $("prd-texto").value=prdMarkdown(p);
+  $("prd-output").classList.add("show");
+  if(conScroll)$("prd-output").scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
+}
+$("prd-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(generarPRD(true))toast("PRD generado. Revísalo antes de copiarlo.");
+});
+$("prd-copiar").addEventListener("click",function(){copiar($("prd-texto").value,"PRD copiado")});
+$("prd-descargar").addEventListener("click",function(){
+  descargar("PRD-"+slug(ultimoPRD?ultimoPRD.nombre:"app")+".md",$("prd-texto").value);
+});
+$("prd-copiar-json").addEventListener("click",function(){
+  if(!ultimoPRD)return;
+  var p=ultimoPRD;
+  copiar(JSON.stringify({
+    nombre:p.nombre,dueno:p.dueno||"Alfonso",perfil:p.perfil,stack:p.stack,objetivo:p.objetivo,
+    usuario:p.usuario,cuentas:p.cuentas,funciones:p.funciones,datos:p.datos,pagos:p.pagos,ia:p.ia,
+    backend:p.backend,repo:p.repo,criterios:p.criterios,fuera_de_alcance:p.fuera,
+    cumplimiento:cumplimientoPRD(p.cuentas,p.pagos,p.ia),
+    estructura:{ceo:"Alfonso (Nivel 0)",directores:["Leonardo","Curie","Gutenberg"],
+      especialistas:["Turing","Hopper","ADA","Edison"],
+      vigilante_externo:"VIRGILIO — independiente, fuera de la cadena: solo lee y propone",
+      creador_de_agentes:"ARNAU — aplica el filtro, dossier de 4 líneas, borrador y registro antes de trabajar"},
+    reglas:["GitHub es la fuente de verdad","Ramas feat/… y rama principal protegida",
+      "Un asunto, un dueño","Máximo 5 hilos con Alfonso","El coordinador no ejecuta",
+      "Nada irreversible sin el sí de Alfonso","Registro antes de trabajar; agente nuevo nace en borrador",
+      "ARNAU, creador de agentes, aplica su filtro antes de crear un agente: memoria, script, rutina, skill, bot; dossier de 4 líneas",
+      "Nada se envía ni se publica solo"]
+  },null,2),"Resumen JSON copiado");
+});
+$("prd-limpiar").addEventListener("click",function(){
+  $("prd-form").reset();$("prd-output").classList.remove("show");$("prd-error").classList.remove("show");
+});
+$("prd-a-proyectos").addEventListener("click",function(){
+  if(!ultimoPRD)return;
+  proyectos.unshift({
+    nombre:ultimoPRD.nombre,dueno:ultimoPRD.dueno,repo:ultimoPRD.repo,rama:"main",
+    stack:ultimoPRD.stack.split(" (")[0],backend:ultimoPRD.backend.split(" (")[0],
+    estado:"PRD listo",cumple:"Sin revisar"
+  });
+  renderProyectos();go("proyectos");toast("Añadido a Proyectos");
+});
+
+/* ---------- Proyectos ---------- */
+function renderProyectos(){
+  actualizarStats();
+  var q=($("proj-buscar").value||"").toLowerCase();
+  var lista=proyectos.map(function(p,i){return{p:p,i:i}}).filter(function(x){
+    return !q||(x.p.nombre+" "+x.p.dueno+" "+x.p.repo).toLowerCase().indexOf(q)>-1;
+  });
+  var box=$("proj-lista");
+  if(!proyectos.length){
+    box.innerHTML='<div class="card empty"><div class="big">🗂️</div><strong>Aún no hay proyectos en esta sesión</strong>'+
+      'Añade el primero abajo, genera un PRD y pulsa «Añadir a Proyectos», o importa un registro guardado.</div>';
+  }else if(!lista.length){
+    box.innerHTML='<div class="card empty"><strong>Sin resultados para esa búsqueda</strong>Prueba con otro nombre o repo.</div>';
+  }else{
+    box.innerHTML=lista.map(function(x){
+      var p=x.p;
+      return '<article class="proj"><h4>'+esc(p.nombre)+'</h4>'+
+      '<div class="meta">'+esc([p.dueno,p.repo?("GitHub: "+p.repo):"",p.rama?("rama "+p.rama):""].filter(Boolean).join(" · "))+'</div>'+
+      '<div class="tags"><span class="tag estado">'+esc(p.estado)+'</span>'+
+      '<span class="tag'+(p.cumple==="Listo"?" ok":"")+'">Cumplimiento: '+esc(p.cumple)+'</span>'+
+      '<span class="tag">'+esc(p.stack)+'</span><span class="tag">'+esc(p.backend)+'</span></div>'+
+      '<div class="btn-row"><button class="btn small" type="button" data-upd="'+x.i+'">Preparar actualización</button>'+
+      '<button class="btn small danger" type="button" data-del="'+x.i+'">Quitar</button></div></article>';
+    }).join("");
+  }
+  box.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      proyectos.splice(Number(b.getAttribute("data-del")),1);renderProyectos();toast("Proyecto quitado del registro");
+    });
+  });
+  box.querySelectorAll("[data-upd]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=proyectos[Number(b.getAttribute("data-upd"))];
+      rellenarActualizacion(p);go("actualizaciones");
+    });
+  });
+  var sel=$("upd-proyecto"),prev=sel.value;
+  sel.innerHTML='<option value="">— Escribirlo a mano —</option>'+proyectos.map(function(p,i){
+    return '<option value="'+i+'">'+esc(p.nombre)+'</option>';
+  }).join("");
+  if(prev!==""&&proyectos[Number(prev)])sel.value=prev;
+}
+$("proj-buscar").addEventListener("input",renderProyectos);
+$("proj-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nombre=$("proj-nombre").value.trim(),err=$("proj-error");
+  if(!nombre){err.textContent="Ponle un nombre al proyecto.";err.classList.add("show");return}
+  err.classList.remove("show");
+  proyectos.unshift({
+    nombre:nombre,dueno:$("proj-dueno").value.trim(),repo:$("proj-repo").value.trim(),
+    rama:$("proj-rama").value.trim()||"main",stack:$("proj-stack").value,backend:$("proj-backend").value,
+    estado:$("proj-estado").value,cumple:$("proj-cumple").value
+  });
+  e.target.reset();$("proj-rama").value="main";
+  renderProyectos();toast("Proyecto añadido");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function registroJSON(){return JSON.stringify({fabrica:"CREATOR",exportado:new Date().toISOString(),proyectos:proyectos},null,2)}
+$("proj-exportar").addEventListener("click",function(){descargar("registro-proyectos-creator.json",registroJSON())});
+$("proj-copiar").addEventListener("click",function(){copiar(registroJSON(),"Registro copiado")});
+$("proj-importar").addEventListener("click",function(){
+  var err=$("proj-import-error");
+  try{
+    var data=JSON.parse($("proj-import-texto").value);
+    var arr=Array.isArray(data)?data:data.proyectos;
+    if(!Array.isArray(arr))throw new Error("formato");
+    proyectos=arr.filter(function(p){return p&&p.nombre}).map(function(p){
+      return{nombre:String(p.nombre),dueno:String(p.dueno||""),repo:String(p.repo||""),rama:String(p.rama||"main"),
+        stack:String(p.stack||"HTML/CSS/JS estático"),backend:String(p.backend||"Sin backend"),
+        estado:String(p.estado||"Idea"),cumple:String(p.cumple||"Sin revisar")};
+    });
+    err.classList.remove("show");renderProyectos();toast("Registro importado: "+proyectos.length+" proyecto(s)");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(e){
+    err.textContent="Ese texto no es un registro válido. Pega el JSON tal cual se descargó.";
+    err.classList.add("show");
+  }
+});
+
+/* ---------- Actualizaciones ---------- */
+function rellenarActualizacion(p){
+  $("upd-nombre").value=p.nombre;$("upd-repo").value=p.repo||"";$("upd-rama").value=p.rama||"main";
+}
+$("upd-proyecto").addEventListener("change",function(){
+  if(this.value!==""&&proyectos[Number(this.value)])rellenarActualizacion(proyectos[Number(this.value)]);
+});
+var ultimaOrden="";
+function generarOrden(conScroll){
+  var nombre=$("upd-nombre").value.trim(),cambio=$("upd-cambio").value.trim(),err=$("upd-error");
+  if(!nombre||!cambio){
+    err.textContent="Falta lo mínimo: nombre del proyecto y qué hay que cambiar.";
+    err.classList.add("show");return false;
+  }
+  err.classList.remove("show");
+  var tipoSel=$("upd-tipo"),prefijo=tipoSel.value,tipoTxt=tipoSel.options[tipoSel.selectedIndex].text;
+  var rama=prefijo+"/"+slug(cambio.split("\n")[0]);
+  var bd=$("upd-bd").value==="si";
+  var criterios=lines($("upd-criterios").value);
+  var L=[];
+  L.push("# Orden de cambio — "+nombre,"");
+  L.push("- Fecha: "+hoy());
+  L.push("- Tipo: "+tipoTxt+" · Riesgo: "+$("upd-riesgo").value);
+  if($("upd-repo").value.trim())L.push("- Repositorio GitHub: "+$("upd-repo").value.trim());
+  L.push("- Rama base: "+($("upd-rama").value.trim()||"main")+" (protegida, no editar directamente)");
+  L.push("- Rama de trabajo: `"+rama+"`");
+  L.push("- Aprueba: "+($("upd-aprueba").value.trim()||"Alfonso"));
+  L.push("- Dueño único del asunto: el especialista asignado por Leonardo (coordinador: reparte y sigue, no ejecuta).");
+  L.push("","## Qué hay que cambiar","",cambio);
+  if($("upd-notocar").value.trim())L.push("","## Qué NO tocar","",$("upd-notocar").value.trim());
+  L.push("","## Cómo se hace","");
+  L.push("1. Leer el PRD y AGENTS.md del repo antes de tocar nada.");
+  L.push("2. Trabajar solo en la rama `"+rama+"`. Cambio acotado: no regenerar el proyecto.");
+  if(bd){
+    L.push("3. Migración SQL con marca de tiempo en supabase/migrations/, con RLS por org_id/user_id, índices en columnas de filtro y plan de reversión (rollback) escrito.");
+    L.push("4. Pruebas automáticas de aislamiento RLS en CI antes de pedir revisión.");
+  }else{
+    L.push("3. Sin cambios de base de datos en esta orden.");
+  }
+  L.push((bd?5:4)+". Tipos, lint y tests en verde; revisión de seguridad, accesibilidad y cumplimiento (solo lectura).");
+  L.push((bd?6:5)+". Pull Request con resumen claro y captura en móvil si cambia la interfaz.");
+  L.push("","## Criterios de aceptación","");
+  (criterios.length?criterios:["El cambio se ve y funciona en móvil (360 px) sin desborde","Lo que ya funcionaba sigue funcionando"]).forEach(function(c){L.push("- [ ] "+c)});
+  equipoAsignadoMarkdown().forEach(function(x){L.push(x)});
+  L.push("","## Puerta humana y reversión","",
+    "- Nada irreversible sin el sí de Alfonso: sin su sí no hay merge"+(bd?", ni migración":"")+", ni publicación, ni envío, ni borrado.",
+    "- Si algo sale mal: revertir el PR / volver al commit anterior"+(bd?" y aplicar el rollback de la migración":"")+".",
+    "- Al cerrar: actualizar tasks/todo.md y anotar la lección en tasks/lessons.md.","",
+    "> Preparado en CREATOR, la fábrica de apps de FONSISNET. Nada se ha enviado ni publicado: esta orden se pega a mano donde toque.");
+  ultimaOrden=L.join("\n");
+  $("upd-texto").value=ultimaOrden;
+  $("upd-output").classList.add("show");
+  if(conScroll)$("upd-output").scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
+}
+$("upd-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(generarOrden(true))toast("Orden de cambio generada");
+});
+$("upd-copiar").addEventListener("click",function(){copiar($("upd-texto").value,"Orden copiada")});
+$("upd-descargar").addEventListener("click",function(){
+  descargar("orden-cambio-"+slug($("upd-nombre").value)+".md",$("upd-texto").value);
+});
+$("upd-limpiar").addEventListener("click",function(){
+  $("upd-form").reset();$("upd-rama").value="main";
+  $("upd-output").classList.remove("show");$("upd-error").classList.remove("show");
+});
+
+/* ---------- Cumplimiento ---------- */
+var CHECKLIST=[
+ {g:"RGPD · LOPDGDD · LSSI-CE",sub:"Datos personales y presencia legal en España.",items:[
+   ["Aviso legal completo","Titular, NIF, dirección y contacto visibles. Sin él, sanción LSSI-CE de hasta 150.000 €."],
+   ["Política de privacidad clara","Qué datos, para qué, base legal, plazos y derechos de la persona."],
+   ["Cookies en dos capas","Aceptar, rechazar y configurar igual de accesibles. Sin muros de cookies; validez máxima 24 meses."],
+   ["Datos mínimos y con permiso","Solo los datos necesarios, con consentimiento cuando toque y forma de borrarlos/exportarlos."],
+   ["Encargados de tratamiento","Contratos con quien trate datos por ti (hosting, correo, analítica)."]
+ ]},
+ {g:"Accesibilidad (EAA)",sub:"Obligatoria para webs y apps dirigidas a consumidores en la UE.",items:[
+   ["WCAG 2.1 AA mínimo, objetivo 2.2 AA","Contraste, textos alternativos y orden de lectura correctos."],
+   ["Todo usable con teclado","Foco visible y sin trampas de foco."],
+   ["Botones táctiles grandes","Al menos 44 px y texto legible en el móvil, sin desborde horizontal."],
+   ["Declaración de accesibilidad","Página pública con estado de conformidad y contacto."]
+ ]},
+ {g:"Transparencia de IA (art. 50)",sub:"Solo si la app usa IA de cara al usuario.",items:[
+   ["Aviso de que es IA","La persona sabe que interactúa con un sistema de IA, sin engaños."],
+   ["Contenido generado marcado","Marcado legible por máquina del contenido creado o manipulado con IA."]
+ ]},
+ {g:"Facturación (VERI*FACTU)",sub:"Solo si la app emite facturas.",items:[
+   ["Proveedor certificado","Delegar la emisión fiscal en un proveedor/adaptador certificado con declaración responsable."],
+   ["No facturar desde la pasarela","La pasarela de pago cobra; la factura fiscal la emite el sistema certificado."],
+   ["Registros inalterables","Encadenado con hash, QR verificable y rectificativas en vez de borrados, si aplica."]
+ ]},
+ {g:"Seguridad del repositorio",sub:"GitHub como fuente de verdad, sin sustos.",items:[
+   ["Secretos fuera del repo","Claves solo en variables de entorno; .env nunca se sube a GitHub."],
+   ["Rama principal protegida","Todo entra por Pull Request con revisión humana."],
+   ["RLS probado en CI","Permisos por org_id/user_id con índices y pruebas de aislamiento tras cada migración."],
+   ["Copia y reversión","Backups activos y plan de rollback escrito antes de publicar."]
+ ]}
+];
+var estados=[]; // 0 pendiente, 1 hecho, 2 no aplica
+CHECKLIST.forEach(function(gr){gr.items.forEach(function(){estados.push(0)})});
+
+function renderChecklist(){
+  var idx=0,html="";
+  CHECKLIST.forEach(function(gr){
+    html+='<div class="check-group"><h3>'+esc(gr.g)+'</h3><p class="g-sub">'+esc(gr.sub)+'</p>';
+    gr.items.forEach(function(it){
+      var st=estados[idx];
+      var label=st===1?"✓ Hecho":st===2?"No aplica":"Pendiente";
+      var cls=st===1?" hecho":st===2?" noaplica":"";
+      html+='<div class="check-item"><div class="txt"><strong>'+esc(it[0])+'</strong><p>'+esc(it[1])+'</p></div>'+
+        '<button type="button" class="state-btn'+cls+'" data-check="'+idx+'" aria-label="Marcar: '+esc(it[0])+'">'+label+'</button></div>';
+      idx++;
+    });
+    html+='</div>';
+  });
+  $("checklist").innerHTML=html;
+  $("checklist").querySelectorAll("[data-check]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=Number(b.getAttribute("data-check"));
+      estados[i]=(estados[i]+1)%3;
+      renderChecklist();
+    });
+  });
+  var resueltos=estados.filter(function(s){return s!==0}).length;
+  var pct=estados.length?Math.round(resueltos/estados.length*100):0;
+  $("cumple-label").textContent=resueltos+" de "+estados.length+" puntos resueltos ("+pct+"%)";
+  $("cumple-bar").style.width=pct+"%";
+  $("cumple-bar-wrap").setAttribute("aria-valuenow",pct);
+  $("stat-cumple").textContent=pct+"%";
+}
+$("cumple-copiar").addEventListener("click",function(){
+  var idx=0,faltan=[];
+  CHECKLIST.forEach(function(gr){
+    gr.items.forEach(function(it){
+      if(estados[idx]===0)faltan.push("- [ ] ("+gr.g+") "+it[0]);
+      idx++;
+    });
+  });
+  copiar(faltan.length?("Cumplimiento pendiente — CREATOR ("+hoy()+")\n\n"+faltan.join("\n"))
+    :"Cumplimiento resuelto: no queda nada pendiente en la lista.",
+    faltan.length?"Lista de pendientes copiada":"Nada pendiente: copiado");
+});
+$("cumple-reset").addEventListener("click",function(){
+  estados=estados.map(function(){return 0});renderChecklist();toast("Lista reiniciada");
+});
+
+/* ---------- Plantilla maestra inicial v0.1 ---------- */
+var PLANTILLA_MAESTRA=[
+"# Plantilla maestra CREATOR v0.1 — apps web y actualizaciones",
+"",
+"> Plantilla inicial reutilizable de la fábrica FONSISNET. Sirve para una app web nueva y para actualizar una que ya existe.",
+"> Sin Lovable. GitHub es la fuente de verdad. Nada se publica solo: la puerta humana es Alfonso, el CEO.",
+"",
+"## 1. Cuándo se usa",
+"",
+"- **App nueva:** copiar esta estructura, escribir el PRD en CREATOR (página Crear PRD), registrar el proyecto y construir en rama feat/…",
+"- **Actualización:** no regenerar la app. Una orden de cambio acotada por mejora (página Actualizar), en su rama, con criterios comprobables.",
+"",
+"## 2. Estructura mínima del repositorio",
+"",
+"```",
+"nombre-app/",
+"  PRD.md              <- el documento que manda (versionado)",
+"  prd.schema.json     <- resumen del PRD para los agentes",
+"  AGENTS.md           <- reglas breves del repo (1-2 pantallas)",
+"  README.md           <- qué es, cómo se arranca, cómo se publica",
+"  index.html          <- o src/ si es React/Vite/Next",
+"  assets/             <- logo, imágenes propias",
+"  tasks/todo.md       <- tareas vivas",
+"  tasks/lessons.md    <- lecciones: errores que no se repiten",
+"  docs/cumplimiento.md<- estado España/UE de esta app",
+"  supabase/migrations/<- solo si hay base de datos",
+"```",
+"",
+"## 3. AGENTS.md breve (plantilla)",
+"",
+"- Comandos: instalar, arrancar, lint, test único.",
+"- Mapa de carpetas en 5 líneas.",
+"- Reglas duras: rama principal protegida; todo en ramas feat/…; secretos solo en variables de entorno, .env nunca en GitHub; móvil primero, sin desborde en 360 px; botones táctiles de 44 px o más.",
+"- Nada irreversible sin el sí de Alfonso: publicar, fusionar, migrar, enviar, borrar o gastar.",
+"",
+"## 4. PRD mínimo (antes de tocar código)",
+"",
+"- Objetivo y usuario tipo, en lenguaje normal.",
+"- Funciones imprescindibles de la v1, una por línea.",
+"- Datos que guarda y si hay cuentas, pagos o IA.",
+"- Fuera de alcance: lo que esta versión NO hace.",
+"- Criterios de aceptación comprobables en el móvil.",
+"- Cumplimiento España / UE aplicable (ver punto 8).",
+"",
+"## 5. Flujo GitHub (sin Lovable)",
+"",
+"1. PRD versionado en el repo. Ninguna app se toca sin PRD.",
+"2. Trabajo solo en ramas feat/…; la rama principal está protegida.",
+"3. Cada cambio entra por Pull Request con revisión, tipos, lint y tests en verde.",
+"4. Si hay base de datos: migración con marca de tiempo, permisos RLS por org_id/user_id, índices y plan de reversión; pruebas de aislamiento en CI.",
+"5. Aprobación humana obligatoria antes de mergear, migrar o publicar.",
+"6. Si algo sale mal: revertir el PR y volver al commit anterior.",
+"",
+"## 6. Actualización acotada (delta)",
+"",
+"- Qué hay que cambiar: un solo cambio, concreto.",
+"- Qué NO tocar: lo que ya funciona.",
+"- Riesgo (bajo/medio/alto) y si toca la base de datos.",
+"- Criterios de aceptación y quién aprueba.",
+"- Al cerrar: changelog para el cliente y lección en tasks/lessons.md.",
+"",
+"## 7. Equipo y arquitectura de Arnau",
+"",
+"- **Nivel 0 · CEO: Alfonso.** Prioridades y el sí final. Máximo 5 hilos con él.",
+"- **Nivel 1 · Directores: Leonardo** (producto y coordinación; coordina, no ejecuta), **Curie** (cumplimiento y revisión, solo lectura), **Gutenberg** (publicación, registro y memoria; no publica sin tu sí).",
+"- **Nivel 2 · Especialistas: Turing** (datos y permisos), **Hopper** (interfaz, solo en rama de trabajo), **ADA** (diseño de apps y webs en CREATOR: solo propone y revisa diseño y usabilidad; no toca datos de clientes, no publica ni envía nada sin el sí de Alfonso), **Edison** (pruebas; no aprueba su propio trabajo).",
+"- **VIRGILIO, vigilante externo** fuera de la cadena: solo lee y propone; no edita, no ordena, no aprueba su propuesta.",
+"- **ARNAU, creador de agentes:** solo si hace falta uno nuevo. Filtro de Arnau: memoria, script, rutina, skill, bot y solo entonces agente, con dossier de 4 líneas, nace en borrador y se registra antes de trabajar.",
+"- Reglas: un asunto, un dueño · el coordinador no ejecuta · registro antes de trabajar · permisos mínimos.",
+"",
+"## 8. Cumplimiento España / UE de fábrica",
+"",
+"- [ ] Aviso legal, privacidad y cookies en dos capas (RGPD / LSSI-CE); datos mínimos y forma de borrarlos/exportarlos.",
+"- [ ] Accesibilidad WCAG 2.1 AA mínimo, objetivo 2.2 AA (EAA): teclado, contraste, textos alternativos y declaración pública.",
+"- [ ] Si hay IA: aviso claro de que se interactúa con IA y marcado del contenido generado (art. 50).",
+"- [ ] Si hay facturas: emisión fiscal delegada en proveedor certificado (VERI*FACTU); la pasarela de pago solo cobra.",
+"- [ ] Secretos fuera del repo, rama principal protegida, copias de seguridad y reversión escrita.",
+"- [ ] Antes de entregar a un cliente, confirmar la norma vigente en la fuente oficial.",
+"",
+"## 9. Ejemplo de aprendizaje: el parte de Toni",
+"",
+"La primera app pasada por esta plantilla es el parte de trabajo de Talleres Servera. Lecciones que ya forman parte de la plantilla:",
+"",
+"- El orden de la pantalla manda: 1 Fotos, 2 Ubicación, 3 Cliente, 4 Trabajo.",
+"- Dato sensible que nunca se comparte: la ubicación de Maps solo sirve para llegar y calcular km; en el parte enviado solo km.",
+"- Con muchas fotos, envío por pasos (tandas de cinco) y borrador único hasta comprobar el envío.",
+"- Permiso antes que conexión: Synology FOTOS CLIENTES solo con el sí de Toni y usuario limitado partes-trabajo; si la carpeta es ambigua, no guardar y avisar.",
+"- En CREATOR puedes ver su PRD y su orden de actualización ya generados como ejemplo, sin tocar la app real.",
+"",
+"## 10. Lista de arranque de un proyecto nuevo",
+"",
+"- [ ] Crear el repositorio en GitHub con esta estructura (lo crea Alfonso; la fábrica no se conecta sola).",
+"- [ ] Generar el PRD en CREATOR y subir PRD.md + prd.schema.json.",
+"- [ ] Registrar el proyecto en CREATOR y descargar la copia del registro.",
+"- [ ] Pasar la lista de cumplimiento España/UE y copiar lo que falta.",
+"- [ ] Primera rama feat/… con un cambio pequeño y criterios comprobables.",
+"- [ ] Revisión, pruebas y publicación solo con el sí de Alfonso.",
+"",
+"> Plantilla maestra CREATOR v0.1 · Fábrica de apps FONSISNET · Sin Lovable, GitHub manda, tú apruebas."
+].join("\n");
+
+function verificarPlantilla(){
+  var todo=PLANTILLA_MAESTRA.toLowerCase();
+  var checks=[
+    ["Sin Lovable","sin lovable"],
+    ["GitHub, fuente de verdad","github es la fuente de verdad"],
+    ["Estructura de repo reutilizable","estructura mínima del repositorio"],
+    ["AGENTS.md breve","agents.md breve"],
+    ["Ramas feat/… y PR","ramas feat/"],
+    ["Actualización acotada","actualización acotada"],
+    ["ADA en diseño, en CREATOR","ada** (diseño de apps y webs en creator"],
+    ["Equipo con VIRGILIO y ARNAU","virgilio, vigilante externo"],
+    ["Arquitectura de Arnau","arquitectura de arnau"],
+    ["Cumplimiento España / UE","cumplimiento españa / ue"],
+    ["Ejemplo parte de Toni","ejemplo de aprendizaje: el parte de toni"],
+    ["Nada se publica solo","nada se publica solo"]
+  ];
+  var ok=0;
+  $("plantilla-checks").innerHTML=checks.map(function(c){
+    var pasa=todo.indexOf(c[1])>-1;
+    if(pasa)ok++;
+    return '<li><span class="ok">'+(pasa?"✓":"○")+'</span><span>'+esc(c[0])+'</span></li>';
+  }).join("");
+  return ok+"/"+checks.length;
+}
+$("plantilla-texto").value=PLANTILLA_MAESTRA;
+verificarPlantilla();
+$("plantilla-copiar").addEventListener("click",function(){copiar(PLANTILLA_MAESTRA,"Plantilla maestra copiada")});
+$("plantilla-descargar").addEventListener("click",function(){descargar("plantilla-maestra-creator-v0.1.md",PLANTILLA_MAESTRA)});
+
+function usarPlantillaEnPRD(){
+  $("prd-nombre").value="Nueva app desde la plantilla maestra (ejemplo guiado)";
+  $("prd-dueno").value="Alfonso (CEO) · Cliente: escribe aquí quién aprueba";
+  $("prd-perfil").value="App interna de empresa";
+  $("prd-stack").value="HTML/CSS/JS estático (una página, móvil primero)";
+  $("prd-objetivo").value="Escribe aquí el problema que resuelve y para quién, en dos o tres frases. Ejemplo: que el equipo haga en el móvil, en un minuto, lo que hoy hace en papel o por llamadas.";
+  $("prd-usuario").value="Escribe el usuario tipo: quién, dónde y con qué prisa lo usa";
+  $("prd-cuentas").value="Sin cuentas";
+  $("prd-funciones").value=[
+    "Función imprescindible 1 (una por línea, solo la v1)",
+    "Función imprescindible 2",
+    "Botones grandes con dibujos, móvil primero, máximo 5 páginas"
+  ].join("\n");
+  $("prd-datos").value=[
+    "Entidad 1: campo, campo",
+    "Entidad 2: campo, campo (o «sin datos» si no guarda nada)"
+  ].join("\n");
+  $("prd-pagos").value="Sin pagos";
+  $("prd-ia").value="Sin IA";
+  $("prd-backend").value="Sin backend";
+  $("prd-repo").value="";
+  $("prd-criterios").value=[
+    "Funciona en el móvil sin desborde en 360 px",
+    "La tarea principal se hace en menos de un minuto",
+    "Nada se envía ni se publica solo: el último paso lo da el dueño"
+  ].join("\n");
+  $("prd-fuera").value="Fuera de la v1: escribe aquí lo que esta versión NO hace, para que el proyecto no crezca solo.";
+  generarPRD(false);
+  go("prd");
+  $("prd-form").scrollIntoView({behavior:"smooth",block:"start"});
+  toast("Plantilla puesta en Crear PRD: adáptala a tu idea");
+}
+$("plantilla-usar").addEventListener("click",usarPlantillaEnPRD);
+$("guia-prd-plantilla").addEventListener("click",usarPlantillaEnPRD);
+$("guia-prd-ejemplo").addEventListener("click",function(){
+  cargarPiloto(false);go("prd");
+  $("prd-output").scrollIntoView({behavior:"smooth",block:"start"});
+  toast("Ejemplo del parte de Toni en el PRD");
+});
+$("guia-upd-ejemplo").addEventListener("click",function(){
+  cargarPiloto(false);go("actualizaciones");
+  $("upd-output").scrollIntoView({behavior:"smooth",block:"start"});
+  toast("Orden ejemplo del parte de Toni");
+});
+$("guia-proj-registro").addEventListener("click",function(){
+  $("proj-lista").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- Prueba piloto: parte de trabajo de Toni Servera ---------- */
+function cargarPiloto(avisar){
+  $("prd-nombre").value="Parte de trabajo · Talleres Servera (piloto CREATOR)";
+  $("prd-dueno").value="Alfonso (CEO) · Cliente: Toni Servera, Talleres Servera · Synology solo con permiso de Toni";
+  $("prd-perfil").value="App interna de empresa";
+  $("prd-stack").value="HTML/CSS/JS estático (una página, móvil primero)";
+  $("prd-objetivo").value="Que el técnico haga el parte de trabajo completo desde el móvil, en casa del cliente, sin perder fotos ni datos: fotos primero, ubicación de Maps debajo solo para llegar y calcular km, materiales frecuentes de un toque, firma opcional y envío por WhatsApp por pasos. Piloto dentro de CREATOR antes de publicar: no se toca la app real, no se toca Synology y no se envía nada a Toni.";
+  $("prd-usuario").value="Técnico de Talleres Servera con el móvil, en casa del cliente, con prisa y muchas fotos";
+  $("prd-cuentas").value="Sin cuentas";
+  $("prd-funciones").value=[
+    "1. Fotos primero: el parte empieza por las fotos; un solo borrador autoguardado y hay que enviar o rescatar el parte anterior antes de empezar otro",
+    "2. Ubicación de Google Maps debajo de las fotos: pegar el mensaje del taller extrae el enlace corto de Maps y abre Maps; la ubicación nunca compartida en el parte enviado",
+    "3. Cliente y 4. Trabajo, en ese orden, después de fotos y ubicación",
+    "Solo km en el parte enviado: km automático por carretera, corregible a mano; sin ubicación ni enlace de Maps en lo que se comparte",
+    "Materiales frecuentes con botones de un toque, además de poder escribir otros",
+    "Firma opcional del cliente: el parte se puede enviar sin firma",
+    "WhatsApp por pasos: con muchas fotos, envío por la hoja de compartir en tandas de cinco (Listo por pasos); borrar el borrador solo cuando todo se ve en WhatsApp",
+    "Synology FOTOS CLIENTES solo con permiso de Toni: en el piloto no se activa ni se toca; queda preparado y bloqueado hasta su sí",
+    "Usuario limitado partes-trabajo, solo lectura/escritura en FOTOS CLIENTES, nunca acceso a todo el servidor",
+    "Regla de carpeta prevista: manda el número de cliente; si no hay número, nombre sin acentos; si hay dos posibles o ninguna, no guardar y avisar; carpeta nueva APELLIDO NOMBRE en mayúsculas solo si Toni lo autoriza"
+  ].join("\n");
+  $("prd-datos").value=[
+    "Parte: cliente, trabajo realizado, materiales, km y firma opcional",
+    "Fotos del trabajo, en tandas para WhatsApp por pasos",
+    "Ubicación Maps: solo uso interno para llegar y calcular km; nunca en el parte enviado",
+    "Borrador único autoguardado hasta comprobar el envío en WhatsApp",
+    "Carpeta prevista Synology FOTOS CLIENTES / carpeta del cliente, solo tras permiso de Toni y con usuario partes-trabajo"
+  ].join("\n");
+  $("prd-pagos").value="Sin pagos";
+  $("prd-ia").value="Sin IA";
+  $("prd-backend").value="Sin backend";
+  $("prd-repo").value="";
+  $("prd-criterios").value=[
+    "En el móvil el orden es 1 Fotos, 2 Ubicación del cliente, 3 Cliente y 4 Trabajo, sin desborde en 360 px",
+    "El parte enviado muestra solo km: nunca ubicación ni enlace de Google Maps",
+    "El km automático por carretera se puede corregir a mano antes de enviar",
+    "Un material frecuente se añade con un toque",
+    "El parte se envía igual sin firma; si el cliente firma, la firma aparece",
+    "Con más de cinco fotos, WhatsApp por pasos en tandas de cinco y no se pierde ninguna; el borrador solo se borra tras verlo todo en WhatsApp",
+    "Sin permiso de Toni, Synology FOTOS CLIENTES no se toca ni se activa",
+    "Con permiso futuro, el usuario partes-trabajo solo accede a FOTOS CLIENTES",
+    "Si la carpeta del cliente es ambigua o no existe, no guarda y avisa",
+    "En el piloto no se publica nada, no se toca la app real y no se envía nada a Toni"
+  ].join("\n");
+  $("prd-fuera").value="Fuera del piloto: publicar CREATOR o el parte, tocar la app real del parte, tocar Synology, enviar nada a Toni, envío automático al grupo de WhatsApp (se usa la hoja de compartir), GPS en segundo plano y acceso a todo el servidor de Toni.";
+  generarPRD(false);
+
+  $("upd-proyecto").value="0";
+  $("upd-nombre").value="Parte de trabajo · Talleres Servera (piloto CREATOR)";
+  $("upd-repo").value="";
+  $("upd-rama").value="main";
+  $("upd-tipo").selectedIndex=2;
+  $("upd-riesgo").value="Medio";
+  $("upd-cambio").value=[
+    "Orden de actualización del piloto (borrador en CREATOR, sin publicar): consolidar el flujo real del parte y dejar preparada, pero bloqueada, la futura guarda de fotos en Synology.",
+    "Fotos primero (paso 1) y ubicación de Google Maps debajo (paso 2), nunca compartida en el parte enviado; después 3 Cliente y 4 Trabajo.",
+    "Solo km en el parte enviado, con km automático por carretera corregible a mano.",
+    "Materiales frecuentes con botones de un toque y firma opcional del cliente.",
+    "WhatsApp por pasos en tandas de cinco fotos por la hoja de compartir; borrar solo cuando todo se ve en WhatsApp.",
+    "Synology FOTOS CLIENTES solo con permiso de Toni, con usuario limitado partes-trabajo solo en FOTOS CLIENTES; regla de carpeta: manda el número, si no nombre sin acentos, si hay dos posibles o ninguna no guardar y avisar."
+  ].join("\n");
+  $("upd-notocar").value=[
+    "No publicar nada en este piloto.",
+    "No tocar la app real del parte ni su borrador.",
+    "No tocar Synology ni crear el usuario partes-trabajo hasta el permiso de Toni.",
+    "No enviar nada a Toni.",
+    "Nunca compartir la ubicación ni el enlace de Maps en el parte; solo km."
+  ].join("\n");
+  $("upd-criterios").value=[
+    "PRD y orden salen completos en CREATOR con fotos primero y Maps debajo nunca compartida",
+    "El parte de ejemplo muestra solo km, sin ubicación",
+    "Materiales frecuentes de un toque y firma opcional comprobados",
+    "WhatsApp por pasos en tandas de cinco, sin perder fotos",
+    "Synology FOTOS CLIENTES queda bloqueado sin permiso de Toni y el usuario previsto es partes-trabajo",
+    "Equipo asignado: CEO Alfonso, directores Leonardo/Curie/Gutenberg, especialistas Turing/Hopper/ADA/Edison, VIRGILIO vigilante y ARNAU creador de agentes",
+    "Nada publicado, app real intacta, Synology intacto y nada enviado a Toni"
+  ].join("\n");
+  $("upd-bd").value="no";
+  $("upd-aprueba").value="Alfonso (CEO) · Synology solo con permiso de Toni Servera";
+  generarOrden(false);
+  verificarPiloto();
+  if(avisar)toast("Piloto regenerado: PRD y orden completos");
+}
+function verificarPiloto(){
+  var todo=($("prd-texto").value+"\n"+$("upd-texto").value).toLowerCase();
+  var checks=[
+    ["Fotos primero","fotos primero"],
+    ["Ubicación Maps debajo, nunca compartida","nunca compartida"],
+    ["Solo km en el parte","solo km"],
+    ["Materiales frecuentes","materiales frecuentes"],
+    ["Firma opcional","firma opcional"],
+    ["WhatsApp por pasos","whatsapp por pasos"],
+    ["Synology FOTOS CLIENTES solo con permiso de Toni","synology fotos clientes solo con permiso de toni"],
+    ["Usuario partes-trabajo","partes-trabajo"],
+    ["CEO Alfonso","ceo: alfonso"],
+    ["Directores Leonardo, Curie y Gutenberg","director leonardo"],
+    ["Especialistas Turing, Hopper, ADA y Edison","especialista turing"],
+    ["ADA diseño en CREATOR, sin tocar datos","especialista ada (diseño de apps y webs, en creator)"],
+    ["VIRGILIO vigilante externo","virgilio"],
+    ["ARNAU creador de agentes","arnau (creador de agentes)"]
+  ];
+  var ok=0;
+  $("piloto-checks").innerHTML=checks.map(function(c){
+    var pasa=todo.indexOf(c[1])>-1;
+    if(pasa)ok++;
+    return '<li><span class="ok">'+(pasa?"✓":"○")+'</span><span>'+esc(c[0])+'</span></li>';
+  }).join("");
+  $("piloto-estado").textContent="Verificación automática del piloto: "+ok+" de "+checks.length+
+    " comprobaciones presentes en el PRD y en la orden · Equipo asignado: CEO, 3 directores, 4 especialistas (ADA en diseño), VIRGILIO y ARNAU · Sin publicar, sin tocar la app real ni Synology, sin enviar a Toni.";
+}
+$("piloto-ver-prd").addEventListener("click",function(){
+  go("prd");$("prd-output").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("piloto-ver-orden").addEventListener("click",function(){
+  go("actualizaciones");$("upd-output").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("piloto-regenerar").addEventListener("click",function(){cargarPiloto(true)});
+
+renderProyectos();
+renderChecklist();
+actualizarStats();
+cargarPiloto(false);
+})();
+</script>
+</body>
+</html>

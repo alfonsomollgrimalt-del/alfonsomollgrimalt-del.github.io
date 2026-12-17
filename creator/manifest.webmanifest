@@ -1,0 +1,26 @@
+{
+  "id": "/creator/",
+  "name": "CREATOR · Fábrica de apps FONSISNET",
+  "short_name": "CREATOR",
+  "lang": "es",
+  "start_url": "/creator/",
+  "scope": "/creator/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#082f49",
+  "theme_color": "#082f49",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
