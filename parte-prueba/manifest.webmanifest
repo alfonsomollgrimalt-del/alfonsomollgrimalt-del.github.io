@@ -1,0 +1,26 @@
+{
+  "id": "/parte-prueba/",
+  "name": "Parte Servera · Prueba 5 páginas",
+  "short_name": "Parte Servera",
+  "lang": "es",
+  "start_url": "/parte-prueba/",
+  "scope": "/parte-prueba/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#b01613",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
