@@ -370,10 +370,12 @@ header[data-page].visible{display:block}
       <label class="f full"><span>Domicilio</span>
         <input type="text" id="domicilio" placeholder="Calle y número" autocomplete="off"></label>
       <label class="f"><span>Población</span>
-        <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off"></label>
+        <input type="text" id="poblacion" placeholder="Llucmajor" autocomplete="off" list="pueblosBaleares"></label>
       <label class="f"><span>C.P.</span>
         <input type="text" id="cp" inputmode="numeric" placeholder="07620" autocomplete="off"></label>
+      <datalist id="pueblosBaleares"></datalist>
     </div>
+    <p class="hint" id="cpHint">🏘️ Escribe el pueblo y el C.P. sale solo (Mallorca y Baleares). Si no es el de esa zona, corrígelo a mano.</p>
 
     <div class="drive-box" aria-live="polite">
       <div class="path" id="drivePath">📁 Drive empresa / Clientes / (nombre del cliente)</div>
@@ -732,6 +734,7 @@ function parteTexto(d){
   var L=[];
   L.push("🔧 PARTE DE TRABAJO · TALLERES SERVERA");
   L.push("Cliente: "+(d.cliente||"—"));
+  if(d.poblacion||d.cp) L.push("Población: "+[d.poblacion,d.cp].filter(Boolean).join(" · "));
   L.push("Técnico: "+(d.tecnico||"—"));
   if(d.num) L.push("Nº trabajo: "+d.num);
   L.push("");
@@ -785,6 +788,77 @@ function update(){
 document.querySelectorAll("input,textarea").forEach(function(el){
   el.addEventListener("input",update);
 });
+
+/* ---------- C.P. automático por pueblo (Mallorca y Baleares) ---------- */
+var CP_PUEBLOS={
+/* Mallorca: municipios */
+"Alaró":"07340","Alcúdia":"07400","Algaida":"07210","Andratx":"07150","Ariany":"07529",
+"Artà":"07570","Banyalbufar":"07191","Binissalem":"07350","Búger":"07311","Bunyola":"07110",
+"Calvià":"07184","Campanet":"07310","Campos":"07630","Capdepera":"07580","Consell":"07330",
+"Costitx":"07144","Deià":"07179","Escorca":"07315","Esporles":"07190","Estellencs":"07192",
+"Felanitx":"07200","Fornalutx":"07109","Inca":"07300","Lloret de Vistalegre":"07518",
+"Lloseta":"07360","Llubí":"07430","Llucmajor":"07620","Manacor":"07500","Mancor de la Vall":"07312",
+"Maria de la Salut":"07519","Marratxí":"07141","Montuïri":"07230","Muro":"07440","Palma":"07001",
+"Petra":"07520","Pollença":"07460","Porreres":"07260","Puigpunyent":"07194","Sa Pobla":"07420",
+"Sant Joan":"07240","Sant Llorenç des Cardassar":"07530","Santa Eugènia":"07142",
+"Santa Margalida":"07450","Santa Maria del Camí":"07320","Santanyí":"07650","Selva":"07313",
+"Sencelles":"07140","Ses Salines":"07640","Sineu":"07510","Sóller":"07100","Son Servera":"07550",
+"Valldemossa":"07170","Vilafranca de Bonany":"07250",
+/* Mallorca: núcleos frecuentes */
+"S'Arenal":"07600","Can Pastilla":"07610","Platja de Palma":"07610","Pina":"07220","Randa":"07629",
+"S'Estanyol":"07639","Badia Gran":"07609","Badia Blava":"07609","Maioris":"07609","Puig de Ros":"07609",
+"Cala Blava":"07609","Son Verí":"07609","Colònia de Sant Jordi":"07638","Cala d'Or":"07660",
+"Porto Cristo":"07680","Portocolom":"07670","Cala Millor":"07560","Cala Bona":"07559",
+"Cala Rajada":"07590","Port de Pollença":"07470","Cala Sant Vicenç":"07469","Port d'Alcúdia":"07410",
+"Can Picafort":"07458","Son Serra de Marina":"07459","Peguera":"07160","Santa Ponça":"07180",
+"Magaluf":"07181","Palmanova":"07181","Portals Nous":"07181","Bendinat":"07181","Son Ferrer":"07181",
+"El Toro":"07180","Costa de la Calma":"07180","Camp de Mar":"07160","Port d'Andratx":"07157",
+"S'Arracó":"07159","Galilea":"07195","Es Capdellà":"07196","Cala Figuera":"07659","Es Llombards":"07690",
+"S'Alqueria Blanca":"07691","Porto Petro":"07691","Calonge":"07669","Cas Concos":"07208","S'Horta":"07669",
+"Son Macià":"07509","Son Carrió":"07540","Colònia de Sant Pere":"07579","Canyamel":"07589",
+"Cala Murada":"07688","S'Illot":"07687","Biniali":"07143","Caimari":"07314","Moscari":"07316",
+"Biniamar":"07369","Orient":"07349","Palmanyola":"07193","Lluc":"07315","Port de Sóller":"07108",
+"Es Pont d'Inca":"07141","Sa Cabaneta":"07141","Pòrtol":"07141","Pla de na Tesa":"07141",
+"Son Ferriol":"07198","S'Indioteria":"07009","Gènova":"07015","Sant Agustí":"07015","Cala Major":"07015",
+"Illetes":"07181","Son Vida":"07013","Establiments":"07010","Sa Casa Blanca":"07199","Sant Jordi":"07199",
+"Es Pil·larí":"07608","Son Gual":"07199","Xorrigo":"07199","Sa Indioteria":"07009",
+/* Menorca, Eivissa y Formentera */
+"Maó":"07701","Ciutadella":"07760","Alaior":"07730","Ferreries":"07750","Es Mercadal":"07740",
+"Es Castell":"07720","Sant Lluís":"07710","Es Migjorn Gran":"07749","Eivissa":"07800",
+"Sant Antoni de Portmany":"07820","Santa Eulària des Riu":"07840","Sant Josep de sa Talaia":"07830",
+"Sant Joan de Labritja":"07810","Sant Rafel":"07816","Jesús":"07819","Sant Francesc Xavier":"07860",
+"La Savina":"07870","Es Pujols":"07871","Sant Ferran":"07871","Es Caló":"07872"
+};
+var CP_ALIAS={"palma de mallorca":"07001","la puebla":"07420","mahon":"07701","ibiza":"07800",
+"ciudadela":"07760","san antonio":"07820","santa eulalia":"07840","arenal":"07600","lluchmayor":"07620",
+"san lorenzo":"07530","santa maria":"07320","marratxi":"07141","pollensa":"07460","soller":"07100"};
+function normalizarPueblo(t){
+  return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[’`]/g,"'").replace(/\s+/g," ").trim();
+}
+var CP_INDICE={};
+Object.keys(CP_PUEBLOS).forEach(function(nombre){ CP_INDICE[normalizarPueblo(nombre)]=CP_PUEBLOS[nombre]; });
+Object.keys(CP_ALIAS).forEach(function(a){ CP_INDICE[a]=CP_ALIAS[a]; });
+(function(){
+  var dl=$("pueblosBaleares");
+  if(dl) Object.keys(CP_PUEBLOS).sort().forEach(function(nombre){
+    var o=document.createElement("option"); o.value=nombre; dl.appendChild(o);
+  });
+})();
+var cpEditadoAMano=false, cpUltimoPueblo="";
+function aplicarCpAutomatico(){
+  var pueblo=$("poblacion").value.trim();
+  var cp=CP_INDICE[normalizarPueblo(pueblo)];
+  if(!cp) return false;
+  if(cpEditadoAMano && normalizarPueblo(pueblo)===cpUltimoPueblo) return false;
+  cpUltimoPueblo=normalizarPueblo(pueblo);
+  cpEditadoAMano=false;
+  if($("cp").value.trim()!==cp){ $("cp").value=cp; }
+  return true;
+}
+$("poblacion").addEventListener("input",function(){ if(aplicarCpAutomatico()) update(); });
+$("poblacion").addEventListener("change",function(){ if(aplicarCpAutomatico()) update(); });
+$("cp").addEventListener("input",function(){ cpEditadoAMano=true; });
 
 /* Segmentado carpeta */
 function setNuevo(v){
@@ -844,7 +918,7 @@ function aplicarBorrador(d){
   $("numTrabajo").value=d.num||""; $("tecnico").value=d.tecnico||"Alfonso";
   $("clienteNombre").value=d.cliente||""; $("telefono").value=d.telefono||"";
   $("domicilio").value=d.domicilio||""; $("poblacion").value=d.poblacion||"";
-  $("cp").value=d.cp||""; $("ubicacionMaps").value=d.ubicacion||""; $("km").value=d.km||""; $("kmIda").value=d.kmIda||""; kmEstimado=!!d.kmEstimado; $("notas").value=d.notas||"";
+  $("cp").value=d.cp||""; if(!$("cp").value) aplicarCpAutomatico(); $("ubicacionMaps").value=d.ubicacion||""; $("km").value=d.km||""; $("kmIda").value=d.kmIda||""; kmEstimado=!!d.kmEstimado; $("notas").value=d.notas||"";
   mostrarKmResultado();
   $("jornadas").innerHTML="";
   (d.jornadas&&d.jornadas.length?d.jornadas:[{fecha:todayISO(),entrada:"",salida:""}])
@@ -1474,6 +1548,7 @@ function parteImagen(d){
     function bloque(titulo, lineas){ bloques.push({titulo:titulo,lineas:lineas}); }
     var cab=[];
     cab.push("Cliente: "+(d.cliente||"—"));
+    if(d.poblacion||d.cp) cab.push("Población: "+[d.poblacion,d.cp].filter(Boolean).join(" · "));
     cab.push("Técnico: "+(d.tecnico||"—"));
     if(d.num) cab.push("Nº trabajo: "+d.num);
     bloque(null,cab);
