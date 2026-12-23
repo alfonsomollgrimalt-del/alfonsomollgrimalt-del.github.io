@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>CREATOR · Fábrica de apps FONSISNET</title>
+<title>CREATOR · Fábrica de apps FONSISNET IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -245,6 +245,50 @@ details.card textarea{width:100%;min-height:110px;margin-top:12px;background:var
   padding:16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;resize:vertical}
 .tpl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 
+/* ---------- APO: optimización automática de prompts ---------- */
+.apo{border:2px solid var(--cyan);background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-top:26px;min-width:0}
+.apo-kicker{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px}
+.apo h3{font-size:clamp(22px,5.4vw,30px);line-height:1.12;margin:0 0 8px;font-weight:900}
+.apo .apo-lead{color:var(--muted);margin:0 0 12px}
+.apo-steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.apo-steps span{font-weight:800;font-size:13px;border-radius:999px;padding:7px 11px;background:var(--cyan-soft);color:var(--cyan)}
+.apo-steps span.last{background:var(--lime-soft);color:var(--lime)}
+.apo-grid{display:grid;gap:14px;min-width:0}
+@media(min-width:680px){.apo-grid{grid-template-columns:1fr 1fr}.apo-grid .span2{grid-column:span 2}}
+.apo table{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px}
+.apo caption{text-align:left;font-weight:900;font-size:17px;padding:0 0 8px}
+.apo th,.apo td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left;min-width:0}
+.apo thead th{border-top:0;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.apo td textarea,.apo td input,.apo td select{width:100%;min-width:0;background:var(--surface2);border:1.5px solid var(--line);border-radius:11px;padding:9px 10px;font-weight:600}
+.apo td textarea{min-height:118px;resize:vertical;line-height:1.4;font-size:14px}
+.apo td input[type="number"]{min-height:46px;text-align:center}
+.apo .var-name{font-weight:900;font-size:16px;display:block}
+.apo .var-sub{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.apo .score{font-size:24px;font-weight:900;line-height:1.1;display:block}
+.apo .score small{font-size:13px;color:var(--muted);font-weight:800}
+.apo tr.ganadora td{background:var(--lime-soft)}
+.apo .winner-tag{display:none;margin-top:6px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--lime)}
+.apo tr.ganadora .winner-tag{display:block}
+.apo .formula{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px;margin:14px 0 0}
+.apo-out{width:100%;min-height:260px;margin-top:14px;background:#0a2436;color:#e0f2fe;border:0;border-radius:16px;padding:16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;resize:vertical;display:none}
+.apo-out.show{display:block}
+.apo-strip{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border-radius:var(--radius);padding:18px;margin-top:12px;background:var(--surface);border:2px solid var(--cyan);box-shadow:var(--shadow)}
+.apo-strip .ic{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan)}
+.apo-strip strong{display:block;font-size:18px;color:var(--ink)}
+.apo-strip span{color:var(--muted);font-size:14px}
+@media(max-width:679px){
+  .apo{padding:16px 14px}
+  .apo table,.apo tbody,.apo tr,.apo td{display:block;width:100%}
+  .apo thead{display:none}
+  .apo tbody tr{border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:12px;background:var(--surface)}
+  .apo tbody tr.ganadora{border-color:var(--lime);background:var(--lime-soft)}
+  .apo tr.ganadora td{background:transparent}
+  .apo td{border-top:1px solid var(--line);padding:10px 0}
+  .apo td:first-child{border-top:0}
+  .apo td::before{content:attr(data-label);display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .apo td textarea{min-height:104px}
+}
+
 /* ---------- Bottom nav ---------- */
 nav.bottom{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -285,10 +329,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
 <section class="page active" id="page-inicio" aria-label="Inicio">
   <div class="hero">
     <div class="logo-lockup">
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1IiPgogIDx0aXRsZT5DUkVBVE9SPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYnJhbmQiIHgxPSI3MCIgeTE9IjYwIiB4Mj0iNDUwIiB5Mj0iNDYwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyZDNlZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjNkNWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiMwODJmNDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUxZTMwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiByeD0iMTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iNCIvPgogIDwhLS0gUmVkIGRlIG5vZG9zLCBjb21vIGVsIGxvZ28gZGUgbGEgb2ZpY2luYSAtLT4KICA8ZyBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTExMiA0MDIgTDE3NiAzMzgiLz4KICAgIDxwYXRoIGQ9Ik00MDIgMTEyIEwzNDQgMTcwIi8+CiAgICA8cGF0aCBkPSJNNDAyIDQwMiBMMzQ0IDM0NCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjYmFlNmZkIj4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjQxMCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjEwNCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjQxMCIgcj0iMTMiIGZpbGw9IiNhM2U2MzUiLz4KICA8L2c+CiAgPCEtLSBDIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM1NiAxNTYgQTE0MiAxNDIgMCAxIDAgMzU2IDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JyYW5kKSIgc3Ryb2tlLXdpZHRoPSI2MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBTaWdubyBkZSBjcmVhciAtLT4KICA8cGF0aCBkPSJNMjQ2IDE5OHYxMTZNMTg4IDI1NmgxMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzU2IiBjeT0iMTU2IiByPSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjM1NiIgY3k9IjM1NiIgcj0iMTciIGZpbGw9IiNkOWY5OWQiLz4KPC9zdmc+Cg==" alt="Logo de CREATOR: una C en cian y lima con un signo de crear" width="84" height="84">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1I6IGx1bmEgY3JlY2llbnRlIHkgZXN0cmVsbGFzIj4KICA8dGl0bGU+Q1JFQVRPUjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1vb24iIHgxPSIxMjAiIHkxPSI4MCIgeDI9IjQwMCIgeTI9IjQ0MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDI4NGM3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIzZDVjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjMDgyZjQ5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MWUzMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSI0OTYiIHJ4PSIxMTYiIGZpbGw9InVybCgjdGlsZSkiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8IS0tIEx1bmEgY3JlY2llbnRlIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM0OCA4NGExODggMTg4IDAgMSAwIDgwIDMwMEEyMjIgMjIyIDAgMCAxIDM0OCA4NHoiIGZpbGw9InVybCgjbW9vbikiLz4KICA8IS0tIEVzdHJlbGxhcyBkZSBDUkVBVE9SIC0tPgogIDxnIGZpbGw9IiNmZmZmZmYiPgogICAgPHBhdGggZD0iTTM3MiAxMTJsMTEgMzAgMzAgMTEtMzAgMTEtMTEgMzAtMTEtMzAtMzAtMTEgMzAtMTF6Ii8+CiAgICA8cGF0aCBkPSJNNDMwIDIzOGw4IDIxIDIxIDgtMjEgOC04IDIxLTgtMjEtMjEtOCAyMS04eiIgZmlsbD0iI2Q5Zjk5ZCIvPgogICAgPGNpcmNsZSBjeD0iMzE4IiBjeT0iOTIiIHI9IjEwIiBmaWxsPSIjYmFlNmZkIi8+CiAgICA8Y2lyY2xlIGN4PSI0NDgiIGN5PSIzNTYiIHI9IjkiIGZpbGw9IiNiYWU2ZmQiLz4KICAgIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjQyMCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Logo de CREATOR: luna creciente cian y lima con estrellas" width="84" height="84">
       <div>
         <h1 class="logo-word">CREAT<span class="or">OR</span></h1>
-        <p class="logo-tag">Fábrica de apps web de FONSISNET</p>
+        <p class="logo-tag">Fábrica de apps web de FONSISNET IA</p>
       </div>
     </div>
     <h2 class="claim">Crea y actualiza apps web sin romper producción</h2>
@@ -296,9 +340,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
     <div class="badges">
       <span class="badge lime">Alfonso CEO · 7 agentes · ADA diseña · VIRGILIO vigila · ARNAU crea agentes</span>
       <span class="badge">Guía paso a paso dentro · Plantilla maestra v0.1</span>
+      <span class="badge lime">APO en cada prompt: probar, medir, mejorar</span>
       <span class="badge">Nada irreversible sin tu sí</span>
       <span class="badge">Máximo 5 hilos contigo</span>
-      <a class="badge" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1IiPgogIDx0aXRsZT5DUkVBVE9SPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYnJhbmQiIHgxPSI3MCIgeTE9IjYwIiB4Mj0iNDUwIiB5Mj0iNDYwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyZDNlZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzAyODRjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjNkNWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiMwODJmNDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUxZTMwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiByeD0iMTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iNCIvPgogIDwhLS0gUmVkIGRlIG5vZG9zLCBjb21vIGVsIGxvZ28gZGUgbGEgb2ZpY2luYSAtLT4KICA8ZyBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTExMiA0MDIgTDE3NiAzMzgiLz4KICAgIDxwYXRoIGQ9Ik00MDIgMTEyIEwzNDQgMTcwIi8+CiAgICA8cGF0aCBkPSJNNDAyIDQwMiBMMzQ0IDM0NCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjYmFlNmZkIj4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9IjQxMCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjEwNCIgcj0iMTMiLz4KICAgIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjQxMCIgcj0iMTMiIGZpbGw9IiNhM2U2MzUiLz4KICA8L2c+CiAgPCEtLSBDIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM1NiAxNTYgQTE0MiAxNDIgMCAxIDAgMzU2IDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JyYW5kKSIgc3Ryb2tlLXdpZHRoPSI2MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBTaWdubyBkZSBjcmVhciAtLT4KICA8cGF0aCBkPSJNMjQ2IDE5OHYxMTZNMTg4IDI1NmgxMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzU2IiBjeT0iMTU2IiByPSIxNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjM1NiIgY3k9IjM1NiIgcj0iMTciIGZpbGw9IiNkOWY5OWQiLz4KPC9zdmc+Cg==" download="creator-logo.svg">Descargar el logo</a>
+      <a class="badge" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNSRUFUT1I6IGx1bmEgY3JlY2llbnRlIHkgZXN0cmVsbGFzIj4KICA8dGl0bGU+Q1JFQVRPUjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1vb24iIHgxPSIxMjAiIHkxPSI4MCIgeDI9IjQwMCIgeTI9IjQ0MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhM2U2MzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDI4NGM3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIzZDVjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjMDgyZjQ5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MWUzMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSI0OTYiIHJ4PSIxMTYiIGZpbGw9InVybCgjdGlsZSkiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ5NiIgcng9IjExNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8IS0tIEx1bmEgY3JlY2llbnRlIGRlIENSRUFUT1IgLS0+CiAgPHBhdGggZD0iTTM0OCA4NGExODggMTg4IDAgMSAwIDgwIDMwMEEyMjIgMjIyIDAgMCAxIDM0OCA4NHoiIGZpbGw9InVybCgjbW9vbikiLz4KICA8IS0tIEVzdHJlbGxhcyBkZSBDUkVBVE9SIC0tPgogIDxnIGZpbGw9IiNmZmZmZmYiPgogICAgPHBhdGggZD0iTTM3MiAxMTJsMTEgMzAgMzAgMTEtMzAgMTEtMTEgMzAtMTEtMzAtMzAtMTEgMzAtMTF6Ii8+CiAgICA8cGF0aCBkPSJNNDMwIDIzOGw4IDIxIDIxIDgtMjEgOC04IDIxLTgtMjEtMjEtOCAyMS04eiIgZmlsbD0iI2Q5Zjk5ZCIvPgogICAgPGNpcmNsZSBjeD0iMzE4IiBjeT0iOTIiIHI9IjEwIiBmaWxsPSIjYmFlNmZkIi8+CiAgICA8Y2lyY2xlIGN4PSI0NDgiIGN5PSIzNTYiIHI9IjkiIGZpbGw9IiNiYWU2ZmQiLz4KICAgIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjQyMCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiIvPgogIDwvZz4KPC9zdmc+Cg==" download="creator-logo.svg">Descargar el logo</a>
     </div>
   </div>
 
@@ -313,6 +358,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
     </button>
   </div>
 
+  <button class="apo-strip" type="button" id="apo-ir">
+    <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+    <span><strong>APO · Optimización automática de prompts</strong><span>Paso fijo de la fábrica: variantes original, corta y CRCI, prueba con casos, medición y ganadora registrada. Está en Crear PRD y se reutiliza en Actualizar.</span></span>
+  </button>
+
   <h3 class="sec">Aprende CREATOR en 5 paradas</h3>
   <p class="sec-sub">El recorrido completo, en orden. Toca cada parada: dentro de cada página tienes su guía paso a paso. El ejemplo para practicar es el parte de Toni, justo debajo.</p>
   <div class="learn-grid">
@@ -322,7 +372,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
     </button>
     <button class="learn-btn" data-go="prd" type="button">
       <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg></span>
-      <span><strong>2 · Crear PRD</strong><span>De la idea al documento que manda, listo para GitHub</span></span>
+      <span><strong>2 · Crear PRD + APO</strong><span>De la idea al documento que manda, con el prompt probado y medido</span></span>
     </button>
     <button class="learn-btn" data-go="proyectos" type="button">
       <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
@@ -382,6 +432,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
       <span class="chip">GitHub, fuente de verdad</span>
       <span class="chip">Arquitectura de Arnau</span>
       <span class="chip">Cumplimiento España/UE de fábrica</span>
+      <span class="chip">APO en cada prompt</span>
+      <span class="chip">Precio de mercado según alcance</span>
       <span class="chip">Nada se publica solo</span>
     </div>
     <ul class="pilot-checks" id="plantilla-checks" aria-label="Verificación de la plantilla maestra"></ul>
@@ -412,10 +464,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
     <div class="flow">
       <div class="step"><span class="n">1</span><div><strong>Idea en lenguaje normal</strong><p>Qué necesita el cliente, sin tecnicismos.</p></div></div>
       <div class="step"><span class="n">2</span><div><strong>PRD versionado</strong><p>Objetivo, usuarios, datos, funciones y criterios de aceptación verificables. Ninguna app se toca sin PRD.</p></div></div>
-      <div class="step"><span class="n">3</span><div><strong>Paquete para GitHub</strong><p>PRD.md + resumen JSON + reglas del repo. Esta fábrica no se conecta a GitHub: prepara el paquete y tú lo subes.</p></div></div>
-      <div class="step"><span class="n">4</span><div><strong>Rama <span style="font-family:'IBM Plex Mono',monospace">feat/…</span> aislada</strong><p>Los agentes trabajan en su rama. La rama principal queda protegida y nadie edita producción a mano.</p></div></div>
-      <div class="step"><span class="n">5</span><div><strong>Revisión y pruebas</strong><p>Tipos, lint, tests y, si hay base de datos, pruebas de permisos RLS. Si algo falla, vuelve al constructor con el error exacto.</p></div></div>
-      <div class="step"><span class="n">6</span><div><strong>Tu aprobación y publicación</strong><p class="gate">Puerta humana: sin tu sí no hay merge, ni migración, ni publicación.</p></div></div>
+      <div class="step"><span class="n">3</span><div><strong>APO: prompt probado y medido</strong><p>Antes de construir, el prompt pasa por APO en Crear PRD: variantes original, corta y estructurada CRCI, prueba con casos, puntuación por claridad, resultado, tokens estimados y errores, y ganadora registrada con su versión. El mismo paso se reutiliza en Actualizar.</p></div></div>
+      <div class="step"><span class="n">4</span><div><strong>Paquete para GitHub</strong><p>PRD.md + resumen JSON + reglas del repo. Esta fábrica no se conecta a GitHub: prepara el paquete y tú lo subes.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>Rama <span style="font-family:'IBM Plex Mono',monospace">feat/…</span> aislada</strong><p>Los agentes trabajan en su rama. La rama principal queda protegida y nadie edita producción a mano.</p></div></div>
+      <div class="step"><span class="n">6</span><div><strong>Revisión y pruebas</strong><p>Tipos, lint, tests y, si hay base de datos, pruebas de permisos RLS. Si algo falla, vuelve al constructor con el error exacto.</p></div></div>
+      <div class="step"><span class="n">7</span><div><strong>Tu aprobación y publicación</strong><p class="gate">Puerta humana: sin tu sí no hay merge, ni migración, ni publicación.</p></div></div>
     </div>
   </div>
 
@@ -531,7 +584,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
       <div class="step"><span class="n">3</span><div><strong>Funciones imprescindibles, una por línea</strong><p>Solo la primera versión. Lo demás va a «Fuera de alcance» para que el proyecto no crezca solo.</p></div></div>
       <div class="step"><span class="n">4</span><div><strong>Datos, cuentas, pagos e IA</strong><p>Estas respuestas activan solas el cumplimiento España/UE que toca: privacidad, accesibilidad, aviso de IA o facturación.</p></div></div>
       <div class="step"><span class="n">5</span><div><strong>Diseño con ADA y criterios comprobables</strong><p>ADA propone y revisa diseño y usabilidad (páginas, botones con dibujos, orden en el móvil). Cómo sabrás que está bien: «se ve sin desborde en 360 px», «el parte solo muestra km».</p></div></div>
-      <div class="step"><span class="n">6</span><div><strong>Generar, revisar y subir tú a GitHub</strong><p class="gate">Nada se envía solo: copias o descargas PRD.md y lo subes tú al repositorio, que es la fuente de verdad.</p></div></div>
+      <div class="step"><span class="n">6</span><div><strong>APO: optimizar el prompt antes de construir</strong><p>Abajo, en esta misma página: pega el prompt, genera las variantes original, corta y CRCI, pruébalas con casos en tu IA, puntúa claridad, resultado, tokens estimados y errores, y registra la ganadora con su versión. Sin claves en la app.</p></div></div>
+      <div class="step"><span class="n">7</span><div><strong>Generar, revisar y subir tú a GitHub</strong><p class="gate">Nada se envía solo: copias o descargas PRD.md y lo subes tú al repositorio, que es la fuente de verdad. Si APO ya tiene ganadora registrada, el PRD la incluye.</p></div></div>
     </div>
     <div class="btn-row">
       <button class="btn primary" type="button" id="guia-prd-ejemplo">Ver ejemplo: parte de Toni</button>
@@ -644,6 +698,71 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
       <button class="btn lime" type="button" id="prd-a-proyectos">Añadir a Proyectos</button>
     </div>
   </div>
+
+  <section class="apo" id="apo" aria-label="APO, optimización automática de prompts">
+    <p class="apo-kicker">Paso fijo · También se reutiliza en Actualizar</p>
+    <h3>APO · Optimización automática de prompts</h3>
+    <p class="apo-lead">Probar, medir y mejorar cada prompt antes de usarlo para construir. APO genera tres variantes, las pruebas con casos en tu IA de siempre y aquí queda la medición y la ganadora registrada. <strong>Sin claves en la app</strong>: nada se envía, nada se publica solo y nada irreversible sin tu sí.</p>
+    <div class="apo-steps" aria-label="Pasos APO">
+      <span>1 · Pegar el prompt</span><span>2 · Generar variantes</span><span>3 · Probar con casos</span><span>4 · Medir y puntuar</span><span class="last">5 · Ganadora y registro</span>
+    </div>
+
+    <div class="apo-grid">
+      <label class="f">Nombre del prompt *
+        <span class="hint">Para registrar su versión. Ej.: Prompt de construcción del parte.</span>
+        <input id="apo-nombre" type="text" value="Prompt de construcción · Parte de trabajo (ejemplo)" autocomplete="off">
+      </label>
+      <label class="f">Versión *
+        <input id="apo-version" type="text" value="v1.0" autocomplete="off">
+      </label>
+      <label class="f span2">Prompt original *
+        <span class="hint">Pega aquí el prompt tal cual lo usarías. De él salen la variante corta y la estructurada CRCI.</span>
+        <textarea id="apo-original" style="min-height:120px">Quiero que por favor me hagas una app web para el parte de trabajo de Talleres Servera. Tiene que funcionar en el móvil, empezar por las fotos, después la ubicación de Google Maps solo para llegar y calcular los km, luego el cliente y el trabajo. Los materiales frecuentes con botones de un toque y la firma opcional. El parte enviado por WhatsApp por pasos solo muestra los km, nunca la ubicación. Nada se envía ni se publica solo, y nada irreversible sin el sí de Alfonso. Sin claves en la app.</textarea>
+      </label>
+      <label class="f span2">Casos de prueba
+        <span class="hint">Uno por línea. Prueba cada variante con los mismos casos en tu IA y anota resultado y errores en la tabla.</span>
+        <textarea id="apo-casos" style="min-height:96px">Caso normal: parte completo con 3 fotos, cliente y materiales frecuentes
+Caso límite: más de cinco fotos y envío por WhatsApp por pasos
+Caso con huecos: falta la ubicación de Maps y el cliente no firma</textarea>
+      </label>
+    </div>
+    <div class="error" id="apo-error" role="alert"></div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="apo-generar">Generar variantes APO</button>
+      <button class="btn" type="button" id="apo-desde-prd">Traer prompt desde el PRD</button>
+    </div>
+    <p style="color:var(--muted);margin:12px 0 0;font-size:14px"><strong>CRCI</strong> = <strong>C</strong>ontexto · <strong>R</strong>ol · <strong>C</strong>riterios de éxito · <strong>I</strong>nstrucciones. La claridad inicial se estima aquí por estructura y puedes corregirla; el resultado y los errores salen de tu prueba con los casos.</p>
+
+    <table aria-label="Tabla editable de variantes APO">
+      <caption>Variantes y medición (tabla editable)</caption>
+      <thead><tr>
+        <th>Variante</th><th>Texto del prompt</th><th>Claridad<br>0–5</th><th>Resultado<br>0–5</th><th>Tokens<br>estimados</th><th>Errores</th><th>Puntuación<br>/100</th>
+      </tr></thead>
+      <tbody id="apo-variantes"></tbody>
+    </table>
+    <p class="formula"><strong>Cómo se mide (igual para las tres):</strong> claridad vale 30 puntos, resultado con los casos vale 50, eficiencia en tokens estimados vale 20 (la variante más corta en tokens se lleva los 20 y las demás en proporción) y cada error resta 5. Total sobre 100. Si aún no has puntuado el resultado, la puntuación es provisional.</p>
+
+    <div class="btn-row">
+      <button class="btn lime" type="button" id="apo-registrar">Elegir ganadora y registrar versión</button>
+      <button class="btn" type="button" id="apo-copiar-ganadora" disabled>Copiar prompt ganador</button>
+    </div>
+    <p class="pilot-status" id="apo-estado" aria-live="polite">Variantes listas. Prueba cada una con los casos, puntúa el resultado y registra la ganadora.</p>
+
+    <table aria-label="Registro de versiones APO">
+      <caption>Registro de versiones (editable, en esta sesión)</caption>
+      <thead><tr>
+        <th>Nombre</th><th>Versión</th><th>Fecha</th><th>Puntuación</th><th>Ganadora</th><th>Quitar</th>
+      </tr></thead>
+      <tbody id="apo-registro"></tbody>
+    </table>
+
+    <textarea class="apo-out" id="apo-resumen" readonly aria-label="Resumen APO copiable"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="apo-copiar-resumen" disabled>Copiar resumen APO</button>
+      <button class="btn" type="button" id="apo-descargar-resumen" disabled>Descargar resumen .md</button>
+    </div>
+    <p style="color:var(--muted);margin:12px 0 0;font-size:13.5px">El registro vive en esta sesión: copia o descarga el resumen y guárdalo en GitHub junto al PRD, que es la fuente de verdad. Al regenerar el PRD o una orden de cambio, la ganadora registrada se incluye en el documento.</p>
+  </section>
 </section>
 
 <!-- ================= PROYECTOS ================= -->
@@ -754,7 +873,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
       <div class="step"><span class="n">2</span><div><strong>Un solo cambio, concreto</strong><p>«Añadir botón de WhatsApp en contacto», no «mejorar la web». Si hay dos cambios, dos órdenes.</p></div></div>
       <div class="step"><span class="n">3</span><div><strong>Escribe qué NO tocar</strong><p>Lo que ya funciona y no debe romperse. Es la mitad de la seguridad de la orden.</p></div></div>
       <div class="step"><span class="n">4</span><div><strong>Criterios y base de datos</strong><p>Cómo se comprueba en el móvil. Si toca la base de datos, la orden exige migración con reversión y pruebas de permisos.</p></div></div>
-      <div class="step"><span class="n">5</span><div><strong>Generar y pegar donde toque</strong><p>La orden sale con su rama feat/… y el equipo asignado. La pegas tú en un issue de GitHub o en el hilo del agente.</p></div></div>
+      <div class="step"><span class="n">5</span><div><strong>APO y generar la orden</strong><p>Si la orden lleva un prompt para el agente, pásalo antes por APO (abajo tienes el atajo): variantes, casos, medición y ganadora registrada. La orden sale con su rama feat/… y el equipo asignado. La pegas tú en un issue de GitHub o en el hilo del agente.</p></div></div>
       <div class="step"><span class="n">6</span><div><strong>Revisión, pruebas y tu sí</strong><p class="gate">ADA revisa el diseño si el cambio lo toca, Curie revisa, Edison prueba y Gutenberg documenta. Sin tu sí no hay merge ni publicación.</p></div></div>
     </div>
     <div class="btn-row">
@@ -832,6 +951,19 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
       <button class="btn" type="button" id="upd-descargar">Descargar .md</button>
     </div>
   </div>
+
+  <section class="apo" aria-label="APO en actualizaciones">
+    <p class="apo-kicker">APO · El mismo paso, reutilizado</p>
+    <h3>Optimiza el prompt de esta orden</h3>
+    <p class="apo-lead">El laboratorio APO vive en Crear PRD y se reutiliza aquí: este botón lleva el cambio de arriba como prompt original, genera las variantes original, corta y CRCI y te deja probarlas con casos, medirlas y registrar la ganadora. Al regenerar la orden, la ganadora registrada se incluye en el documento. Sin claves, sin enviar ni publicar nada solo.</p>
+    <div class="apo-steps" aria-label="Pasos APO en actualización">
+      <span>1 · Llevar el cambio a APO</span><span>2 · Variantes y casos</span><span>3 · Medir</span><span class="last">4 · Ganadora en la orden</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="apo-desde-orden">Optimizar este cambio con APO</button>
+      <button class="btn" type="button" id="apo-ir-actualizar">Abrir el laboratorio APO</button>
+    </div>
+  </section>
 </section>
 
 <!-- ================= CUMPLIMIENTO ================= -->
@@ -868,7 +1000,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px 6px
   </div>
 </section>
 
-<footer>CREATOR · Fábrica de apps FONSISNET · GitHub manda, tú apruebas</footer>
+<footer>CREATOR · Fábrica de apps FONSISNET IA · GitHub manda, tú apruebas</footer>
 </div>
 
 <!-- ================= BOTTOM NAV ================= -->
@@ -1099,20 +1231,23 @@ function prdMarkdown(p){
   equipoAsignadoMarkdown().forEach(function(x){L.push(x)});
   L.push("","## Flujo de trabajo (GitHub manda)","",
     "1. Este PRD se versiona en el repositorio (PRD.md + prd.schema.json).",
-    "2. Reglas del repo breves en AGENTS.md (1-2 pantallas): comandos, mapa de carpetas y reglas duras.",
-    "3. Todo el trabajo en ramas feat/…; la rama principal está protegida.",
-    "4. Cada cambio entra por Pull Request con revisión, tipos, lint y tests en verde.",
-    "5. Aprobación humana obligatoria antes de mergear, migrar datos o publicar.",
-    "6. Nada se envía ni se publica solo: el último paso lo da el dueño.","");
-  L.push("## Criterios de aceptación","");
+    "2. APO antes de construir: el prompt pasa por optimización automática en CREATOR (variantes original, corta y CRCI, casos, medición y ganadora registrada).",
+    "3. Reglas del repo breves en AGENTS.md (1-2 pantallas): comandos, mapa de carpetas y reglas duras.",
+    "4. Todo el trabajo en ramas feat/…; la rama principal está protegida.",
+    "5. Cada cambio entra por Pull Request con revisión, tipos, lint y tests en verde.",
+    "6. Aprobación humana obligatoria antes de mergear, migrar datos o publicar.",
+    "7. Nada se envía ni se publica solo: el último paso lo da el dueño.","");
+  apoMarkdownLines().forEach(function(x){L.push(x)});
+  L.push("","## Criterios de aceptación","");
   (p.criterios.length?p.criterios:["Funciona en móvil (360 px) sin desborde horizontal","Botones táctiles de al menos 44 px"]).forEach(function(c){L.push("- [ ] "+c)});
   if(p.fuera)L.push("","## Fuera de alcance","",p.fuera);
   L.push("","## Paquete para GitHub","",
     "- PRD.md (este documento)",
     "- prd.schema.json (resumen para los agentes)",
     "- AGENTS.md (reglas breves del repo)",
+    "- Resumen APO del prompt ganador (nombre, versión, fecha, puntuación y ganadora)",
     "- tasks/todo.md y tasks/lessons.md (tareas y lecciones)","",
-    "> Preparado en CREATOR, la fábrica de apps de FONSISNET. Sin conexión automática: se sube a GitHub a mano, tras aprobación.");
+    "> Preparado en CREATOR, la fábrica de apps de FONSISNET IA. Sin conexión automática: se sube a GitHub a mano, tras aprobación.");
   return L.join("\n");
 }
 function generarPRD(conScroll){
@@ -1144,6 +1279,10 @@ $("prd-copiar-json").addEventListener("click",function(){
     usuario:p.usuario,cuentas:p.cuentas,funciones:p.funciones,datos:p.datos,pagos:p.pagos,ia:p.ia,
     backend:p.backend,repo:p.repo,criterios:p.criterios,fuera_de_alcance:p.fuera,
     cumplimiento:cumplimientoPRD(p.cuentas,p.pagos,p.ia),
+    apo:apoGanadora?{nombre:apoGanadora.nombre,version:apoGanadora.version,fecha:apoGanadora.fecha,
+      puntuacion:Math.round(apoGanadora.puntuacion*10)/10,ganadora:apoGanadora.varianteNombre,
+      casos:apoGanadora.casos,medicion:apoGanadora.medicion,prompt_ganador:apoGanadora.texto}
+      :{estado:"Pendiente: pasar el prompt por APO en CREATOR (variantes original, corta y CRCI, casos, medición y ganadora registrada)"},
     estructura:{ceo:"Alfonso (Nivel 0)",directores:["Leonardo","Curie","Gutenberg"],
       especialistas:["Turing","Hopper","ADA","Edison"],
       vigilante_externo:"VIRGILIO — independiente, fuera de la cadena: solo lee y propone",
@@ -1165,7 +1304,7 @@ $("prd-a-proyectos").addEventListener("click",function(){
     stack:ultimoPRD.stack.split(" (")[0],backend:ultimoPRD.backend.split(" (")[0],
     estado:"PRD listo",cumple:"Sin revisar"
   });
-  renderProyectos();go("proyectos");toast("Añadido a Proyectos");
+renderProyectos();go("proyectos");toast("Añadido a Proyectos");
 });
 
 /* ---------- Proyectos ---------- */
@@ -1291,11 +1430,12 @@ function generarOrden(conScroll){
   L.push("","## Criterios de aceptación","");
   (criterios.length?criterios:["El cambio se ve y funciona en móvil (360 px) sin desborde","Lo que ya funcionaba sigue funcionando"]).forEach(function(c){L.push("- [ ] "+c)});
   equipoAsignadoMarkdown().forEach(function(x){L.push(x)});
+  apoMarkdownLines().forEach(function(x){L.push(x)});
   L.push("","## Puerta humana y reversión","",
     "- Nada irreversible sin el sí de Alfonso: sin su sí no hay merge"+(bd?", ni migración":"")+", ni publicación, ni envío, ni borrado.",
     "- Si algo sale mal: revertir el PR / volver al commit anterior"+(bd?" y aplicar el rollback de la migración":"")+".",
     "- Al cerrar: actualizar tasks/todo.md y anotar la lección en tasks/lessons.md.","",
-    "> Preparado en CREATOR, la fábrica de apps de FONSISNET. Nada se ha enviado ni publicado: esta orden se pega a mano donde toque.");
+    "> Preparado en CREATOR, la fábrica de apps de FONSISNET IA. Nada se ha enviado ni publicado: esta orden se pega a mano donde toque.");
   ultimaOrden=L.join("\n");
   $("upd-texto").value=ultimaOrden;
   $("upd-output").classList.add("show");
@@ -1398,7 +1538,7 @@ $("cumple-reset").addEventListener("click",function(){
 var PLANTILLA_MAESTRA=[
 "# Plantilla maestra CREATOR v0.1 — apps web y actualizaciones",
 "",
-"> Plantilla inicial reutilizable de la fábrica FONSISNET. Sirve para una app web nueva y para actualizar una que ya existe.",
+"> Plantilla inicial reutilizable de la fábrica FONSISNET IA. Sirve para una app web nueva y para actualizar una que ya existe.",
 "> Sin Lovable. GitHub es la fuente de verdad. Nada se publica solo: la puerta humana es Alfonso, el CEO.",
 "",
 "## 1. Cuándo se usa",
@@ -1483,16 +1623,28 @@ var PLANTILLA_MAESTRA=[
 "- Permiso antes que conexión: Synology FOTOS CLIENTES solo con el sí de Toni y usuario limitado partes-trabajo; si la carpeta es ambigua, no guardar y avisar.",
 "- En CREATOR puedes ver su PRD y su orden de actualización ya generados como ejemplo, sin tocar la app real.",
 "",
-"## 10. Lista de arranque de un proyecto nuevo",
+"## 10. APO: optimización automática de prompts",
+"",
+"Paso fijo antes de construir y en cada actualización con prompt: probar, medir y mejorar cada prompt en el laboratorio APO de CREATOR (Crear PRD, reutilizable desde Actualizar).",
+"",
+"- Generar tres variantes: original, corta y estructurada CRCI (Contexto, Rol, Criterios de éxito, Instrucciones).",
+"- Probar las tres con los mismos casos (normal, límite y con huecos) en la IA de Alfonso. Sin claves en la app.",
+"- Medir igual para todas: claridad 30 puntos, resultado con los casos 50, eficiencia en tokens estimados 20 y cada error resta 5. Total sobre 100, en tabla editable.",
+"- Quedarse con la ganadora y registrar su versión: nombre, versión, fecha, puntuación y variante ganadora.",
+"- Guardar el resumen APO copiable en GitHub junto al PRD. La ganadora registrada entra en el PRD y en la orden de cambio al regenerarlos.",
+"- Presupuesto, si hace falta: precio de mercado según alcance, sin tarifa fija en la plantilla.",
+"",
+"## 11. Lista de arranque de un proyecto nuevo",
 "",
 "- [ ] Crear el repositorio en GitHub con esta estructura (lo crea Alfonso; la fábrica no se conecta sola).",
 "- [ ] Generar el PRD en CREATOR y subir PRD.md + prd.schema.json.",
+"- [ ] Pasar el prompt por APO y registrar la ganadora con su versión.",
 "- [ ] Registrar el proyecto en CREATOR y descargar la copia del registro.",
 "- [ ] Pasar la lista de cumplimiento España/UE y copiar lo que falta.",
 "- [ ] Primera rama feat/… con un cambio pequeño y criterios comprobables.",
 "- [ ] Revisión, pruebas y publicación solo con el sí de Alfonso.",
 "",
-"> Plantilla maestra CREATOR v0.1 · Fábrica de apps FONSISNET · Sin Lovable, GitHub manda, tú apruebas."
+"> Plantilla maestra CREATOR v0.1 · Fábrica de apps FONSISNET IA · Sin Lovable, GitHub manda, tú apruebas."
 ].join("\n");
 
 function verificarPlantilla(){
@@ -1509,6 +1661,8 @@ function verificarPlantilla(){
     ["Arquitectura de Arnau","arquitectura de arnau"],
     ["Cumplimiento España / UE","cumplimiento españa / ue"],
     ["Ejemplo parte de Toni","ejemplo de aprendizaje: el parte de toni"],
+    ["APO: variantes, casos y ganadora","apo: optimización automática de prompts"],
+    ["Precio de mercado según alcance","precio de mercado según alcance"],
     ["Nada se publica solo","nada se publica solo"]
   ];
   var ok=0;
@@ -1689,6 +1843,307 @@ $("piloto-ver-orden").addEventListener("click",function(){
   go("actualizaciones");$("upd-output").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("piloto-regenerar").addEventListener("click",function(){cargarPiloto(true)});
+
+  /* ---------- APO: optimización automática de prompts ---------- */
+var apoVariantes=[];
+var apoRegistro=[];
+var apoGanadora=null;
+function apoTokens(texto){return Math.max(1,Math.ceil(String(texto||"").length/4))}
+function apoFechaISO(){var d=new Date();function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function apoFechaTexto(iso){
+  var p=String(iso||"").split("-");
+  if(p.length!==3)return iso||"";
+  return new Date(Number(p[0]),Number(p[1])-1,Number(p[2])).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+}
+function apoNum(x){return String(Math.round(x*10)/10).replace(".",",")}
+function apoClaridadEstimada(texto){
+  var t=String(texto||""),bajo=t.toLowerCase(),s=2;
+  if(t.length>=120)s+=0.5;
+  if(/criterio|aceptaci|comprob|verific/.test(bajo))s+=0.5;
+  if(/\bno\b|nunca|\bsin\b|l[ií]mite|prohib/.test(bajo))s+=0.5;
+  if(t.split("\n").filter(Boolean).length>=4||t.indexOf("##")>-1)s+=0.5;
+  if(/contexto|objetivo|usuario|cliente/.test(bajo))s+=0.5;
+  if(t.length>2500)s-=0.5;
+  return Math.max(0.5,Math.min(5,Math.round(s*2)/2));
+}
+function apoVarianteCorta(texto){
+  var t=String(texto||"").replace(/\s+/g," ").trim();
+  var cambios=[
+    [/quiero que por favor me hagas/gi,"Haz"],[/quiero que me hagas/gi,"Haz"],
+    [/me gustar[ií]a que hicieras/gi,"Haz"],[/por favor,?\s*/gi,""],
+    [/tiene que funcionar/gi,"Funciona"],[/tiene que/gi,"Debe"],
+    [/es importante que/gi,""],[/en primer lugar,?\s*/gi,""],
+    [/adem[aá]s de poder/gi,"y puede"],[/tal cual lo usar[ií]as/gi,""]
+  ];
+  cambios.forEach(function(c){t=t.replace(c[0],c[1])});
+  var vistas={},frases=[];
+  (t.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).forEach(function(f){
+    var limpia=f.trim(),clave=limpia.toLowerCase();
+    if(limpia&&!vistas[clave]){vistas[clave]=1;frases.push(limpia)}
+  });
+  return frases.join(" ").replace(/\s+/g," ").trim();
+}
+function apoVarianteCRCI(texto){
+  var nombreApp=$("prd-nombre").value.trim();
+  var objetivo=$("prd-objetivo").value.trim();
+  var criterios=lines($("prd-criterios").value);
+  var contexto=nombreApp?("App «"+nombreApp+"» de FONSISNET IA, móvil primero. GitHub es la fuente de verdad y el PRD manda.")
+    :"App web de FONSISNET IA, móvil primero. GitHub es la fuente de verdad y el PRD manda.";
+  if(objetivo)contexto+=" Objetivo: "+objetivo;
+  var listaCriterios=criterios.length?criterios.slice(0,5):[
+    "Funciona en el móvil sin desborde en 360 px, con botones táctiles de 44 px o más",
+    "Lo que ya funciona no se rompe: cambio acotado, en rama feat/…",
+    "Sin claves en la app y sin enviar ni publicar nada solo",
+    "Nada irreversible sin el sí de Alfonso"
+  ];
+  return [
+    "## Contexto",contexto,"",
+    "## Rol",
+    "Actúa como el equipo CREATOR de FONSISNET IA: Leonardo coordina y no ejecuta, ADA propone y revisa el diseño y la usabilidad, Hopper construye la interfaz, Turing cuida datos y permisos, Edison prueba, Curie revisa cumplimiento España/UE y Gutenberg documenta. VIRGILIO vigila desde fuera, solo lee y propone; ARNAU solo crea un agente nuevo si hace falta, con su filtro y dossier de 4 líneas.","",
+    "## Criterios de éxito",
+    listaCriterios.map(function(c){return "- "+c}).join("\n"),
+    "- Si falta un dato, pregunta antes de inventarlo. Precios, si hacen falta, a precio de mercado según alcance.","",
+    "## Instrucciones",
+    String(texto||"").trim(),"",
+    "Entrega el resultado listo para revisar, con cómo comprobar cada criterio. No publiques, no envíes y no borres nada sin el sí de Alfonso."
+  ].join("\n");
+}
+function apoPuntuacion(v,minTokens){
+  var claridad=Math.max(0,Math.min(5,Number(v.claridad)||0));
+  var resultado=Math.max(0,Math.min(5,Number(v.resultado)||0));
+  var tokens=Math.max(1,Number(v.tokens)||apoTokens(v.texto));
+  var errores=Math.max(0,Number(v.errores)||0);
+  var total=(claridad/5)*30+(resultado/5)*50+20*(minTokens/tokens)-errores*5;
+  return Math.max(0,Math.min(100,total));
+}
+function apoActualizarPuntuaciones(){
+  if(!apoVariantes.length)return;
+  var minTokens=Math.min.apply(null,apoVariantes.map(function(v){return Math.max(1,Number(v.tokens)||apoTokens(v.texto))}));
+  apoVariantes.forEach(function(v,i){
+    v.puntuacion=apoPuntuacion(v,minTokens);
+    var celda=$("apo-score-"+i);
+    if(celda)celda.innerHTML=apoNum(v.puntuacion)+' <small>/100'+(v.resultado===""?" · provisional":"")+"</small>";
+  });
+}
+function apoRenderVariantes(){
+  $("apo-variantes").innerHTML=apoVariantes.map(function(v,i){
+    var esGanadora=apoGanadora&&apoGanadora.varianteId===v.id;
+    return '<tr'+(esGanadora?' class="ganadora"':"")+'>'+
+    '<td data-label="Variante"><span class="var-name">'+esc(v.nombre)+'</span><span class="var-sub">'+esc(v.sub)+'</span>'+
+      '<span class="winner-tag">Ganadora registrada</span></td>'+
+    '<td data-label="Texto del prompt"><textarea data-apo="'+i+'" data-campo="texto" aria-label="Texto de la variante '+esc(v.nombre)+'">'+esc(v.texto)+'</textarea></td>'+
+    '<td data-label="Claridad 0–5"><input type="number" min="0" max="5" step="0.5" data-apo="'+i+'" data-campo="claridad" value="'+esc(v.claridad)+'" aria-label="Claridad de '+esc(v.nombre)+', de 0 a 5"></td>'+
+    '<td data-label="Resultado 0–5"><input type="number" min="0" max="5" step="0.5" data-apo="'+i+'" data-campo="resultado" value="'+esc(v.resultado)+'" placeholder="—" aria-label="Resultado de '+esc(v.nombre)+' con los casos, de 0 a 5"></td>'+
+    '<td data-label="Tokens estimados"><input type="number" min="1" step="1" data-apo="'+i+'" data-campo="tokens" value="'+esc(v.tokens)+'" aria-label="Tokens estimados de '+esc(v.nombre)+'"></td>'+
+    '<td data-label="Errores"><input type="number" min="0" step="1" data-apo="'+i+'" data-campo="errores" value="'+esc(v.errores)+'" aria-label="Errores de '+esc(v.nombre)+' en los casos"></td>'+
+    '<td data-label="Puntuación"><span class="score" id="apo-score-'+i+'">—</span></td></tr>';
+  }).join("");
+  $("apo-variantes").querySelectorAll("[data-apo]").forEach(function(el){
+    el.addEventListener("input",function(){
+      var v=apoVariantes[Number(el.getAttribute("data-apo"))],campo=el.getAttribute("data-campo");
+      if(campo==="texto"){
+        v.texto=el.value;v.tokens=apoTokens(el.value);
+        var tok=$("apo-variantes").querySelector('[data-apo="'+el.getAttribute("data-apo")+'"][data-campo="tokens"]');
+        if(tok)tok.value=v.tokens;
+      }else if(campo==="resultado"){
+        v.resultado=el.value===""?"":Number(el.value);
+      }else{
+        v[campo]=Number(el.value)||0;
+      }
+      apoActualizarPuntuaciones();
+    });
+  });
+  apoActualizarPuntuaciones();
+}
+function apoGenerarVariantes(avisar){
+  var original=$("apo-original").value.trim(),err=$("apo-error");
+  if(!original||!$("apo-nombre").value.trim()||!$("apo-version").value.trim()){
+    err.textContent="APO necesita nombre del prompt, versión y el prompt original.";
+    err.classList.add("show");return false;
+  }
+  err.classList.remove("show");
+  var textos=[
+    {id:"original",nombre:"Original",sub:"Tal cual lo pegaste",texto:original},
+    {id:"corta",nombre:"Corta",sub:"Mismo encargo, menos palabras y menos tokens",texto:apoVarianteCorta(original)},
+    {id:"crci",nombre:"Estructurada CRCI",sub:"Contexto · Rol · Criterios · Instrucciones",texto:apoVarianteCRCI(original)}
+  ];
+  apoVariantes=textos.map(function(v){
+    return{id:v.id,nombre:v.nombre,sub:v.sub,texto:v.texto,
+      claridad:apoClaridadEstimada(v.texto),resultado:"",tokens:apoTokens(v.texto),errores:0,puntuacion:0};
+  });
+  apoRenderVariantes();
+  $("apo-estado").textContent="3 variantes generadas. Prueba cada una con los "+lines($("apo-casos").value).length+
+    " caso(s) en tu IA, anota resultado (0–5) y errores, y registra la ganadora.";
+  if(avisar)toast("Variantes APO generadas: original, corta y CRCI");
+  return true;
+}
+function apoResumenTexto(){
+  if(!apoGanadora)return "";
+  var L=[
+    "# APO · Resumen de optimización de prompt","",
+    "- Prompt: "+apoGanadora.nombre,
+    "- Versión registrada: "+apoGanadora.version,
+    "- Fecha: "+apoFechaTexto(apoGanadora.fecha),
+    "- Variante ganadora: "+apoGanadora.varianteNombre,
+    "- Puntuación ganadora: "+apoNum(apoGanadora.puntuacion)+" / 100","",
+    "## Casos de prueba",""
+  ];
+  (apoGanadora.casos.length?apoGanadora.casos:["(sin casos anotados)"]).forEach(function(c){L.push("- "+c)});
+  L.push("","## Medición de las variantes","",
+    "| Variante | Claridad /5 | Resultado /5 | Tokens estimados | Errores | Puntuación /100 |",
+    "|---|---|---|---|---|---|");
+  apoGanadora.medicion.forEach(function(m){
+    L.push("| "+m.nombre+" | "+apoNum(m.claridad)+" | "+apoNum(m.resultado)+" | "+m.tokens+" | "+m.errores+" | "+apoNum(m.puntuacion)+" |");
+  });
+  L.push("","Medición: claridad 30 puntos, resultado con los casos 50, eficiencia en tokens estimados 20 y cada error resta 5.",
+    "","## Prompt ganador ("+apoGanadora.varianteNombre+", "+apoGanadora.version+")","",
+    "```",apoGanadora.texto,"```","",
+    "## Registro de versiones","",
+    "| Nombre | Versión | Fecha | Puntuación | Ganadora |","|---|---|---|---|---|");
+  apoRegistro.forEach(function(r){
+    L.push("| "+r.nombre+" | "+r.version+" | "+apoFechaTexto(r.fecha)+" | "+apoNum(r.puntuacion)+" / 100 | "+r.varianteNombre+" |");
+  });
+  L.push("","APO en CREATOR, fábrica de apps de FONSISNET IA: probar, medir y mejorar cada prompt. Sin claves en la app, nada enviado ni publicado solo, nada irreversible sin el sí de Alfonso. Guardar en GitHub junto al PRD, que es la fuente de verdad.");
+  return L.join("\n");
+}
+function apoRefrescarResumen(){
+  var resumen=apoResumenTexto();
+  $("apo-resumen").value=resumen;
+  $("apo-resumen").classList.toggle("show",!!resumen);
+  $("apo-copiar-resumen").disabled=!resumen;
+  $("apo-descargar-resumen").disabled=!resumen;
+  $("apo-copiar-ganadora").disabled=!apoGanadora;
+}
+function apoRenderRegistro(){
+  var box=$("apo-registro");
+  if(!apoRegistro.length){
+    box.innerHTML='<tr><td data-label="Registro">Aún sin versiones registradas. Cuando elijas la ganadora, aquí quedan nombre, versión, fecha, puntuación y ganadora.</td></tr>';
+    return;
+  }
+  box.innerHTML=apoRegistro.map(function(r,i){
+    return '<tr>'+
+    '<td data-label="Nombre"><input type="text" data-reg="'+i+'" data-campo="nombre" value="'+esc(r.nombre)+'" aria-label="Nombre del prompt registrado"></td>'+
+    '<td data-label="Versión"><input type="text" data-reg="'+i+'" data-campo="version" value="'+esc(r.version)+'" aria-label="Versión registrada"></td>'+
+    '<td data-label="Fecha"><input type="date" data-reg="'+i+'" data-campo="fecha" value="'+esc(r.fecha)+'" aria-label="Fecha del registro"></td>'+
+    '<td data-label="Puntuación /100"><input type="number" min="0" max="100" step="0.1" data-reg="'+i+'" data-campo="puntuacion" value="'+esc(Math.round(r.puntuacion*10)/10)+'" aria-label="Puntuación registrada"></td>'+
+    '<td data-label="Ganadora"><select data-reg="'+i+'" data-campo="varianteNombre" aria-label="Variante ganadora registrada">'+
+      ["Original","Corta","Estructurada CRCI"].map(function(n){
+        return '<option'+(r.varianteNombre===n?" selected":"")+'>'+n+"</option>";
+      }).join("")+"</select></td>"+
+    '<td data-label="Quitar"><button class="btn small danger" type="button" data-reg-del="'+i+'">Quitar</button></td></tr>';
+  }).join("");
+  box.querySelectorAll("[data-reg]").forEach(function(el){
+    el.addEventListener("input",function(){
+      var r=apoRegistro[Number(el.getAttribute("data-reg"))],campo=el.getAttribute("data-campo");
+      r[campo]=campo==="puntuacion"?(Number(el.value)||0):el.value;
+      apoRefrescarResumen();
+    });
+  });
+  box.querySelectorAll("[data-reg-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      apoRegistro.splice(Number(b.getAttribute("data-reg-del")),1);
+      apoRenderRegistro();apoRefrescarResumen();toast("Versión quitada del registro APO");
+    });
+  });
+}
+function apoSiguienteVersion(version){
+  var m=String(version||"").match(/^v(\d+)\.(\d+)$/i);
+  return m?("v"+m[1]+"."+(Number(m[2])+1)):"v1.1";
+}
+function apoRegistrar(){
+  var err=$("apo-error");
+  if(!apoVariantes.length&&!apoGenerarVariantes(false))return;
+  if(!lines($("apo-casos").value).length){
+    err.textContent="Añade al menos un caso de prueba: APO mide probando, no a ojo.";
+    err.classList.add("show");return;
+  }
+  if(apoVariantes.some(function(v){return v.resultado===""})){
+    err.textContent="Prueba las tres variantes con los casos y anota el resultado (0–5) de cada una antes de registrar la ganadora.";
+    err.classList.add("show");
+    $("apo-estado").textContent="Falta el resultado de alguna variante: pruébalas con los casos en tu IA y puntúa 0–5.";
+    return;
+  }
+  err.classList.remove("show");
+  apoActualizarPuntuaciones();
+  var ganadora=apoVariantes.slice().sort(function(a,b){return b.puntuacion-a.puntuacion})[0];
+  var entrada={
+    nombre:$("apo-nombre").value.trim(),version:$("apo-version").value.trim(),
+    fecha:apoFechaISO(),puntuacion:ganadora.puntuacion,
+    varianteId:ganadora.id,varianteNombre:ganadora.nombre
+  };
+  apoRegistro.push(entrada);
+  apoGanadora={
+    nombre:entrada.nombre,version:entrada.version,fecha:entrada.fecha,
+    puntuacion:entrada.puntuacion,varianteId:ganadora.id,varianteNombre:ganadora.nombre,
+    texto:ganadora.texto,casos:lines($("apo-casos").value),
+    medicion:apoVariantes.map(function(v){
+      return{nombre:v.nombre,claridad:Number(v.claridad)||0,resultado:Number(v.resultado)||0,
+        tokens:Number(v.tokens)||apoTokens(v.texto),errores:Number(v.errores)||0,puntuacion:v.puntuacion};
+    })
+  };
+  apoRenderVariantes();apoRenderRegistro();apoRefrescarResumen();
+  var siguiente=apoSiguienteVersion(entrada.version);
+  $("apo-version").value=siguiente;
+  $("apo-estado").textContent="Ganadora registrada: "+entrada.varianteNombre+" · "+entrada.nombre+" "+entrada.version+
+    " · "+apoFechaTexto(entrada.fecha)+" · "+apoNum(entrada.puntuacion)+" / 100. La próxima mejora empieza como "+siguiente+
+    ". Copia el resumen y guárdalo en GitHub; al regenerar el PRD o la orden, la ganadora entra en el documento.";
+  toast("APO: ganadora "+entrada.varianteNombre+" registrada ("+entrada.version+")");
+}
+function apoMarkdownLines(){
+  if(!apoGanadora){
+    return ["","## APO · Optimización automática de prompts","",
+      "- [ ] Pasar el prompt de construcción por APO en CREATOR (Crear PRD): variantes original, corta y estructurada CRCI, prueba con casos, medición de claridad, resultado, tokens estimados y errores, y ganadora registrada con nombre, versión, fecha y puntuación.",
+      "- Sin claves en la app: las variantes se prueban en la IA de Alfonso y la medición queda registrada en CREATOR y en GitHub."];
+  }
+  return ["","## APO · Prompt optimizado (ganadora registrada)","",
+    "- Prompt: "+apoGanadora.nombre+" · Versión: "+apoGanadora.version+" · Fecha: "+apoFechaTexto(apoGanadora.fecha),
+    "- Variante ganadora: "+apoGanadora.varianteNombre+" · Puntuación: "+apoNum(apoGanadora.puntuacion)+" / 100",
+    "- Medición: "+apoGanadora.medicion.map(function(m){
+        return m.nombre+" (claridad "+apoNum(m.claridad)+"/5, resultado "+apoNum(m.resultado)+"/5, "+m.tokens+" tokens estimados, "+m.errores+" errores, "+apoNum(m.puntuacion)+"/100)";
+      }).join(" · "),
+    "- Casos probados: "+(apoGanadora.casos.join(" · ")||"(sin casos anotados)"),"",
+    "Prompt ganador:","","```",apoGanadora.texto,"```"];
+}
+function apoIr(){
+  go("prd");
+  setTimeout(function(){$("apo").scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+$("apo-generar").addEventListener("click",function(){apoGenerarVariantes(true)});
+$("apo-registrar").addEventListener("click",apoRegistrar);
+$("apo-copiar-ganadora").addEventListener("click",function(){
+  if(apoGanadora)copiar(apoGanadora.texto,"Prompt ganador copiado");
+});
+$("apo-copiar-resumen").addEventListener("click",function(){copiar($("apo-resumen").value,"Resumen APO copiado")});
+$("apo-descargar-resumen").addEventListener("click",function(){
+  descargar("apo-"+slug($("apo-nombre").value)+".md",$("apo-resumen").value);
+});
+$("apo-desde-prd").addEventListener("click",function(){
+  var p=leerPRD();
+  if(!p.nombre||!p.objetivo){toast("Rellena primero nombre y objetivo del PRD");return}
+  $("apo-nombre").value="Prompt de construcción · "+p.nombre;
+  $("apo-original").value="Construye la app web «"+p.nombre+"» para "+(p.usuario||"su usuario tipo")+". Objetivo: "+p.objetivo+
+    (p.funciones.length?" Funciones imprescindibles: "+p.funciones.join("; ")+".":"")+
+    (p.criterios.length?" Criterios de aceptación: "+p.criterios.join("; ")+".":"")+
+    (p.fuera?" Fuera de alcance: "+p.fuera:"")+
+    " Móvil primero, sin claves en la app, nada se envía ni se publica solo y nada irreversible sin el sí de Alfonso.";
+  if(apoGenerarVariantes(true))$("apo").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("apo-desde-orden").addEventListener("click",function(){
+  var cambio=$("upd-cambio").value.trim();
+  if(!cambio){toast("Escribe primero qué hay que cambiar en la orden");$("upd-cambio").focus();return}
+  $("apo-nombre").value="Prompt de actualización · "+($("upd-nombre").value.trim()||"app");
+  $("apo-original").value="Actualiza la app «"+($("upd-nombre").value.trim()||"sin nombre")+"» con este cambio acotado: "+cambio+
+    ($("upd-notocar").value.trim()?" Qué NO tocar: "+$("upd-notocar").value.trim():"")+
+    (lines($("upd-criterios").value).length?" Criterios de aceptación: "+lines($("upd-criterios").value).join("; ")+".":"")+
+    " Trabajo en rama feat/…, sin regenerar el proyecto, sin claves en la app y nada irreversible sin el sí de Alfonso.";
+  apoIr();
+  apoGenerarVariantes(true);
+});
+$("apo-ir").addEventListener("click",apoIr);
+$("apo-ir-actualizar").addEventListener("click",apoIr);
+apoGenerarVariantes(false);
+apoRenderRegistro();
+apoRefrescarResumen();
 
 renderProyectos();
 renderChecklist();
