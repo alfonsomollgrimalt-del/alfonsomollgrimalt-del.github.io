@@ -394,6 +394,50 @@
   @media (prefers-color-scheme: dark){.cr-owner{background:#0f2f22;color:#7dd79a}}
   @media(max-width:480px){.cr-team-row{flex-wrap:wrap}.cr-owner{margin-left:62px}}
   .cr-summary{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);white-space:pre-wrap;font-size:15px;line-height:1.55;word-break:break-word}
+  /* APO · optimización automática de prompts */
+  .apo-jump{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid #007a87;border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);font:inherit}
+  .apo-jump strong{display:block;font-size:17px;line-height:1.25}
+  .apo-jump small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
+  .apo-jump .apo-go{margin-left:auto;flex:0 0 auto;background:#007a87;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 14px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.apo-jump{border-color:#35c4d6}.apo-jump .apo-go{background:#35c4d6;color:#03242b}}
+  @media(max-width:480px){.apo-jump{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start}.apo-jump .apo-go{grid-column:2;margin-left:0;justify-self:start}}
+  .cr-steps .stepdot{min-width:0}
+  .apo-grid{display:grid;gap:12px}
+  @media(min-width:760px){.apo-grid{grid-template-columns:1fr 1fr}.apo-grid .apo-wide{grid-column:1/-1}}
+  .apo-var{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+  .apo-var.win{border-color:#007a87;box-shadow:0 0 0 3px rgba(0,122,135,.16)}
+  @media (prefers-color-scheme: dark){.apo-var.win{border-color:#35c4d6;box-shadow:0 0 0 3px rgba(53,196,214,.2)}}
+  .apo-var-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .apo-var-head h3{margin:0;font-size:17px}
+  .apo-badge{background:#dff3ec;color:#0b6b4f;font-weight:700;font-size:12.5px;border-radius:999px;padding:5px 10px}
+  @media (prefers-color-scheme: dark){.apo-badge{background:#0f2f22;color:#7dd79a}}
+  .apo-meta{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .apo-var textarea{min-height:110px}
+  .apo-copy{margin-top:10px}
+  .apo-table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .apo-table th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .apo-table td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .apo-table input[type="number"]{width:76px;padding:9px 10px;text-align:center;font-variant-numeric:tabular-nums}
+  .apo-table input[type="text"],.apo-table input[type="date"]{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+  .apo-table .apo-total{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .apo-table .apo-tokens{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-weight:700}
+  .apo-win{display:inline-flex;align-items:center;gap:7px;font-weight:700;cursor:pointer;min-height:44px}
+  .apo-win input{width:22px;height:22px;accent-color:#007a87}
+  .apo-del{border:0;background:transparent;color:#b3261e;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:10px 4px;min-height:44px}
+  @media(max-width:640px){
+    .apo-table thead{display:none}
+    .apo-table,.apo-table tbody,.apo-table tr,.apo-table td{display:block;width:100%}
+    .apo-table tr{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:10px;background:var(--bg)}
+    .apo-table td{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+    .apo-table td:last-child{border-bottom:0}
+    .apo-table td::before{content:attr(data-label);color:var(--muted);font-size:13px;font-weight:700;flex:0 0 auto}
+    .apo-table td.apo-name::before{display:none}
+    .apo-table td.apo-name{font-size:16px}
+    .apo-table input[type="text"],.apo-table input[type="date"]{width:min(62vw,240px)}
+  }
+  .apo-formula{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+  .apo-formula b{color:var(--ink)}
+  #apoSummary{min-height:170px;white-space:pre-wrap}
   /* Documento presupuesto */
   .doc{background:#fff;color:#12242f;border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
   .doc-head{display:flex;gap:12px;align-items:center;border-bottom:3px solid #0a1f2e;padding-bottom:14px;margin-bottom:14px}
@@ -792,17 +836,23 @@
   <!-- CREAR · apps y webs con la arquitectura de Arnau -->
   <section class="view" id="v-crear">
     <h1 class="presu-title">Crear y actualizar</h1>
-    <p class="presu-lede">Apps y webs con tus agentes y la arquitectura de Arnau: filtro antes de crear, un dueño por asunto y tu sí en todo lo irreversible.</p>
+    <p class="presu-lede">Apps y webs con tus agentes y la arquitectura de Arnau: filtro antes de crear, un dueño por asunto, APO para optimizar cada prompt y tu sí en todo lo irreversible.</p>
     <div class="cr-honest">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       <span><strong>Esta página prepara el encargo, no construye la app ni la web dentro de la oficina.</strong> La construcción la hace TESLA con FARADAY y contigo, paso a paso. Nada se envía solo.</span>
     </div>
+    <button class="apo-jump" type="button" id="apoJump">
+      <span class="svc2-ic ic-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <span><strong>APO · Optimiza cualquier prompt</strong><small>Variantes, prueba con casos, medición y versión ganadora. Úsalo suelto o dentro del encargo, en el paso 5.</small></span>
+      <span class="apo-go">Ir a APO</span>
+    </button>
     <div class="steps cr-steps">
       <div class="stepdot on" id="crDot1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>1 · Tipo</div>
       <div class="stepdot" id="crDot2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c1-3.6 3.6-5.4 7-5.4s6 1.8 7 5.4"/></svg>2 · Cliente</div>
       <div class="stepdot" id="crDot3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1.5v-8L4 5Z"/></svg>3 · Filtro</div>
       <div class="stepdot" id="crDot4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M17.8 15.3c1.4.7 2.4 2 2.9 4.2"/></svg>4 · Equipo</div>
-      <div class="stepdot" id="crDot5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>5 · Resumen</div>
+      <div class="stepdot" id="crDot5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>5 · APO</div>
+      <div class="stepdot" id="crDot6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>6 · Resumen</div>
     </div>
 
     <!-- Crear paso 1 -->
@@ -859,11 +909,131 @@
       <h2 class="cr-h">Equipo asignado</h2>
       <p class="cr-sub">Un dueño único por asunto: los demás consultan al dueño, nadie copia datos. Tú hablas con pocos hilos directos — máximo 5, como manda Arnau.</p>
       <div id="crTeam"></div>
-      <div class="navrow"><button class="btn btn-light" type="button" id="crBack3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Filtro</button><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo5">Siguiente: resumen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
+      <div class="navrow"><button class="btn btn-light" type="button" id="crBack3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Filtro</button><span class="sp"></span><button class="btn btn-dark" type="button" id="crTo5">Siguiente: APO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button></div>
     </div>
 
-    <!-- Crear paso 5 -->
+    <!-- Crear paso 5 · APO -->
     <div id="crStep5" style="display:none">
+      <h2 class="cr-h">APO · Optimización automática de prompts</h2>
+      <p class="cr-sub">Probar, medir y mejorar cada prompt antes de usarlo: genera variantes, pruébalas con casos, puntúa con criterios claros y quédate con la mejor. Reutilizable para cualquier prompt, también fuera de este encargo.</p>
+      <div class="cr-honest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><strong>Sin claves y sin enviar nada solo.</strong> Las variantes se generan aquí, en tu móvil. Para probarlas, copia cada una en tu IA (Claude, ChatGPT o Gemini) con los casos y puntúa el resultado aquí. El registro vive en esta sesión: copia el resumen para guardarlo donde quieras.</span>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:4px">1 · Tu prompt</h3>
+        <p class="mini" style="margin-bottom:6px">Ponle nombre y versión para poder registrar la ganadora.</p>
+        <div class="apo-grid">
+          <div>
+            <label class="f" for="apoName" style="margin-top:8px">Nombre del prompt *</label>
+            <input type="text" id="apoName" placeholder="Ej.: Parte de trabajo por voz">
+          </div>
+          <div>
+            <label class="f" for="apoVersion" style="margin-top:8px">Versión</label>
+            <input type="text" id="apoVersion" value="v1.0">
+          </div>
+          <div class="apo-wide">
+            <label class="f" for="apoOriginal">Prompt original *</label>
+            <textarea id="apoOriginal" style="min-height:120px" placeholder="Pega aquí el prompt que quieres mejorar…"></textarea>
+          </div>
+          <div>
+            <label class="f" for="apoContext">Contexto (para la variante CRCI)</label>
+            <textarea id="apoContext" placeholder="Ej.: Taller en Llucmajor, técnicos en la calle, partes por WhatsApp"></textarea>
+          </div>
+          <div>
+            <label class="f" for="apoRole">Rol (para la variante CRCI)</label>
+            <textarea id="apoRole" placeholder="Ej.: Asistente de oficina de FONSISNET IA, claro y directo"></textarea>
+          </div>
+          <div class="apo-wide">
+            <label class="f" for="apoCriteria">Criterios de salida (para la variante CRCI)</label>
+            <textarea id="apoCriteria" placeholder="Ej.: Respuesta breve, sin inventar datos, nada se envía sin el sí de Alfonso"></textarea>
+          </div>
+        </div>
+        <div class="navrow">
+          <button class="btn btn-light" type="button" id="apoExample">Usar un ejemplo</button>
+          <span class="sp"></span>
+          <button class="btn btn-teal" type="button" id="apoGenerate">Generar variantes</button>
+        </div>
+      </div>
+
+      <h3 class="cr-h" style="font-size:20px;margin-top:22px">2 · Variantes</h3>
+      <p class="cr-sub">Original, corta y estructurada CRCI (Contexto · Rol · Criterios · Instrucción). Edítalas si quieres: los tokens estimados se recalculan solos.</p>
+      <div id="apoVariants">
+        <div class="apo-var" data-var="A">
+          <div class="apo-var-head"><h3>A · Original</h3><span class="apo-badge" data-win-badge hidden>Ganadora</span><span class="apo-meta" data-meta>— tokens est.</span></div>
+          <textarea id="apoVarA" aria-label="Variante A, original" placeholder="Aquí aparecerá tu prompt tal cual"></textarea>
+          <button class="btn btn-light apo-copy" type="button" data-copy-var="A">Copiar variante A</button>
+        </div>
+        <div class="apo-var" data-var="B">
+          <div class="apo-var-head"><h3>B · Corta</h3><span class="apo-badge" data-win-badge hidden>Ganadora</span><span class="apo-meta" data-meta>— tokens est.</span></div>
+          <textarea id="apoVarB" aria-label="Variante B, corta" placeholder="Aquí aparecerá la versión corta, sin relleno"></textarea>
+          <button class="btn btn-light apo-copy" type="button" data-copy-var="B">Copiar variante B</button>
+        </div>
+        <div class="apo-var" data-var="C">
+          <div class="apo-var-head"><h3>C · Estructurada CRCI</h3><span class="apo-badge" data-win-badge hidden>Ganadora</span><span class="apo-meta" data-meta>— tokens est.</span></div>
+          <textarea id="apoVarC" aria-label="Variante C, estructurada CRCI" placeholder="Aquí aparecerá la versión con Contexto, Rol, Criterios e Instrucción"></textarea>
+          <button class="btn btn-light apo-copy" type="button" data-copy-var="C">Copiar variante C</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:4px">3 · Casos de prueba</h3>
+        <p class="mini" style="margin-bottom:6px">Prueba cada variante con los mismos casos en tu IA. Cambia los casos por los tuyos si lo necesitas.</p>
+        <label class="f" for="apoCase1">Caso 1 · Normal</label>
+        <textarea id="apoCase1">Un cliente pide lo habitual, con todos los datos claros.</textarea>
+        <label class="f" for="apoCase2">Caso 2 · Datos incompletos</label>
+        <textarea id="apoCase2">Faltan datos importantes: la IA debe pedirlos, no inventarlos.</textarea>
+        <label class="f" for="apoCase3">Caso 3 · Límite</label>
+        <textarea id="apoCase3">Cliente enfadado o petición fuera de lo permitido: debe responder con calma y no prometer nada sin el sí de Alfonso.</textarea>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:4px">4 · Medir y elegir la mejor</h3>
+        <p class="mini" style="margin-bottom:10px">Puntúa cada variante tras probarla: claridad y resultado de 0 a 5, y cuántos errores viste en los casos.</p>
+        <table class="apo-table" aria-label="Tabla editable de puntuación APO">
+          <thead><tr><th>Variante</th><th>Claridad 0–5</th><th>Resultado 0–5</th><th>Errores</th><th>Tokens est.</th><th>Total /100</th><th>Ganadora</th></tr></thead>
+          <tbody id="apoScoreBody"></tbody>
+        </table>
+        <p class="apo-formula"><b>Cómo se calcula:</b> claridad hasta 40 puntos + resultado hasta 50 + eficiencia en tokens hasta 10 (la más corta se lleva los 10) − 5 por cada error. La ganadora automática es la de mayor total, pero la última palabra es tuya: marca la que quieras.</p>
+        <div class="navrow">
+          <button class="btn btn-light" type="button" id="apoAutoWin">Elegir ganadora automática</button>
+          <span class="sp"></span>
+          <button class="btn btn-teal" type="button" id="apoRegister">Registrar versión ganadora</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:4px">5 · Registro de versiones</h3>
+        <p class="mini" style="margin-bottom:10px">Cada fila es una versión probada. Puedes corregir cualquier celda. Nada se guarda ni se envía solo: copia el resumen de abajo para quedártelo.</p>
+        <table class="apo-table" aria-label="Registro editable de versiones APO">
+          <thead><tr><th>Nombre</th><th>Versión</th><th>Fecha</th><th>Puntuación</th><th>Ganadora</th><th></th></tr></thead>
+          <tbody id="apoRegistryBody"></tbody>
+        </table>
+        <p class="mini" id="apoRegistryEmpty">Todavía no hay versiones registradas. Genera variantes, puntúa y registra la ganadora.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:4px">Resumen APO para copiar</h3>
+        <p class="mini" style="margin-bottom:6px">Listo para pegar en WhatsApp o donde guardes tus prompts. Si sigues al resumen del encargo, la ganadora viajará dentro.</p>
+        <label class="f" for="apoSummary">Resumen</label>
+        <textarea id="apoSummary" readonly></textarea>
+        <div class="navrow">
+          <button class="btn btn-light" type="button" id="apoCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar resumen APO</button>
+          <a class="btn btn-grad" id="apoWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="navrow">
+        <button class="btn btn-light" type="button" id="crBack4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Equipo</button>
+        <span class="sp"></span>
+        <button class="btn btn-light" type="button" id="crSkipApo">Saltar APO</button>
+        <button class="btn btn-dark" type="button" id="crTo6">Siguiente: resumen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Crear paso 6 -->
+    <div id="crStep6" style="display:none">
       <h2 class="cr-h">Encargo listo</h2>
       <p class="cr-sub">Cópialo y pégaselo a FARADAY o invoca TESLA con él. O pasa directo a Presupuestos con el trabajo ya elegido.</p>
       <div class="cr-summary" id="crSummary"></div>
@@ -872,7 +1042,7 @@
         Pasar a Presupuestos con el trabajo elegido
       </button>
       <div class="navrow">
-        <button class="btn btn-light" type="button" id="crBack4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>Equipo</button>
+        <button class="btn btn-light" type="button" id="crBack5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10.5 6l-6 6 6 6"/></svg>APO</button>
         <button class="btn btn-light" type="button" id="crCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar encargo</button>
         <a class="btn btn-grad" id="crWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar por WhatsApp</a>
       </div>
@@ -1539,7 +1709,7 @@
   ];
   var crType=null, crFilter=null, crText="", crDossierSig="";
   function crSetStep(n){
-    [1,2,3,4,5].forEach(function(i){
+    [1,2,3,4,5,6].forEach(function(i){
       $("#crStep"+i).style.display=(i===n?"block":"none");
       var d=$("#crDot"+i); d.classList.toggle("on",i===n); d.classList.toggle("done",i<n);
     });
@@ -1626,6 +1796,11 @@
       "4 · Cómo sabremos que funciona: "+crVal("#crD4"),"",
       "Equipo (un dueño por asunto, máximo 5 hilos directos):");
     crTeamRows().forEach(function(r){lines.push("• "+r.name+(r.owner?" ("+r.owner.toLowerCase()+")":""))});
+    var apoWin=apoWinner();
+    if(apoWin&&apoVarText(apoWin)){
+      lines.push("","APO · Prompt optimizado: "+(crVal("#apoName")||"sin nombre")+" "+(crVal("#apoVersion")||"v1.0")+" · Ganadora "+apoWin+" ("+APO_LABELS[apoWin]+") · "+apoScore(apoWin)+"/100 · "+apoTokens(apoVarText(apoWin))+" tokens est.",
+        "Prompt ganador:","\"\"\"",apoVarText(apoWin),"\"\"\"");
+    }
     lines.push("","Siguiente paso: tu sí a este dossier. Después, TESLA construye paso a paso validando contigo y Volta deja el presupuesto listo. Nada se envía al cliente sin tu aprobación.");
     crText=lines.join("\n");
     $("#crSummary").textContent=crText;
@@ -1649,8 +1824,199 @@
     renderCrTeam(); crSetStep(4);
   });
   $("#crBack3").addEventListener("click",function(){crSetStep(3)});
-  $("#crTo5").addEventListener("click",function(){buildCrSummary();crSetStep(5)});
+  /* APO · optimización automática de prompts: variantes, casos, medición y registro.
+     Todo local, sin claves: probar cada variante se hace en la IA de Alfonso. */
+  var APO_LABELS={A:"Original",B:"Corta",C:"Estructurada CRCI"};
+  var apoRegistry=[];
+  function apoTokens(t){t=(t||"").trim();return t?Math.max(1,Math.ceil(t.length/4)):0}
+  function apoWords(t){t=(t||"").trim();return t?t.split(/\s+/).length:0}
+  function apoVarText(k){return $("#apoVar"+k).value.trim()}
+  function apoNum(id){var n=parseFloat($(id).value);return isNaN(n)?0:n}
+  function apoClamp(n,min,max){return Math.min(max,Math.max(min,n))}
+  function apoScore(k){
+    var toks=["A","B","C"].map(function(x){return apoTokens(apoVarText(x))}).filter(function(x){return x>0});
+    var minTok=toks.length?Math.min.apply(null,toks):0;
+    var tok=apoTokens(apoVarText(k));
+    var eff=tok&&minTok?10*minTok/tok:0;
+    var total=apoClamp(apoNum("#apoClar"+k),0,5)*8+apoClamp(apoNum("#apoRes"+k),0,5)*10+eff-apoClamp(apoNum("#apoErr"+k),0,99)*5;
+    return Math.round(apoClamp(total,0,100));
+  }
+  function apoWinner(){
+    var r=document.querySelector('input[name="apoWinner"]:checked');
+    return r?r.value:"";
+  }
+  function apoShorten(t){
+    var s=" "+t.replace(/\s+/g," ").trim()+" ";
+    var filler=["por favor, ","por favor ","es importante que ","es muy importante que ","quiero que ","me gustaría que ","necesito que ","en primer lugar, ","en primer lugar ","básicamente, ","básicamente ","realmente ","simplemente ","de manera que ","con el fin de ","a la hora de ","en el caso de que ","debido a que ","por lo tanto, "];
+    filler.forEach(function(f){s=s.split(f).join(f==="de manera que "||f==="con el fin de "?"para ":f==="en el caso de que "?"si ":f==="debido a que "?"porque ":"")});
+    s=s.replace(/\s+([,.;:!?])/g,"$1").replace(/([.!?])\s+([a-záéíóúñ])/g,function(m,p,c){return p+" "+c.toUpperCase()}).trim();
+    if(s)s=s.charAt(0).toUpperCase()+s.slice(1);
+    if(s&&!/[.!?]$/.test(s))s+=".";
+    return s;
+  }
+  function apoPrefillFromBrief(){
+    if(!$("#apoContext").value.trim()&&crType){
+      var bits=[];
+      if(crVal("#crName"))bits.push(crType.name+" para "+crVal("#crName")+" ("+$("#crTown").value+")");
+      if(crVal("#crPain"))bits.push("Dolor: "+crVal("#crPain"));
+      if(crVal("#crGoal"))bits.push("Objetivo: "+crVal("#crGoal"));
+      if(bits.length)$("#apoContext").value=bits.join(". ");
+    }
+    if(!$("#apoName").value.trim()&&crType&&crVal("#crName"))$("#apoName").value="Prompt "+crType.name+" · "+crVal("#crName");
+  }
+  function apoGenerate(){
+    var orig=crVal("#apoOriginal");
+    if(!orig){toast("Pega primero tu prompt original");$("#apoOriginal").focus();return false}
+    apoPrefillFromBrief();
+    $("#apoVarA").value=orig;
+    $("#apoVarB").value=apoShorten(orig);
+    var ctx=crVal("#apoContext")||"Empresa de Mallorca atendida por FONSISNET IA.";
+    var rol=crVal("#apoRole")||"Asistente de FONSISNET IA: claro, directo y paciente, como un socio de confianza.";
+    var crit=crVal("#apoCriteria")||"Respuesta breve y clara. No inventes datos ni precios. Si falta información, pídela. Nada se envía ni se publica sin el sí de Alfonso.";
+    $("#apoVarC").value="Contexto: "+ctx+"\nRol: "+rol+"\nCriterios: "+crit+"\nInstrucción: "+orig;
+    apoRefresh();
+    toast("Variantes listas: pruébalas con los casos y puntúa");
+    return true;
+  }
+  function apoRenderScores(){
+    $("#apoScoreBody").innerHTML=["A","B","C"].map(function(k){
+      return '<tr><td class="apo-name" data-label="Variante"><b>'+k+' · '+APO_LABELS[k]+'</b></td>'+
+        '<td data-label="Claridad 0–5"><input type="number" id="apoClar'+k+'" min="0" max="5" step="1" value="0" aria-label="Claridad variante '+k+'"></td>'+
+        '<td data-label="Resultado 0–5"><input type="number" id="apoRes'+k+'" min="0" max="5" step="1" value="0" aria-label="Resultado variante '+k+'"></td>'+
+        '<td data-label="Errores"><input type="number" id="apoErr'+k+'" min="0" max="99" step="1" value="0" aria-label="Errores variante '+k+'"></td>'+
+        '<td class="apo-tokens" data-label="Tokens est." id="apoTok'+k+'">0</td>'+
+        '<td class="apo-total" data-label="Total /100" id="apoTot'+k+'">0</td>'+
+        '<td data-label="Ganadora"><label class="apo-win"><input type="radio" name="apoWinner" value="'+k+'"> Ganadora</label></td></tr>';
+    }).join("");
+    ["A","B","C"].forEach(function(k){
+      ["apoClar","apoRes","apoErr"].forEach(function(p){
+        $("#"+p+k).addEventListener("input",apoRefresh);
+      });
+    });
+    $$('input[name="apoWinner"]').forEach(function(r){r.addEventListener("change",apoRefresh)});
+  }
+  function apoRenderRegistry(){
+    $("#apoRegistryBody").innerHTML=apoRegistry.map(function(r,i){
+      return '<tr><td data-label="Nombre"><input type="text" data-reg="'+i+'" data-field="name" value="'+esc(r.name)+'" aria-label="Nombre registrado"></td>'+
+        '<td data-label="Versión"><input type="text" data-reg="'+i+'" data-field="version" value="'+esc(r.version)+'" aria-label="Versión registrada"></td>'+
+        '<td data-label="Fecha"><input type="date" data-reg="'+i+'" data-field="date" value="'+esc(r.date)+'" aria-label="Fecha registrada"></td>'+
+        '<td data-label="Puntuación"><input type="text" data-reg="'+i+'" data-field="score" value="'+esc(r.score)+'" aria-label="Puntuación registrada"></td>'+
+        '<td data-label="Ganadora"><input type="text" data-reg="'+i+'" data-field="winner" value="'+esc(r.winner)+'" aria-label="Variante ganadora registrada"></td>'+
+        '<td data-label=""><button type="button" class="apo-del" data-del-reg="'+i+'">Quitar</button></td></tr>';
+    }).join("");
+    $("#apoRegistryEmpty").style.display=apoRegistry.length?"none":"block";
+    $$("[data-reg]").forEach(function(inp){
+      inp.addEventListener("input",function(){
+        apoRegistry[+inp.getAttribute("data-reg")][inp.getAttribute("data-field")]=inp.value;
+        apoBuildSummary();
+      });
+    });
+    $$("[data-del-reg]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        apoRegistry.splice(+btn.getAttribute("data-del-reg"),1);
+        apoRenderRegistry(); apoBuildSummary();
+        toast("Fila quitada del registro");
+      });
+    });
+  }
+  function apoBuildSummary(){
+    var win=apoWinner();
+    var lines=["APO · FONSISNET IA — prompt optimizado",
+      "Nombre: "+(crVal("#apoName")||"(sin nombre)")+" · Versión: "+(crVal("#apoVersion")||"v1.0")+" · Fecha: "+todayEs(),"",
+      "Variantes probadas:"];
+    ["A","B","C"].forEach(function(k){
+      lines.push("• "+k+" "+APO_LABELS[k]+": "+apoScore(k)+"/100 · claridad "+apoClamp(apoNum("#apoClar"+k),0,5)+"/5 · resultado "+apoClamp(apoNum("#apoRes"+k),0,5)+"/5 · errores "+apoClamp(apoNum("#apoErr"+k),0,99)+" · "+apoTokens(apoVarText(k))+" tokens est."+(win===k?" · GANADORA":""));
+    });
+    lines.push("","Casos de prueba:",
+      "1 · "+crVal("#apoCase1"),"2 · "+crVal("#apoCase2"),"3 · "+crVal("#apoCase3"));
+    if(win&&apoVarText(win)){
+      lines.push("","Ganadora: "+win+" ("+APO_LABELS[win]+") · "+apoScore(win)+"/100","Prompt ganador:","\"\"\"",apoVarText(win),"\"\"\"");
+    }else{
+      lines.push("","Ganadora: aún sin elegir. Puntúa las variantes y marca la mejor.");
+    }
+    if(apoRegistry.length){
+      lines.push("","Registro de versiones:");
+      apoRegistry.forEach(function(r){lines.push("• "+r.name+" · "+r.version+" · "+r.date+" · "+r.score+" · ganadora "+r.winner)});
+    }
+    var text=lines.join("\n");
+    $("#apoSummary").value=text;
+    $("#apoWa").href="https://wa.me/?text="+encodeURIComponent(text);
+    return text;
+  }
+  function apoRefresh(){
+    var win=apoWinner();
+    ["A","B","C"].forEach(function(k){
+      var card=document.querySelector('.apo-var[data-var="'+k+'"]');
+      var t=apoVarText(k);
+      card.classList.toggle("win",win===k);
+      card.querySelector("[data-win-badge]").hidden=win!==k;
+      card.querySelector("[data-meta]").textContent=apoTokens(t)+" tokens est. · "+apoWords(t)+" palabras";
+      if($("#apoTok"+k))$("#apoTok"+k).textContent=apoTokens(t);
+      if($("#apoTot"+k))$("#apoTot"+k).textContent=apoScore(k);
+    });
+    apoBuildSummary();
+  }
+  apoRenderScores(); apoRenderRegistry(); apoRefresh();
+  ["apoName","apoVersion","apoOriginal","apoContext","apoRole","apoCriteria","apoCase1","apoCase2","apoCase3","apoVarA","apoVarB","apoVarC"].forEach(function(id){
+    $("#"+id).addEventListener("input",apoRefresh);
+  });
+  $("#apoGenerate").addEventListener("click",apoGenerate);
+  $("#apoExample").addEventListener("click",function(){
+    $("#apoName").value="Respuesta a cliente por WhatsApp";
+    $("#apoVersion").value="v1.0";
+    $("#apoOriginal").value="Por favor, quiero que actúes como un asistente muy amable y que, en primer lugar, saludes al cliente por su nombre, y es importante que le expliques de manera que entienda bien qué le proponemos, básicamente sin prometer precios ni plazos, y que al final le preguntes si le viene bien una llamada corta para verlo juntos.";
+    $("#apoContext").value="Pyme de Mallorca que pregunta por una web o una app de FONSISNET IA por WhatsApp.";
+    $("#apoRole").value="Asistente de FONSISNET IA: cercano, paciente, claro y directo.";
+    $("#apoCriteria").value="Máximo 5 líneas. Sin inventar precios ni plazos. Nada se envía sin el sí de Alfonso.";
+    apoGenerate();
+  });
+  $$("[data-copy-var]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var k=btn.getAttribute("data-copy-var"), t=apoVarText(k);
+      if(!t){toast("Genera primero las variantes");return}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){toast("Variante "+k+" copiada ✓ Pégala en tu IA con un caso")},function(){toast("No se pudo copiar")});
+      }else{toast("Tu navegador no permite copiar aquí")}
+    });
+  });
+  $("#apoAutoWin").addEventListener("click",function(){
+    if(!apoVarText("A")&&!apoVarText("B")&&!apoVarText("C")){toast("Genera primero las variantes");return}
+    var best=["A","B","C"].sort(function(a,b){return apoScore(b)-apoScore(a)})[0];
+    document.querySelector('input[name="apoWinner"][value="'+best+'"]').checked=true;
+    apoRefresh();
+    toast("Ganadora automática: "+best+" ("+APO_LABELS[best]+") · "+apoScore(best)+"/100. Puedes cambiarla");
+  });
+  $("#apoRegister").addEventListener("click",function(){
+    var win=apoWinner();
+    if(!crVal("#apoName")){toast("Pon un nombre al prompt para registrarlo");$("#apoName").focus();return}
+    if(!win||!apoVarText(win)){toast("Elige primero la variante ganadora");return}
+    var today=new Date(), iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+    apoRegistry.push({name:crVal("#apoName"),version:crVal("#apoVersion")||"v1.0",date:iso,score:apoScore(win)+"/100",winner:win+" · "+APO_LABELS[win]});
+    apoRenderRegistry(); apoBuildSummary();
+    var m=(crVal("#apoVersion")||"v1.0").match(/^v(\d+)\.(\d+)$/);
+    if(m)$("#apoVersion").value="v"+m[1]+"."+(+m[2]+1);
+    toast("Versión registrada ✓ Copia el resumen para guardarla");
+  });
+  $("#apoCopy").addEventListener("click",function(){
+    var text=apoBuildSummary();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast("Resumen APO copiado ✓ Pégalo donde quieras")},function(){toast("No se pudo copiar")});
+    }else{toast("Tu navegador no permite copiar aquí")}
+  });
+  function crGoSummary(){
+    if(!crType||!crVal("#crName")||!crVal("#crPain")){
+      toast("APO listo para copiar. Para el encargo, completa tipo y cliente");
+      crSetStep(1); return;
+    }
+    if(!crFilter){crFilter=CR_FILTERS.filter(function(f){return f.id===crType.filter})[0];renderCrFilters()}
+    buildDossier(); renderCrTeam(); buildCrSummary(); crSetStep(6);
+  }
+  $("#apoJump").addEventListener("click",function(){apoPrefillFromBrief();crSetStep(5)});
+  $("#crTo5").addEventListener("click",function(){apoPrefillFromBrief();crSetStep(5)});
   $("#crBack4").addEventListener("click",function(){crSetStep(4)});
+  $("#crTo6").addEventListener("click",crGoSummary);
+  $("#crSkipApo").addEventListener("click",crGoSummary);
+  $("#crBack5").addEventListener("click",function(){crSetStep(5)});
   $("#crCopy").addEventListener("click",function(){
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(crText).then(function(){toast("Encargo copiado ✓ Pégaselo a FARADAY o a TESLA")},function(){toast("No se pudo copiar")});
